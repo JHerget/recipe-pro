@@ -1,0 +1,17 @@
+//
+//  RecipeProApp.swift
+//  RecipePro
+//
+//  Created by Jordan Herget on 1/14/24.
+//
+
+import SwiftUI
+
+@main
+struct RecipeProApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+        }
+    }
+}
