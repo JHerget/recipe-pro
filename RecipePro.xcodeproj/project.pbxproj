@@ -14,6 +14,10 @@
 		DDB84F832B54916D00B952FA /* RecipeProTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84F822B54916D00B952FA /* RecipeProTests.swift */; };
 		DDB84F8D2B54916D00B952FA /* RecipeProUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84F8C2B54916D00B952FA /* RecipeProUITests.swift */; };
 		DDB84F8F2B54916D00B952FA /* RecipeProUITestsLaunchTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84F8E2B54916D00B952FA /* RecipeProUITestsLaunchTests.swift */; };
+		DDB84FA12B5599D600B952FA /* Recipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84FA02B5599D600B952FA /* Recipe.swift */; };
+		DDB84FA32B55A4EB00B952FA /* Tag.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84FA22B55A4EB00B952FA /* Tag.swift */; };
+		DDB84FA52B55A62F00B952FA /* Ingredient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84FA42B55A62F00B952FA /* Ingredient.swift */; };
+		DDB84FA72B55A65C00B952FA /* Instruction.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84FA62B55A65C00B952FA /* Instruction.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -44,6 +48,10 @@
 		DDB84F882B54916D00B952FA /* RecipeProUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecipeProUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DDB84F8C2B54916D00B952FA /* RecipeProUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeProUITests.swift; sourceTree = "<group>"; };
 		DDB84F8E2B54916D00B952FA /* RecipeProUITestsLaunchTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeProUITestsLaunchTests.swift; sourceTree = "<group>"; };
+		DDB84FA02B5599D600B952FA /* Recipe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Recipe.swift; sourceTree = "<group>"; };
+		DDB84FA22B55A4EB00B952FA /* Tag.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tag.swift; sourceTree = "<group>"; };
+		DDB84FA42B55A62F00B952FA /* Ingredient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ingredient.swift; sourceTree = "<group>"; };
+		DDB84FA62B55A65C00B952FA /* Instruction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Instruction.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -94,10 +102,13 @@
 		DDB84F702B54916B00B952FA /* RecipePro */ = {
 			isa = PBXGroup;
 			children = (
-				DDB84F712B54916B00B952FA /* RecipeProApp.swift */,
-				DDB84F732B54916B00B952FA /* ContentView.swift */,
-				DDB84F752B54916D00B952FA /* Assets.xcassets */,
+				DDB84F9C2B55987700B952FA /* Models */,
+				DDB84F9B2B55985D00B952FA /* Views */,
+				DDB84F9D2B55988100B952FA /* Services */,
+				DDB84F9E2B55989200B952FA /* Utils */,
 				DDB84F772B54916D00B952FA /* Preview Content */,
+				DDB84F712B54916B00B952FA /* RecipeProApp.swift */,
+				DDB84F752B54916D00B952FA /* Assets.xcassets */,
 			);
 			path = RecipePro;
 			sourceTree = "<group>";
@@ -125,6 +136,39 @@
 				DDB84F8E2B54916D00B952FA /* RecipeProUITestsLaunchTests.swift */,
 			);
 			path = RecipeProUITests;
+			sourceTree = "<group>";
+		};
+		DDB84F9B2B55985D00B952FA /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				DDB84F732B54916B00B952FA /* ContentView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		DDB84F9C2B55987700B952FA /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				DDB84FA02B5599D600B952FA /* Recipe.swift */,
+				DDB84FA22B55A4EB00B952FA /* Tag.swift */,
+				DDB84FA42B55A62F00B952FA /* Ingredient.swift */,
+				DDB84FA62B55A65C00B952FA /* Instruction.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		DDB84F9D2B55988100B952FA /* Services */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		DDB84F9E2B55989200B952FA /* Utils */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			path = Utils;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -257,6 +301,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				DDB84FA72B55A65C00B952FA /* Instruction.swift in Sources */,
+				DDB84FA32B55A4EB00B952FA /* Tag.swift in Sources */,
+				DDB84FA12B5599D600B952FA /* Recipe.swift in Sources */,
+				DDB84FA52B55A62F00B952FA /* Ingredient.swift in Sources */,
 				DDB84F742B54916B00B952FA /* ContentView.swift in Sources */,
 				DDB84F722B54916B00B952FA /* RecipeProApp.swift in Sources */,
 			);
