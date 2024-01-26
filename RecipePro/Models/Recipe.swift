@@ -13,14 +13,24 @@ import SwiftUI
 class Recipe: Identifiable {
     let id: UUID
     var name: String
-    var image: Image
+    @Attribute(.externalStorage) var imageData: Data?
     var tags: [Tag]
     var parts: [RecipePart]
     
-    init(id: UUID, name: String, image: Image, tags: [Tag], parts: [RecipePart]) {
+    var image: Image {
+        if let data = imageData {
+            if let image = UIImage(data: data) {
+                return Image(uiImage: image)
+            }
+        }
+        
+        return Image(systemName: "photo.circle.fill")
+    }
+    
+    init(id: UUID, name: String, imageData: Data? = nil, tags: [Tag], parts: [RecipePart]) {
         self.id = id
         self.name = name
-        self.image = image
+        self.imageData = imageData
         self.tags = tags
         self.parts = parts
     }

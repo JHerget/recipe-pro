@@ -31,8 +31,8 @@ class Ingredient: Identifiable {
     var name: String
     var tags: [Tag]
     
-    init(id: UUID, name: String, tags: [Tag]) {
-        self.id = id
+    init(name: String, tags: [Tag]) {
+        self.id = UUID()
         self.name = name
         self.tags = tags
     }
