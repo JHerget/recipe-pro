@@ -13,6 +13,7 @@ struct ContentView: View {
     var body: some View {
         ZStack {
             MenuView()
+                .accessibilityIdentifier("ContentView MenuView")
             
             NavigationStack {
                 TabView {
@@ -56,6 +57,7 @@ struct ContentView: View {
     
     var menuButton: some View {
         Image(systemName: "line.3.horizontal")
+            .accessibilityIdentifier("ContentView Menu Button")
             .padding()
             .onTapGesture {
                 viewModel.showMenu()
