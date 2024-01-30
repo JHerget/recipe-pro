@@ -6,3 +6,12 @@
 //
 
 import Foundation
+import Observation
+import SwiftUI
+
+extension MenuView {
+    @Observable
+    class ViewModel {
+        
+    }
+}

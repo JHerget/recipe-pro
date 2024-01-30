@@ -10,6 +10,20 @@ import SwiftUI
 
 extension ShapeStyle where Self == Color {
     static var primaryColor: Color {
-        Color(red: 0.32, green: 0.44, blue: 0.65)
+        Constants.Colors.PrimaryColor
+    }
+    
+    static var secondaryColor: Color {
+        Constants.Colors.SecondaryColor
+    }
+}
+
+extension Color {
+    static var primaryColor: Color {
+        Constants.Colors.PrimaryColor
+    }
+    
+    static var secondaryColor: Color {
+        Constants.Colors.SecondaryColor
     }
 }

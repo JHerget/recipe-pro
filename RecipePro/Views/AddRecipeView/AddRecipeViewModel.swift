@@ -12,9 +12,11 @@ extension AddRecipeView {
     @Observable
     class ViewModel {
         private var ingredientService: IngredientServiceProtocol
+        var recipe: Recipe
         
-        init(ingredientService: IngredientServiceProtocol) {
+        init(ingredientService: IngredientServiceProtocol, recipe: Recipe) {
             self.ingredientService = ingredientService
+            self.recipe = recipe
         }
     }
 }

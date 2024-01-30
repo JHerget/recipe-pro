@@ -13,17 +13,17 @@ struct AddRecipeView: View {
     
     var body: some View {
         NavigationStack {
-            Text("Placeholder")
-                .navigationTitle("Add Recipe")
+            Text("Add Recipe")
+                .navigationTitle("Add Recipe ")
         }
     }
     
-    init() {
-        let viewModel = ViewModel(ingredientService: IngredientService.shared)
+    init(recipe: Recipe) {
+        let viewModel = ViewModel(ingredientService: IngredientService.shared, recipe: recipe)
         _viewModel = State(initialValue: viewModel)
     }
 }
 
 #Preview {
-    AddRecipeView()
+    AddRecipeView(recipe: Recipe())
 }

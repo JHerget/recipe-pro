@@ -11,6 +11,14 @@ struct RecipeListView: View {
     var body: some View {
         NavigationStack {
             Text("Recipe List")
+                .toolbar {
+                    ToolbarItem(placement: .topBarLeading) {
+                        MenuButton()
+                    }
+                }
+                .navigationDestination(for: Recipe.self) { recipe in
+                    AddRecipeView(recipe: recipe)
+                }
         }
     }
 }

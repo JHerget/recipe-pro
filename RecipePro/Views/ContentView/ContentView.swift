@@ -11,55 +11,33 @@ struct ContentView: View {
     @State private var viewModel = ViewModel()
     
     var body: some View {
-        ZStack {
-            MenuView()
+        TabView {
+            RecipeListView()
+                .tabItem {
+                    Label("Recipes", systemImage: Constants.Icons.Recipes)
+                }
             
-            NavigationStack {
-                TabView {
-                    RecipeListView()
-                        .tabItem {
-                            Label("Recipes", systemImage: "book.pages")
-                        }
-                    
-                    CalendarView()
-                        .tabItem {
-                            Label("Calendar", systemImage: "calendar")
-                        }
-                    
-                    ShoppingListView()
-                        .tabItem {
-                            Label("Shopping List", systemImage: "list.bullet.rectangle.portrait")
-                        }
-                    
-                    FindRecipesView()
-                        .tabItem {
-                            Label("Find Recipes", systemImage: "doc.text.magnifyingglass")
-                        }
-                    
-                    SettingsView()
-                        .tabItem {
-                            Label("Settings", systemImage: "gearshape")
-                        }
+            CalendarView()
+                .tabItem {
+                    Label("Calendar", systemImage: Constants.Icons.Calendar)
                 }
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        menuButton
-                    }
+            
+            ShoppingListView()
+                .tabItem {
+                    Label("Shopping List", systemImage: Constants.Icons.ShoppingList)
                 }
-                .gesture(viewModel.hideMenuTapGesture)
-                .gesture(viewModel.menuSwipeGesture)
-            }
-            .transition(.move(edge: .leading))
-            .offset(viewModel.menuOffset)
+            
+            FindRecipesView()
+                .tabItem {
+                    Label("Find Recipes", systemImage: Constants.Icons.FindRecipes)
+                }
+            
+            SettingsView()
+                .tabItem {
+                    Label("Settings", systemImage: Constants.Icons.Settings)
+                }
         }
-    }
-    
-    var menuButton: some View {
-        Image(systemName: "line.3.horizontal")
-            .padding()
-            .onTapGesture {
-                viewModel.showMenu()
-            }
+        .menu()
     }
 }
 
