@@ -26,7 +26,5 @@ struct RecipeProApp: App {
         } catch {
             fatalError("Unable to create a ModelContainer for RecipePro")
         }
-        
-        IngredientService.configure(modelContext: container.mainContext)
     }
 }
