@@ -8,13 +8,13 @@
 import SwiftUI
 
 struct MenuButton: View {
-    let menuService = MenuService.shared
+    let action: () -> Void
     
     var body: some View {
         Image(systemName: Constants.Icons.Hamburger)
             .padding()
             .onTapGesture {
-                menuService.showMenu()
+                action()
             }
     }
 }

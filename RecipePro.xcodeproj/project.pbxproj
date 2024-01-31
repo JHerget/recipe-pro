@@ -31,10 +31,11 @@
 		DD4197362B6620AC00768981 /* ShapeStyle-CustomColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197342B6620AC00768981 /* ShapeStyle-CustomColors.swift */; };
 		DD4197372B6620AC00768981 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197352B6620AC00768981 /* AppConstants.swift */; };
 		DD7908C62B66220C00495B37 /* ContentViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908C52B66220C00495B37 /* ContentViewModelTests.swift */; };
-		DD7908C82B695BE900495B37 /* MenuService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908C72B695BE900495B37 /* MenuService.swift */; };
-		DD7908CA2B695C0000495B37 /* NavigationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908C92B695C0000495B37 /* NavigationService.swift */; };
+		DD7908C82B695BE900495B37 /* MenuManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908C72B695BE900495B37 /* MenuManager.swift */; };
+		DD7908CA2B695C0000495B37 /* NavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908C92B695C0000495B37 /* NavigationManager.swift */; };
 		DD7908CC2B69728000495B37 /* View-Menu.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908CB2B69728000495B37 /* View-Menu.swift */; };
 		DD7908D02B698C8200495B37 /* MenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908CF2B698C8200495B37 /* MenuButton.swift */; };
+		DD7908D22B69D61700495B37 /* EnvironmentValues-MenuManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908D12B69D61700495B37 /* EnvironmentValues-MenuManager.swift */; };
 		DDB84F722B54916B00B952FA /* RecipeProApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84F712B54916B00B952FA /* RecipeProApp.swift */; };
 		DDB84F762B54916D00B952FA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDB84F752B54916D00B952FA /* Assets.xcassets */; };
 		DDB84F792B54916D00B952FA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDB84F782B54916D00B952FA /* Preview Assets.xcassets */; };
@@ -88,10 +89,11 @@
 		DD4197342B6620AC00768981 /* ShapeStyle-CustomColors.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "ShapeStyle-CustomColors.swift"; sourceTree = "<group>"; };
 		DD4197352B6620AC00768981 /* AppConstants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
 		DD7908C52B66220C00495B37 /* ContentViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModelTests.swift; sourceTree = "<group>"; };
-		DD7908C72B695BE900495B37 /* MenuService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuService.swift; sourceTree = "<group>"; };
-		DD7908C92B695C0000495B37 /* NavigationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationService.swift; sourceTree = "<group>"; };
+		DD7908C72B695BE900495B37 /* MenuManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuManager.swift; sourceTree = "<group>"; };
+		DD7908C92B695C0000495B37 /* NavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationManager.swift; sourceTree = "<group>"; };
 		DD7908CB2B69728000495B37 /* View-Menu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View-Menu.swift"; sourceTree = "<group>"; };
 		DD7908CF2B698C8200495B37 /* MenuButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuButton.swift; sourceTree = "<group>"; };
+		DD7908D12B69D61700495B37 /* EnvironmentValues-MenuManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EnvironmentValues-MenuManager.swift"; sourceTree = "<group>"; };
 		DDB84F6E2B54916B00B952FA /* RecipePro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RecipePro.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DDB84F712B54916B00B952FA /* RecipeProApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeProApp.swift; sourceTree = "<group>"; };
 		DDB84F752B54916D00B952FA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -321,8 +323,8 @@
 			isa = PBXGroup;
 			children = (
 				DD4197322B66209F00768981 /* IngredientService.swift */,
-				DD7908C72B695BE900495B37 /* MenuService.swift */,
-				DD7908C92B695C0000495B37 /* NavigationService.swift */,
+				DD7908C72B695BE900495B37 /* MenuManager.swift */,
+				DD7908C92B695C0000495B37 /* NavigationManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -333,6 +335,7 @@
 				DD7908CB2B69728000495B37 /* View-Menu.swift */,
 				DD4197352B6620AC00768981 /* AppConstants.swift */,
 				DD4197342B6620AC00768981 /* ShapeStyle-CustomColors.swift */,
+				DD7908D12B69D61700495B37 /* EnvironmentValues-MenuManager.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -482,11 +485,12 @@
 				DD4197372B6620AC00768981 /* AppConstants.swift in Sources */,
 				DD4197252B66208400768981 /* MenuView.swift in Sources */,
 				DD41972B2B66208400768981 /* FindRecipesViewModel.swift in Sources */,
-				DD7908C82B695BE900495B37 /* MenuService.swift in Sources */,
+				DD7908C82B695BE900495B37 /* MenuManager.swift in Sources */,
 				DD41972A2B66208400768981 /* FindRecipesView.swift in Sources */,
 				DD4197282B66208400768981 /* CalendarViewModel.swift in Sources */,
 				DD41971E2B66208400768981 /* ContentViewModel.swift in Sources */,
 				DD41972D2B66208400768981 /* SearchIngredient.swift in Sources */,
+				DD7908D22B69D61700495B37 /* EnvironmentValues-MenuManager.swift in Sources */,
 				DD4197262B66208400768981 /* ShoppingListView.swift in Sources */,
 				DD4197232B66208400768981 /* AddRecipeViewModel.swift in Sources */,
 				DD4197302B66208400768981 /* RecipeListViewModel.swift in Sources */,
@@ -494,7 +498,7 @@
 				DD4197362B6620AC00768981 /* ShapeStyle-CustomColors.swift in Sources */,
 				DD7908CC2B69728000495B37 /* View-Menu.swift in Sources */,
 				DD4197292B66208400768981 /* CalendarView.swift in Sources */,
-				DD7908CA2B695C0000495B37 /* NavigationService.swift in Sources */,
+				DD7908CA2B695C0000495B37 /* NavigationManager.swift in Sources */,
 				DD4197242B66208400768981 /* MenuViewModel.swift in Sources */,
 				DD7908D02B698C8200495B37 /* MenuButton.swift in Sources */,
 				DDB84F722B54916B00B952FA /* RecipeProApp.swift in Sources */,

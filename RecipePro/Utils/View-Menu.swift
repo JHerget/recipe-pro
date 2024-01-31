@@ -9,18 +9,18 @@ import Foundation
 import SwiftUI
 
 struct MenuModifier: ViewModifier {
-    var menuService = MenuService.shared
+    @Environment(\.menuManager) private var menuManager
     
     func body(content: Content) -> some View {
         ZStack {
             MenuView()
             content
                 .accentColor(.primaryColor)
-                .offset(menuService.menuOffset)
+                .offset(menuManager.menuOffset)
                 .transition(.move(edge: .leading))
-                .gesture(menuService.hideMenuTapGesture)
-                .gesture(menuService.menuSwipeGesture)
-//                .colorMultiply(menuService.showMenuShading)
+                .gesture(menuManager.hideMenuTapGesture)
+                .gesture(menuManager.menuSwipeGesture)
+//                .colorMultiply(menuManager.showMenuShading)
         }
     }
 }

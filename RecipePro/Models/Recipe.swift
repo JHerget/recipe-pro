@@ -5,7 +5,6 @@
 //  Created by Jordan Herget on 1/15/24.
 //
 
-import Foundation
 import SwiftData
 import SwiftUI
 

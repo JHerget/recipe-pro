@@ -6,3 +6,10 @@
 //
 
 import Foundation
+
+extension RecipeListView {
+    @Observable
+    class ViewModel {
+        
+    }
+}

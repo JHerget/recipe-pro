@@ -6,3 +6,10 @@
 //
 
 import Foundation
+
+extension CalendarView {
+    @Observable
+    class ViewModel {
+        
+    }
+}

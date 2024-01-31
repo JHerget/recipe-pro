@@ -6,7 +6,6 @@
 //
 
 import Foundation
-import Observation
 
 extension AddIngredientView {
     @Observable

@@ -6,3 +6,10 @@
 //
 
 import Foundation
+
+extension ShoppingListView {
+    @Observable
+    class ViewModel {
+        
+    }
+}

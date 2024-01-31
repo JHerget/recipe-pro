@@ -6,3 +6,10 @@
 //
 
 import Foundation
+
+extension FindRecipesView {
+    @Observable
+    class ViewModel {
+        
+    }
+}

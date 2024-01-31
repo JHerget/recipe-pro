@@ -6,13 +6,21 @@
 //
 
 import Foundation
-import Observation
 import SwiftUI
 
-@Observable
-class MenuService {
-    static let shared = MenuService()
+protocol MenuManagerProtocol {
+    var showingMenu: Bool { get set }
+    var menuOffset: CGSize { get }
+    var hideMenuTapGesture: AnyGesture<TapGesture.Value>? { get }
+    var menuSwipeGesture: AnyGesture<DragGesture.Value> { get }
+    var showMenuShading: Color { get }
     
+    func showMenu()
+    func hideMenu()
+}
+
+@Observable
+class MenuManager: MenuManagerProtocol {
     var showingMenu = false
     
     var menuOffset: CGSize {
@@ -55,8 +63,6 @@ class MenuService {
         
         return .white
     }
-    
-    private init() {}
     
     func showMenu() {
         withAnimation {
