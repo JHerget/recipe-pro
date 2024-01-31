@@ -231,6 +231,15 @@
 			path = MenuButton;
 			sourceTree = "<group>";
 		};
+		DD7908D32B69DE9700495B37 /* Managers */ = {
+			isa = PBXGroup;
+			children = (
+				DD7908C72B695BE900495B37 /* MenuManager.swift */,
+				DD7908C92B695C0000495B37 /* NavigationManager.swift */,
+			);
+			path = Managers;
+			sourceTree = "<group>";
+		};
 		DDB84F652B54916B00B952FA = {
 			isa = PBXGroup;
 			children = (
@@ -254,6 +263,7 @@
 		DDB84F702B54916B00B952FA /* RecipePro */ = {
 			isa = PBXGroup;
 			children = (
+				DD7908D32B69DE9700495B37 /* Managers */,
 				DDB84F9C2B55987700B952FA /* Models */,
 				DDB84F9B2B55985D00B952FA /* Views */,
 				DDB84F9D2B55988100B952FA /* Services */,
@@ -323,8 +333,6 @@
 			isa = PBXGroup;
 			children = (
 				DD4197322B66209F00768981 /* IngredientService.swift */,
-				DD7908C72B695BE900495B37 /* MenuManager.swift */,
-				DD7908C92B695C0000495B37 /* NavigationManager.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
