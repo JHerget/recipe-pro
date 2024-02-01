@@ -7,8 +7,8 @@
 
 import SwiftUI
 
-struct MenuView: View {
-    @State private var viewModel: ViewModel
+struct Menu: View {
+    @State private var viewModel: MenuViewModel
     
     var body: some View {
         NavigationStack {
@@ -56,7 +56,7 @@ struct MenuView: View {
     }
     
     init() {
-        let viewModel = ViewModel()
+        let viewModel = MenuViewModel()
         _viewModel = State(initialValue: viewModel)
         
         UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.white]
@@ -64,5 +64,5 @@ struct MenuView: View {
 }
 
 #Preview {
-    return MenuView()
+    return Menu()
 }

@@ -7,9 +7,7 @@
 
 import Foundation
 
-extension ShoppingListView {
-    @Observable
-    class ViewModel {
-        
-    }
+@Observable
+final class ShoppingListViewModel {
+    
 }

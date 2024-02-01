@@ -11,6 +11,6 @@ import SwiftUI
 extension ContentView {
     @Observable
     class ViewModel {
-        
+        var path = NavigationPath()
     }
 }

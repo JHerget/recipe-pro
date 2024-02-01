@@ -6,10 +6,9 @@
 //
 
 import Foundation
+import SwiftUI
 
-extension RecipeListView {
-    @Observable
-    class ViewModel {
-        
-    }
+@Observable
+final class RecipeListViewModel {
+    
 }

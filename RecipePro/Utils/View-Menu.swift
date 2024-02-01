@@ -13,7 +13,7 @@ struct MenuModifier: ViewModifier {
     
     func body(content: Content) -> some View {
         ZStack {
-            MenuView()
+            Menu()
             content
                 .accentColor(.primaryColor)
                 .offset(menuManager.menuOffset)

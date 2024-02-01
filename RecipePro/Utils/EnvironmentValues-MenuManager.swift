@@ -9,7 +9,7 @@ import Foundation
 import SwiftUI
 
 struct MenuManagerKey: EnvironmentKey {
-    static let defaultValue: MenuManagerProtocol = MenuManager()
+    static var defaultValue: MenuManagerProtocol = MenuManager()
 }
 
 extension EnvironmentValues {

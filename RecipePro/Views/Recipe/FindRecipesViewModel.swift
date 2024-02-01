@@ -7,9 +7,7 @@
 
 import Foundation
 
-extension FindRecipesView {
-    @Observable
-    class ViewModel {
-        
-    }
+@Observable
+class FindRecipesViewModel {
+    
 }

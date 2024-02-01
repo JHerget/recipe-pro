@@ -7,9 +7,9 @@
 
 import SwiftUI
 
-struct SettingsView: View {
+struct AppSettings: View {
     @Environment(\.menuManager) private var menuManager
-    @State private var viewModel: ViewModel
+    @State private var viewModel: AppSettingsViewModel
     
     var body: some View {
         NavigationStack {
@@ -23,11 +23,11 @@ struct SettingsView: View {
     }
     
     init() {
-        let viewModel = ViewModel()
+        let viewModel = AppSettingsViewModel()
         _viewModel = State(initialValue: viewModel)
     }
 }
 
 #Preview {
-    SettingsView()
+    AppSettings()
 }

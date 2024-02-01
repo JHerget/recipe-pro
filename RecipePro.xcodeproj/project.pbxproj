@@ -9,32 +9,27 @@
 /* Begin PBXBuildFile section */
 		DD41971E2B66208400768981 /* ContentViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197012B66208400768981 /* ContentViewModel.swift */; };
 		DD41971F2B66208400768981 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197022B66208400768981 /* ContentView.swift */; };
-		DD4197202B66208400768981 /* AddIngredientViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197042B66208400768981 /* AddIngredientViewModel.swift */; };
-		DD4197212B66208400768981 /* AddIngredientView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197052B66208400768981 /* AddIngredientView.swift */; };
-		DD4197222B66208400768981 /* AddRecipeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197072B66208400768981 /* AddRecipeView.swift */; };
-		DD4197232B66208400768981 /* AddRecipeViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197082B66208400768981 /* AddRecipeViewModel.swift */; };
+		DD4197222B66208400768981 /* AddRecipe.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197072B66208400768981 /* AddRecipe.swift */; };
 		DD4197242B66208400768981 /* MenuViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41970A2B66208400768981 /* MenuViewModel.swift */; };
-		DD4197252B66208400768981 /* MenuView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41970B2B66208400768981 /* MenuView.swift */; };
-		DD4197262B66208400768981 /* ShoppingListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41970D2B66208400768981 /* ShoppingListView.swift */; };
+		DD4197252B66208400768981 /* Menu.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41970B2B66208400768981 /* Menu.swift */; };
+		DD4197262B66208400768981 /* ShoppingList.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41970D2B66208400768981 /* ShoppingList.swift */; };
 		DD4197272B66208400768981 /* ShoppingListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41970E2B66208400768981 /* ShoppingListViewModel.swift */; };
-		DD4197282B66208400768981 /* CalendarViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197102B66208400768981 /* CalendarViewModel.swift */; };
-		DD4197292B66208400768981 /* CalendarView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197112B66208400768981 /* CalendarView.swift */; };
-		DD41972A2B66208400768981 /* FindRecipesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197132B66208400768981 /* FindRecipesView.swift */; };
+		DD4197282B66208400768981 /* MealPlanViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197102B66208400768981 /* MealPlanViewModel.swift */; };
+		DD4197292B66208400768981 /* MealPlan.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197112B66208400768981 /* MealPlan.swift */; };
+		DD41972A2B66208400768981 /* FindRecipes.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197132B66208400768981 /* FindRecipes.swift */; };
 		DD41972B2B66208400768981 /* FindRecipesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197142B66208400768981 /* FindRecipesViewModel.swift */; };
-		DD41972C2B66208400768981 /* SearchIngredientViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197162B66208400768981 /* SearchIngredientViewModel.swift */; };
-		DD41972D2B66208400768981 /* SearchIngredient.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197172B66208400768981 /* SearchIngredient.swift */; };
-		DD41972E2B66208400768981 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197192B66208400768981 /* SettingsView.swift */; };
-		DD41972F2B66208400768981 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41971A2B66208400768981 /* SettingsViewModel.swift */; };
+		DD41972E2B66208400768981 /* AppSettings.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197192B66208400768981 /* AppSettings.swift */; };
+		DD41972F2B66208400768981 /* AppSettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41971A2B66208400768981 /* AppSettingsViewModel.swift */; };
 		DD4197302B66208400768981 /* RecipeListViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41971C2B66208400768981 /* RecipeListViewModel.swift */; };
-		DD4197312B66208400768981 /* RecipeListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41971D2B66208400768981 /* RecipeListView.swift */; };
+		DD4197312B66208400768981 /* RecipeList.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD41971D2B66208400768981 /* RecipeList.swift */; };
 		DD4197362B6620AC00768981 /* ShapeStyle-CustomColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197342B6620AC00768981 /* ShapeStyle-CustomColors.swift */; };
 		DD4197372B6620AC00768981 /* AppConstants.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4197352B6620AC00768981 /* AppConstants.swift */; };
 		DD7908C62B66220C00495B37 /* ContentViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908C52B66220C00495B37 /* ContentViewModelTests.swift */; };
 		DD7908C82B695BE900495B37 /* MenuManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908C72B695BE900495B37 /* MenuManager.swift */; };
-		DD7908CA2B695C0000495B37 /* NavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908C92B695C0000495B37 /* NavigationManager.swift */; };
 		DD7908CC2B69728000495B37 /* View-Menu.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908CB2B69728000495B37 /* View-Menu.swift */; };
 		DD7908D02B698C8200495B37 /* MenuButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908CF2B698C8200495B37 /* MenuButton.swift */; };
 		DD7908D22B69D61700495B37 /* EnvironmentValues-MenuManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908D12B69D61700495B37 /* EnvironmentValues-MenuManager.swift */; };
+		DD7908D92B6BDAE700495B37 /* EnvironmentValues-NavigationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908D82B6BDAE700495B37 /* EnvironmentValues-NavigationManager.swift */; };
 		DDB84F722B54916B00B952FA /* RecipeProApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84F712B54916B00B952FA /* RecipeProApp.swift */; };
 		DDB84F762B54916D00B952FA /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDB84F752B54916D00B952FA /* Assets.xcassets */; };
 		DDB84F792B54916D00B952FA /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = DDB84F782B54916D00B952FA /* Preview Assets.xcassets */; };
@@ -66,32 +61,27 @@
 /* Begin PBXFileReference section */
 		DD4197012B66208400768981 /* ContentViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ContentViewModel.swift; sourceTree = "<group>"; };
 		DD4197022B66208400768981 /* ContentView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
-		DD4197042B66208400768981 /* AddIngredientViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddIngredientViewModel.swift; sourceTree = "<group>"; };
-		DD4197052B66208400768981 /* AddIngredientView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddIngredientView.swift; sourceTree = "<group>"; };
-		DD4197072B66208400768981 /* AddRecipeView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddRecipeView.swift; sourceTree = "<group>"; };
-		DD4197082B66208400768981 /* AddRecipeViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddRecipeViewModel.swift; sourceTree = "<group>"; };
+		DD4197072B66208400768981 /* AddRecipe.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AddRecipe.swift; sourceTree = "<group>"; };
 		DD41970A2B66208400768981 /* MenuViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MenuViewModel.swift; sourceTree = "<group>"; };
-		DD41970B2B66208400768981 /* MenuView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MenuView.swift; sourceTree = "<group>"; };
-		DD41970D2B66208400768981 /* ShoppingListView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShoppingListView.swift; sourceTree = "<group>"; };
+		DD41970B2B66208400768981 /* Menu.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = Menu.swift; sourceTree = "<group>"; };
+		DD41970D2B66208400768981 /* ShoppingList.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShoppingList.swift; sourceTree = "<group>"; };
 		DD41970E2B66208400768981 /* ShoppingListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ShoppingListViewModel.swift; sourceTree = "<group>"; };
-		DD4197102B66208400768981 /* CalendarViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CalendarViewModel.swift; sourceTree = "<group>"; };
-		DD4197112B66208400768981 /* CalendarView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = CalendarView.swift; sourceTree = "<group>"; };
-		DD4197132B66208400768981 /* FindRecipesView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FindRecipesView.swift; sourceTree = "<group>"; };
+		DD4197102B66208400768981 /* MealPlanViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MealPlanViewModel.swift; sourceTree = "<group>"; };
+		DD4197112B66208400768981 /* MealPlan.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = MealPlan.swift; sourceTree = "<group>"; };
+		DD4197132B66208400768981 /* FindRecipes.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FindRecipes.swift; sourceTree = "<group>"; };
 		DD4197142B66208400768981 /* FindRecipesViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = FindRecipesViewModel.swift; sourceTree = "<group>"; };
-		DD4197162B66208400768981 /* SearchIngredientViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchIngredientViewModel.swift; sourceTree = "<group>"; };
-		DD4197172B66208400768981 /* SearchIngredient.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SearchIngredient.swift; sourceTree = "<group>"; };
-		DD4197192B66208400768981 /* SettingsView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
-		DD41971A2B66208400768981 /* SettingsViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SettingsViewModel.swift; sourceTree = "<group>"; };
+		DD4197192B66208400768981 /* AppSettings.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppSettings.swift; sourceTree = "<group>"; };
+		DD41971A2B66208400768981 /* AppSettingsViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppSettingsViewModel.swift; sourceTree = "<group>"; };
 		DD41971C2B66208400768981 /* RecipeListViewModel.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecipeListViewModel.swift; sourceTree = "<group>"; };
-		DD41971D2B66208400768981 /* RecipeListView.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecipeListView.swift; sourceTree = "<group>"; };
+		DD41971D2B66208400768981 /* RecipeList.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = RecipeList.swift; sourceTree = "<group>"; };
 		DD4197342B6620AC00768981 /* ShapeStyle-CustomColors.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = "ShapeStyle-CustomColors.swift"; sourceTree = "<group>"; };
 		DD4197352B6620AC00768981 /* AppConstants.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = AppConstants.swift; sourceTree = "<group>"; };
 		DD7908C52B66220C00495B37 /* ContentViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentViewModelTests.swift; sourceTree = "<group>"; };
 		DD7908C72B695BE900495B37 /* MenuManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuManager.swift; sourceTree = "<group>"; };
-		DD7908C92B695C0000495B37 /* NavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationManager.swift; sourceTree = "<group>"; };
 		DD7908CB2B69728000495B37 /* View-Menu.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "View-Menu.swift"; sourceTree = "<group>"; };
 		DD7908CF2B698C8200495B37 /* MenuButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MenuButton.swift; sourceTree = "<group>"; };
 		DD7908D12B69D61700495B37 /* EnvironmentValues-MenuManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EnvironmentValues-MenuManager.swift"; sourceTree = "<group>"; };
+		DD7908D82B6BDAE700495B37 /* EnvironmentValues-NavigationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EnvironmentValues-NavigationManager.swift"; sourceTree = "<group>"; };
 		DDB84F6E2B54916B00B952FA /* RecipePro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RecipePro.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		DDB84F712B54916B00B952FA /* RecipeProApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeProApp.swift; sourceTree = "<group>"; };
 		DDB84F752B54916D00B952FA /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -140,102 +130,61 @@
 			path = ContentView;
 			sourceTree = "<group>";
 		};
-		DD4197032B66208400768981 /* AddIngredientView */ = {
-			isa = PBXGroup;
-			children = (
-				DD4197042B66208400768981 /* AddIngredientViewModel.swift */,
-				DD4197052B66208400768981 /* AddIngredientView.swift */,
-			);
-			path = AddIngredientView;
-			sourceTree = "<group>";
-		};
-		DD4197062B66208400768981 /* AddRecipeView */ = {
-			isa = PBXGroup;
-			children = (
-				DD4197072B66208400768981 /* AddRecipeView.swift */,
-				DD4197082B66208400768981 /* AddRecipeViewModel.swift */,
-			);
-			path = AddRecipeView;
-			sourceTree = "<group>";
-		};
-		DD4197092B66208400768981 /* MenuView */ = {
-			isa = PBXGroup;
-			children = (
-				DD41970A2B66208400768981 /* MenuViewModel.swift */,
-				DD41970B2B66208400768981 /* MenuView.swift */,
-			);
-			path = MenuView;
-			sourceTree = "<group>";
-		};
-		DD41970C2B66208400768981 /* ShoppingListView */ = {
-			isa = PBXGroup;
-			children = (
-				DD41970D2B66208400768981 /* ShoppingListView.swift */,
-				DD41970E2B66208400768981 /* ShoppingListViewModel.swift */,
-			);
-			path = ShoppingListView;
-			sourceTree = "<group>";
-		};
-		DD41970F2B66208400768981 /* CalendarView */ = {
-			isa = PBXGroup;
-			children = (
-				DD4197102B66208400768981 /* CalendarViewModel.swift */,
-				DD4197112B66208400768981 /* CalendarView.swift */,
-			);
-			path = CalendarView;
-			sourceTree = "<group>";
-		};
-		DD4197122B66208400768981 /* FindRecipesView */ = {
-			isa = PBXGroup;
-			children = (
-				DD4197132B66208400768981 /* FindRecipesView.swift */,
-				DD4197142B66208400768981 /* FindRecipesViewModel.swift */,
-			);
-			path = FindRecipesView;
-			sourceTree = "<group>";
-		};
-		DD4197152B66208400768981 /* SearchIngredient */ = {
-			isa = PBXGroup;
-			children = (
-				DD4197162B66208400768981 /* SearchIngredientViewModel.swift */,
-				DD4197172B66208400768981 /* SearchIngredient.swift */,
-			);
-			path = SearchIngredient;
-			sourceTree = "<group>";
-		};
-		DD4197182B66208400768981 /* SettingsView */ = {
-			isa = PBXGroup;
-			children = (
-				DD4197192B66208400768981 /* SettingsView.swift */,
-				DD41971A2B66208400768981 /* SettingsViewModel.swift */,
-			);
-			path = SettingsView;
-			sourceTree = "<group>";
-		};
-		DD41971B2B66208400768981 /* RecipeListView */ = {
-			isa = PBXGroup;
-			children = (
-				DD41971C2B66208400768981 /* RecipeListViewModel.swift */,
-				DD41971D2B66208400768981 /* RecipeListView.swift */,
-			);
-			path = RecipeListView;
-			sourceTree = "<group>";
-		};
-		DD7908CE2B698C6B00495B37 /* MenuButton */ = {
+		DD4197092B66208400768981 /* Menu */ = {
 			isa = PBXGroup;
 			children = (
 				DD7908CF2B698C8200495B37 /* MenuButton.swift */,
+				DD41970A2B66208400768981 /* MenuViewModel.swift */,
+				DD41970B2B66208400768981 /* Menu.swift */,
 			);
-			path = MenuButton;
+			path = Menu;
+			sourceTree = "<group>";
+		};
+		DD41970C2B66208400768981 /* Shopping */ = {
+			isa = PBXGroup;
+			children = (
+				DD41970D2B66208400768981 /* ShoppingList.swift */,
+				DD41970E2B66208400768981 /* ShoppingListViewModel.swift */,
+			);
+			path = Shopping;
+			sourceTree = "<group>";
+		};
+		DD41970F2B66208400768981 /* MealPlan */ = {
+			isa = PBXGroup;
+			children = (
+				DD4197102B66208400768981 /* MealPlanViewModel.swift */,
+				DD4197112B66208400768981 /* MealPlan.swift */,
+			);
+			path = MealPlan;
+			sourceTree = "<group>";
+		};
+		DD4197182B66208400768981 /* Settings */ = {
+			isa = PBXGroup;
+			children = (
+				DD4197192B66208400768981 /* AppSettings.swift */,
+				DD41971A2B66208400768981 /* AppSettingsViewModel.swift */,
+			);
+			path = Settings;
 			sourceTree = "<group>";
 		};
 		DD7908D32B69DE9700495B37 /* Managers */ = {
 			isa = PBXGroup;
 			children = (
 				DD7908C72B695BE900495B37 /* MenuManager.swift */,
-				DD7908C92B695C0000495B37 /* NavigationManager.swift */,
 			);
 			path = Managers;
+			sourceTree = "<group>";
+		};
+		DD7908DA2B6BFE5300495B37 /* Recipe */ = {
+			isa = PBXGroup;
+			children = (
+				DD4197142B66208400768981 /* FindRecipesViewModel.swift */,
+				DD4197132B66208400768981 /* FindRecipes.swift */,
+				DD41971C2B66208400768981 /* RecipeListViewModel.swift */,
+				DD41971D2B66208400768981 /* RecipeList.swift */,
+				DD4197072B66208400768981 /* AddRecipe.swift */,
+			);
+			path = Recipe;
 			sourceTree = "<group>";
 		};
 		DDB84F652B54916B00B952FA = {
@@ -301,17 +250,12 @@
 		DDB84F9B2B55985D00B952FA /* Views */ = {
 			isa = PBXGroup;
 			children = (
-				DD7908CE2B698C6B00495B37 /* MenuButton */,
-				DD4197032B66208400768981 /* AddIngredientView */,
-				DD4197062B66208400768981 /* AddRecipeView */,
-				DD41970F2B66208400768981 /* CalendarView */,
+				DD7908DA2B6BFE5300495B37 /* Recipe */,
+				DD41970F2B66208400768981 /* MealPlan */,
 				DD4197002B66208400768981 /* ContentView */,
-				DD4197122B66208400768981 /* FindRecipesView */,
-				DD4197092B66208400768981 /* MenuView */,
-				DD41971B2B66208400768981 /* RecipeListView */,
-				DD4197152B66208400768981 /* SearchIngredient */,
-				DD4197182B66208400768981 /* SettingsView */,
-				DD41970C2B66208400768981 /* ShoppingListView */,
+				DD4197092B66208400768981 /* Menu */,
+				DD4197182B66208400768981 /* Settings */,
+				DD41970C2B66208400768981 /* Shopping */,
 			);
 			path = Views;
 			sourceTree = "<group>";
@@ -341,6 +285,7 @@
 				DD4197352B6620AC00768981 /* AppConstants.swift */,
 				DD4197342B6620AC00768981 /* ShapeStyle-CustomColors.swift */,
 				DD7908D12B69D61700495B37 /* EnvironmentValues-MenuManager.swift */,
+				DD7908D82B6BDAE700495B37 /* EnvironmentValues-NavigationManager.swift */,
 			);
 			path = Utils;
 			sourceTree = "<group>";
@@ -477,37 +422,32 @@
 			buildActionMask = 2147483647;
 			files = (
 				DDB84FA72B55A65C00B952FA /* Instruction.swift in Sources */,
-				DD41972E2B66208400768981 /* SettingsView.swift in Sources */,
+				DD41972E2B66208400768981 /* AppSettings.swift in Sources */,
 				DDB84FA32B55A4EB00B952FA /* Tag.swift in Sources */,
-				DD4197222B66208400768981 /* AddRecipeView.swift in Sources */,
-				DD41972C2B66208400768981 /* SearchIngredientViewModel.swift in Sources */,
-				DD4197202B66208400768981 /* AddIngredientViewModel.swift in Sources */,
+				DD4197222B66208400768981 /* AddRecipe.swift in Sources */,
 				DD41971F2B66208400768981 /* ContentView.swift in Sources */,
 				DDB84FA12B5599D600B952FA /* Recipe.swift in Sources */,
 				DD4197272B66208400768981 /* ShoppingListViewModel.swift in Sources */,
-				DD4197212B66208400768981 /* AddIngredientView.swift in Sources */,
 				DD4197372B6620AC00768981 /* AppConstants.swift in Sources */,
-				DD4197252B66208400768981 /* MenuView.swift in Sources */,
+				DD4197252B66208400768981 /* Menu.swift in Sources */,
 				DD41972B2B66208400768981 /* FindRecipesViewModel.swift in Sources */,
 				DD7908C82B695BE900495B37 /* MenuManager.swift in Sources */,
-				DD41972A2B66208400768981 /* FindRecipesView.swift in Sources */,
-				DD4197282B66208400768981 /* CalendarViewModel.swift in Sources */,
+				DD41972A2B66208400768981 /* FindRecipes.swift in Sources */,
+				DD4197282B66208400768981 /* MealPlanViewModel.swift in Sources */,
 				DD41971E2B66208400768981 /* ContentViewModel.swift in Sources */,
-				DD41972D2B66208400768981 /* SearchIngredient.swift in Sources */,
 				DD7908D22B69D61700495B37 /* EnvironmentValues-MenuManager.swift in Sources */,
-				DD4197262B66208400768981 /* ShoppingListView.swift in Sources */,
-				DD4197232B66208400768981 /* AddRecipeViewModel.swift in Sources */,
+				DD4197262B66208400768981 /* ShoppingList.swift in Sources */,
 				DD4197302B66208400768981 /* RecipeListViewModel.swift in Sources */,
 				DDB84FA52B55A62F00B952FA /* Ingredient.swift in Sources */,
+				DD7908D92B6BDAE700495B37 /* EnvironmentValues-NavigationManager.swift in Sources */,
 				DD4197362B6620AC00768981 /* ShapeStyle-CustomColors.swift in Sources */,
 				DD7908CC2B69728000495B37 /* View-Menu.swift in Sources */,
-				DD4197292B66208400768981 /* CalendarView.swift in Sources */,
-				DD7908CA2B695C0000495B37 /* NavigationManager.swift in Sources */,
+				DD4197292B66208400768981 /* MealPlan.swift in Sources */,
 				DD4197242B66208400768981 /* MenuViewModel.swift in Sources */,
 				DD7908D02B698C8200495B37 /* MenuButton.swift in Sources */,
 				DDB84F722B54916B00B952FA /* RecipeProApp.swift in Sources */,
-				DD4197312B66208400768981 /* RecipeListView.swift in Sources */,
-				DD41972F2B66208400768981 /* SettingsViewModel.swift in Sources */,
+				DD4197312B66208400768981 /* RecipeList.swift in Sources */,
+				DD41972F2B66208400768981 /* AppSettingsViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -12,27 +12,27 @@ struct ContentView: View {
     
     var body: some View {
         TabView {
-            RecipeListView()
+            RecipeList()
                 .tabItem {
                     Label("Recipes", systemImage: Constants.Icons.Recipes)
                 }
             
-            CalendarView()
+            MealPlan()
                 .tabItem {
-                    Label("Calendar", systemImage: Constants.Icons.Calendar)
+                    Label("Meal Plan", systemImage: Constants.Icons.Calendar)
                 }
             
-            ShoppingListView()
+            ShoppingList()
                 .tabItem {
                     Label("Shopping List", systemImage: Constants.Icons.ShoppingList)
                 }
             
-            FindRecipesView()
+            FindRecipes()
                 .tabItem {
                     Label("Find Recipes", systemImage: Constants.Icons.FindRecipes)
                 }
             
-            SettingsView()
+            AppSettings()
                 .tabItem {
                     Label("Settings", systemImage: Constants.Icons.Settings)
                 }

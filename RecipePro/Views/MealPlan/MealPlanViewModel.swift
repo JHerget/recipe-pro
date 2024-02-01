@@ -7,9 +7,7 @@
 
 import Foundation
 
-extension CalendarView {
-    @Observable
-    class ViewModel {
-        
-    }
+@Observable
+final class MealPlanViewModel {
+    
 }

@@ -7,9 +7,7 @@
 
 import Foundation
 
-extension SettingsView {
-    @Observable
-    class ViewModel {
-        
-    }
+@Observable
+final class AppSettingsViewModel {
+    
 }

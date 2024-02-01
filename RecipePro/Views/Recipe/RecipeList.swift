@@ -1,5 +1,5 @@
 //
-//  ShoppingListView.swift
+//  RecipeListView.swift
 //  RecipePro
 //
 //  Created by Jordan Herget on 1/23/24.
@@ -7,13 +7,13 @@
 
 import SwiftUI
 
-struct ShoppingListView: View {
+struct RecipeList: View {
     @Environment(\.menuManager) private var menuManager
-    @State private var viewModel: ViewModel
+    @State private var viewModel: RecipeListViewModel
     
     var body: some View {
         NavigationStack {
-            Text("Shopping List")
+            Text("Recipe List")
                 .toolbar {
                     ToolbarItem(placement: .topBarLeading) {
                         MenuButton(action: menuManager.showMenu)
@@ -23,11 +23,11 @@ struct ShoppingListView: View {
     }
     
     init() {
-        let viewModel = ViewModel()
+        let viewModel = RecipeListViewModel()
         _viewModel = State(initialValue: viewModel)
     }
 }
 
 #Preview {
-    ShoppingListView()
+    RecipeList()
 }
