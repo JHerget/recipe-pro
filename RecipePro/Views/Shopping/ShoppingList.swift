@@ -12,14 +12,12 @@ struct ShoppingList: View {
     @State private var viewModel: ShoppingListViewModel
     
     var body: some View {
-        NavigationStack {
-            Text("Shopping List")
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        MenuButton(action: menuManager.showMenu)
-                    }
+        Text("Shopping List")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    MenuButton(action: menuManager.showMenu)
                 }
-        }
+            }
     }
     
     init() {

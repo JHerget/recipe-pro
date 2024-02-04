@@ -8,6 +8,6 @@
 import Foundation
 
 @Observable
-class FindRecipesViewModel {
+final class FindRecipesViewModel {
     
 }

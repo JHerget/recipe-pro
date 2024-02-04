@@ -12,13 +12,11 @@ struct AppSettings: View {
     @State private var viewModel: AppSettingsViewModel
     
     var body: some View {
-        NavigationStack {
-            Text("Settings")
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        MenuButton(action: menuManager.showMenu)
-                    }
-            }
+        Text("Settings")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    MenuButton(action: menuManager.showMenu)
+                }
         }
     }
     

@@ -12,14 +12,12 @@ struct MealPlan: View {
     @State private var viewModel: MealPlanViewModel
     
     var body: some View {
-        NavigationStack {
-            Text("Meal Plan")
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        MenuButton(action: menuManager.showMenu)
-                    }
+        Text("Meal Plan")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    MenuButton(action: menuManager.showMenu)
                 }
-        }
+            }
     }
     
     init() {

@@ -12,14 +12,15 @@ struct RecipeList: View {
     @State private var viewModel: RecipeListViewModel
     
     var body: some View {
-        NavigationStack {
-            Text("Recipe List")
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        MenuButton(action: menuManager.showMenu)
-                    }
+        Text("Recipe List")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    MenuButton(action: menuManager.showMenu)
                 }
-        }
+            }
+            .onTapGesture {
+                NavigationManager.shared.append(Recipe())
+            }
     }
     
     init() {

@@ -8,58 +8,66 @@
 import SwiftUI
 
 struct Menu: View {
-    @State private var viewModel: MenuViewModel
+    @Environment(\.menuManager) private var menuManager
     
     var body: some View {
-        NavigationStack {
+        MenuWrapper {
+            Text("RecipePro")
+                .font(.largeTitle)
+                .fontWeight(.bold)
+                .padding(.bottom)
+            
+            Group {
+                MenuItemButton("Add Recipe", systemName: Constants.Icons.Recipes) {
+                    NavigationManager.shared.append(Recipe())
+                    menuManager.hideMenu()
+                }
+                
+                MenuItemButton("Add Calendar Event", systemName: Constants.Icons.Calendar) {
+                    menuManager.hideMenu()
+                }
+                
+                MenuItemButton("Create Shopping List", systemName: Constants.Icons.ShoppingList) {
+                    menuManager.hideMenu()
+                }
+            }
+            .padding(.bottom, 8)
+        }
+    }
+}
+
+struct MenuWrapper<Content: View>: View {
+    @ViewBuilder var content: () -> Content
+    
+    var body: some View {
+        GeometryReader { geo in
             ZStack {
                 Color.primaryColor
                     .ignoresSafeArea()
                 
                 HStack {
                     VStack(alignment: .leading) {
-                        Group {
-                            addRecipe
-                            addCalendarItem
-                            createShoppingList
-                        }
-                        .padding(.bottom, 8)
+                        content()
                         
                         Spacer()
                     }
                     .foregroundColor(.white)
-                    .navigationTitle("RecipePro")
                     
                     Spacer()
                 }
                 .padding()
             }
+            .frame(width: Constants.Layout.MenuWidth)
+            .background(
+                Rectangle()
+                    .ignoresSafeArea()
+                    .shadow(color: .black, radius: 8)
+            )
+            .position(
+                x: Constants.Layout.MenuWidth / 2,
+                y: geo.frame(in: .global).height / 2
+            )
         }
-    }
-    
-    var addRecipe: some View {
-        MenuItemButton("Add Recipe", systemName: Constants.Icons.Recipes) {
-            
-        }
-    }
-    
-    var addCalendarItem: some View {
-        MenuItemButton("Add Calendar Event", systemName: Constants.Icons.Calendar) {
-            
-        }
-    }
-    
-    var createShoppingList: some View {
-        MenuItemButton("Create Shopping List", systemName: Constants.Icons.ShoppingList) {
-            
-        }
-    }
-    
-    init() {
-        let viewModel = MenuViewModel()
-        _viewModel = State(initialValue: viewModel)
-        
-        UINavigationBar.appearance().largeTitleTextAttributes = [.foregroundColor: UIColor.white]
     }
 }
 

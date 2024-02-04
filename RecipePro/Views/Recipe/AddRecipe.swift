@@ -8,15 +8,12 @@
 import SwiftData
 import SwiftUI
 
-struct AddRecipeView: View {
+struct AddRecipe: View {
     var body: some View {
-        NavigationStack {
-            Text("Add Recipe")
-                .navigationTitle("Add Recipe ")
-        }
+        Text("Add Recipe")
     }
 }
 
 #Preview {
-    AddRecipeView()
+    AddRecipe()
 }

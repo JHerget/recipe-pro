@@ -10,7 +10,7 @@ import SwiftUI
 
 struct Constants {
     struct Layout {
-        static let MenuOffset = CGFloat(300)
+        static let MenuWidth = CGFloat(300)
     }
     
     struct Colors {

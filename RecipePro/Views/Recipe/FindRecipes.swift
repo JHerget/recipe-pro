@@ -12,14 +12,12 @@ struct FindRecipes: View {
     @State private var viewModel: FindRecipesViewModel
     
     var body: some View {
-        NavigationStack {
-            Text("Find Recipes")
-                .toolbar {
-                    ToolbarItem(placement: .topBarLeading) {
-                        MenuButton(action: menuManager.showMenu)
-                    }
+        Text("Find Recipes")
+            .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    MenuButton(action: menuManager.showMenu)
                 }
-        }
+            }
     }
     
     init() {

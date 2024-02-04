@@ -1,5 +1,5 @@
 //
-//  MenuService.swift
+//  EnvironmentValues-MenuManager.swift
 //  RecipePro
 //
 //  Created by Jordan Herget on 1/30/24.
@@ -8,27 +8,17 @@
 import Foundation
 import SwiftUI
 
-protocol MenuManagerProtocol {
-    var showingMenu: Bool { get set }
-    var menuOffset: CGSize { get }
-    var hideMenuTapGesture: AnyGesture<TapGesture.Value>? { get }
-    var menuSwipeGesture: AnyGesture<DragGesture.Value> { get }
-    var showMenuShading: Color { get }
-    
-    func showMenu()
-    func hideMenu()
-}
-
 @Observable
-class MenuManager: MenuManagerProtocol {
+class MenuManager {
     var showingMenu = false
+    var pathAppend: ((any Hashable) -> Void)?
     
     var menuOffset: CGSize {
         if showingMenu {
-            return CGSize(width: Constants.Layout.MenuOffset, height: 0)
+            return CGSize.zero
         }
         
-        return CGSize.zero
+        return CGSize(width: -2*Constants.Layout.MenuWidth, height: 0)
     }
     
     var hideMenuTapGesture: AnyGesture<TapGesture.Value>? {
@@ -76,3 +66,15 @@ class MenuManager: MenuManagerProtocol {
         }
     }
 }
+
+struct MenuManagerKey: EnvironmentKey {
+    static var defaultValue = MenuManager()
+}
+
+extension EnvironmentValues {
+    var menuManager: MenuManager {
+        get { self[MenuManagerKey.self] }
+        set { self[MenuManagerKey.self] = newValue }
+    }
+}
+
