@@ -23,6 +23,10 @@ class NavigationManager {
         set { paths[path] = newValue }
     }
     
+    func getPaths() -> [Routes: NavigationPath] {
+        return paths
+    }
+    
     func append(_ value: any Hashable) {
         self[selection].append(value)
     }

@@ -8,8 +8,6 @@
 import SwiftUI
 
 struct Menu: View {
-    @Environment(\.menuManager) private var menuManager
-    
     var body: some View {
         MenuWrapper {
             Text("RecipePro")
@@ -18,18 +16,9 @@ struct Menu: View {
                 .padding(.bottom)
             
             Group {
-                MenuItemButton("Add Recipe", systemName: Constants.Icons.Recipes) {
-                    NavigationManager.shared.append(Recipe())
-                    menuManager.hideMenu()
-                }
-                
-                MenuItemButton("Add Calendar Event", systemName: Constants.Icons.Calendar) {
-                    menuManager.hideMenu()
-                }
-                
-                MenuItemButton("Create Shopping List", systemName: Constants.Icons.ShoppingList) {
-                    menuManager.hideMenu()
-                }
+                MenuItemButton("Add Recipe", systemName: Constants.Icons.Recipes, item: Recipe())
+//                MenuItemButton("Add Calendar Event", systemName: Constants.Icons.Calendar)
+//                MenuItemButton("Create Shopping List", systemName: Constants.Icons.ShoppingList)
             }
             .padding(.bottom, 8)
         }

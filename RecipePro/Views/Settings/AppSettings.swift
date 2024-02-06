@@ -8,14 +8,14 @@
 import SwiftUI
 
 struct AppSettings: View {
-    @Environment(\.menuManager) private var menuManager
+    @Environment(\.showMenu) private var showMenu
     @State private var viewModel: AppSettingsViewModel
     
     var body: some View {
         Text("Settings")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    MenuButton(action: menuManager.showMenu)
+                    MenuButton(action: showMenu)
                 }
         }
     }

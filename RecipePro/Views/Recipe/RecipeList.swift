@@ -8,18 +8,15 @@
 import SwiftUI
 
 struct RecipeList: View {
-    @Environment(\.menuManager) private var menuManager
+    @Environment(\.showMenu) private var showMenu
     @State private var viewModel: RecipeListViewModel
     
     var body: some View {
         Text("Recipe List")
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    MenuButton(action: menuManager.showMenu)
+                    MenuButton(action: showMenu)
                 }
-            }
-            .onTapGesture {
-                NavigationManager.shared.append(Recipe())
             }
     }
     

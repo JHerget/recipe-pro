@@ -1,17 +1,16 @@
 //
-//  EnvironmentValues-MenuManager.swift
+//  MenuModifierViewModel.swift
 //  RecipePro
 //
-//  Created by Jordan Herget on 1/30/24.
+//  Created by Jordan Herget on 2/6/24.
 //
 
 import Foundation
 import SwiftUI
 
 @Observable
-class MenuManager {
+final class MenuModifierViewModel {
     var showingMenu = false
-    var pathAppend: ((any Hashable) -> Void)?
     
     var menuOffset: CGSize {
         if showingMenu {
@@ -46,35 +45,11 @@ class MenuManager {
         return AnyGesture(gesture)
     }
     
-    var showMenuShading: Color {
-        if showingMenu {
-            return .gray
-        }
-        
-        return .white
-    }
-    
     func showMenu() {
-        withAnimation {
-            showingMenu = true
-        }
+        showingMenu = true
     }
     
     func hideMenu() {
-        withAnimation {
-            showingMenu = false
-        }
+        showingMenu = false
     }
 }
-
-struct MenuManagerKey: EnvironmentKey {
-    static var defaultValue = MenuManager()
-}
-
-extension EnvironmentValues {
-    var menuManager: MenuManager {
-        get { self[MenuManagerKey.self] }
-        set { self[MenuManagerKey.self] = newValue }
-    }
-}
-

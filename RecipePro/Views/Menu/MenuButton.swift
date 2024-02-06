@@ -20,23 +20,25 @@ struct MenuButton: View {
 }
 
 struct MenuItemButton: View {
+    @Environment(\.hideMenu) private var hideMenu
+    
     let label: String
     let systemName: String
-    let action: () -> Void
+    let item: any Hashable
     
     var body: some View {
-        Button(action: action) {
-            HStack {
-                Image(systemName: systemName)
-                Text(label)
-            }
-            .fontWeight(.bold)
+        Button {
+            NavigationManager.shared.append(item)
+            hideMenu()
+        } label: {
+            Label(label, systemImage: systemName)
+                .fontWeight(.bold)
         }
     }
     
-    init(_ label: String, systemName: String, action: @escaping () -> Void) {
+    init(_ label: String, systemName: String, item: any Hashable) {
         self.label = label
         self.systemName = systemName
-        self.action = action
+        self.item = item
     }
 }
