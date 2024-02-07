@@ -25,5 +25,7 @@ struct Constants {
         static let FindRecipes = "doc.text.magnifyingglass"
         static let Settings = "gearshape"
         static let Hamburger = "line.3.horizontal"
+        static let Groceries = "cart"
+        static let Ingredient = "leaf"
     }
 }

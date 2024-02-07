@@ -36,4 +36,10 @@ class Ingredient: Identifiable {
         self.name = name
         self.tags = tags
     }
+    
+    init() {
+        self.id = UUID()
+        self.name = ""
+        self.tags = []
+    }
 }

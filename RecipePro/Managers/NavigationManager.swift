@@ -16,15 +16,9 @@ class NavigationManager {
     private var paths: [Routes: NavigationPath] = [:]
     var selection = Routes.recipeList
     
-    private init() {}
-    
     subscript(path: Routes) -> NavigationPath {
         get { paths[path, default: NavigationPath()] }
         set { paths[path] = newValue }
-    }
-    
-    func getPaths() -> [Routes: NavigationPath] {
-        return paths
     }
     
     func append(_ value: any Hashable) {
