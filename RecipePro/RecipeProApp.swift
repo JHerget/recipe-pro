@@ -21,7 +21,7 @@ struct RecipeProApp: App {
     
     init() {
         do {
-            let schema = Schema([Recipe.self, RecipePart.self, Instruction.self, IngredientItem.self, Ingredient.self, Tag.self, CalendarItem.self, GroceryList.self])
+            let schema = Schema([Recipe.self, RecipePart.self, Instruction.self, IngredientItem.self, Ingredient.self, Tag.self])
             container = try ModelContainer(for: schema)
         } catch {
             fatalError("Unable to create a ModelContainer for RecipePro")

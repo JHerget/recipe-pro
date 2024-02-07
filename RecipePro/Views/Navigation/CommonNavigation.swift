@@ -18,6 +18,7 @@ struct CommonNavigation<Content: View>: View {
                 .navigationDestination(for: Recipe.self) { recipe in
                     AddRecipe()
                 }
+                .environment(\.navigationPath, .init(path: $path))
         }
     }
 }

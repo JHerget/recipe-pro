@@ -9,46 +9,46 @@ import Foundation
 import SwiftUI
 
 struct TabNavigation: View {
-    @State private var navigationManager = NavigationManager.shared
+    @State private var viewModel = TabNavigationViewModel()
     
     var body: some View {
-        TabView(selection: $navigationManager.selection) {
-            CommonNavigation(path: $navigationManager[.recipeList]) {
+        TabView(selection: $viewModel.selection) {
+            CommonNavigation(path: $viewModel[.recipeList]) {
                 RecipeList()
             }
-            .tag(NavigationManager.Routes.recipeList)
+            .tag(TabNavigationViewModel.Routes.recipeList)
             .tabItem {
                 Label("Recipes", systemImage: Constants.Icons.Recipes)
             }
             
-            CommonNavigation(path: $navigationManager[.mealPlan]) {
+            CommonNavigation(path: $viewModel[.mealPlan]) {
                 MealPlan()
             }
-            .tag(NavigationManager.Routes.mealPlan)
+            .tag(TabNavigationViewModel.Routes.mealPlan)
             .tabItem {
                 Label("Meal Plan", systemImage: Constants.Icons.Calendar)
             }
             
-            CommonNavigation(path: $navigationManager[.shoppingList]) {
+            CommonNavigation(path: $viewModel[.shoppingList]) {
                 ShoppingList()
             }
-            .tag(NavigationManager.Routes.shoppingList)
+            .tag(TabNavigationViewModel.Routes.shoppingList)
             .tabItem {
                 Label("Shopping List", systemImage: Constants.Icons.ShoppingList)
             }
             
-            CommonNavigation(path: $navigationManager[.findRecipes]) {
+            CommonNavigation(path: $viewModel[.findRecipes]) {
                 FindRecipes()
             }
-            .tag(NavigationManager.Routes.findRecipes)
+            .tag(TabNavigationViewModel.Routes.findRecipes)
             .tabItem {
                 Label("Find Recipes", systemImage: Constants.Icons.FindRecipes)
             }
             
-            CommonNavigation(path: $navigationManager[.appSettings]) {
+            CommonNavigation(path: $viewModel[.appSettings]) {
                 AppSettings()
             }
-            .tag(NavigationManager.Routes.appSettings)
+            .tag(TabNavigationViewModel.Routes.appSettings)
             .tabItem {
                 Label("Settings", systemImage: Constants.Icons.Settings)
             }

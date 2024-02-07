@@ -8,21 +8,14 @@
 import SwiftUI
 
 struct RecipeList: View {
-    @Environment(\.showMenu) private var showMenu
-    @State private var viewModel: RecipeListViewModel
+    @Environment(\.navigationPath) private var navigationPath
+    @State private var viewModel = RecipeListViewModel()
     
     var body: some View {
         Text("Recipe List")
-            .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    MenuButton(action: showMenu)
-                }
+            .onTapGesture {
+                navigationPath.append(Recipe())
             }
-    }
-    
-    init() {
-        let viewModel = RecipeListViewModel()
-        _viewModel = State(initialValue: viewModel)
     }
 }
 
