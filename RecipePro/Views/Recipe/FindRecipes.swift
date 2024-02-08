@@ -7,12 +7,14 @@
 
 import SwiftUI
 
-struct FindRecipesView: View {
+struct FindRecipes: View {
+    @State private var viewModel = FindRecipesViewModel()
+    
     var body: some View {
         Text("Find Recipes")
     }
 }
 
 #Preview {
-    FindRecipesView()
+    FindRecipes()
 }

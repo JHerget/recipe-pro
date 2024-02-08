@@ -7,12 +7,14 @@
 
 import SwiftUI
 
-struct ShoppingListView: View {
+struct ShoppingList: View {
+    @State private var viewModel = ShoppingListViewModel()
+    
     var body: some View {
         Text("Shopping List")
     }
 }
 
 #Preview {
-    ShoppingListView()
+    ShoppingList()
 }

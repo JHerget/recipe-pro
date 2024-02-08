@@ -7,12 +7,14 @@
 
 import SwiftUI
 
-struct SettingsView: View {
+struct AppSettings: View {
+    @State private var viewModel = AppSettingsViewModel()
+    
     var body: some View {
         Text("Settings")
     }
 }
 
 #Preview {
-    SettingsView()
+    AppSettings()
 }

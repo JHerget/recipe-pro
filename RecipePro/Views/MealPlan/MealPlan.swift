@@ -7,12 +7,14 @@
 
 import SwiftUI
 
-struct CalendarView: View {
+struct MealPlan: View {
+    @State private var viewModel = MealPlanViewModel()
+    
     var body: some View {
-        Text("Calendar")
+        Text("Meal Plan")
     }
 }
 
 #Preview {
-    CalendarView()
+    MealPlan()
 }
