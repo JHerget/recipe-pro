@@ -5,13 +5,12 @@
 //  Created by Jordan Herget on 1/15/24.
 //
 
-import Foundation
 import SwiftData
 import SwiftUI
 
 @Model
 class Recipe: Identifiable {
-    let id: UUID
+    let id = UUID()
     var name: String
     @Attribute(.externalStorage) var imageData: Data?
     var tags: [Tag]
@@ -27,23 +26,28 @@ class Recipe: Identifiable {
         return Image(systemName: "photo.circle.fill")
     }
     
-    init(id: UUID, name: String, imageData: Data? = nil, tags: [Tag], parts: [RecipePart]) {
-        self.id = id
+    init(name: String, imageData: Data?, tags: [Tag], parts: [RecipePart]) {
         self.name = name
         self.imageData = imageData
         self.tags = tags
         self.parts = parts
     }
+    
+    init() {
+        self.name = ""
+        self.imageData = nil
+        self.tags = []
+        self.parts = []
+    }
 }
 
 @Model
 class RecipePart: Identifiable {
-    let id: UUID
+    let id = UUID()
     var ingredients: [IngredientItem]
     var instructions: [Instruction]
     
-    init(id: UUID, ingredients: [IngredientItem], instructions: [Instruction]) {
-        self.id = id
+    init(ingredients: [IngredientItem], instructions: [Instruction]) {
         self.ingredients = ingredients
         self.instructions = instructions
     }
