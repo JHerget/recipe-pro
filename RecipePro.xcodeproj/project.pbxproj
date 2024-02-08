@@ -148,13 +148,6 @@
 			path = Settings;
 			sourceTree = "<group>";
 		};
-		DD7908D32B69DE9700495B37 /* Managers */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Managers;
-			sourceTree = "<group>";
-		};
 		DD7908DA2B6BFE5300495B37 /* Recipe */ = {
 			isa = PBXGroup;
 			children = (
@@ -210,10 +203,8 @@
 			isa = PBXGroup;
 			children = (
 				DD91E3952B730FDE00D627D8 /* Components */,
-				DD7908D32B69DE9700495B37 /* Managers */,
 				DDB84F9C2B55987700B952FA /* Models */,
 				DDB84F9B2B55985D00B952FA /* Views */,
-				DDB84F9D2B55988100B952FA /* Services */,
 				DDB84F772B54916D00B952FA /* Preview Content */,
 				DDB84F752B54916D00B952FA /* Assets.xcassets */,
 				DDB84F712B54916B00B952FA /* RecipeProApp.swift */,
@@ -269,13 +260,6 @@
 				DDB84FA62B55A65C00B952FA /* Instruction.swift */,
 			);
 			path = Models;
-			sourceTree = "<group>";
-		};
-		DDB84F9D2B55988100B952FA /* Services */ = {
-			isa = PBXGroup;
-			children = (
-			);
-			path = Services;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
