@@ -9,7 +9,7 @@ import Foundation
 import SwiftUI
 
 @Observable
-final class TabNavigationViewModel {
+final class NavigationActions {
     enum Routes { case recipeList, mealPlan, shoppingList, findRecipes, appSettings }
     
     private var paths: [Routes: NavigationPath] = [:]

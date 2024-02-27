@@ -13,8 +13,13 @@ class Tag: Identifiable {
     let id: UUID
     var name: String
     
-    init(id: UUID, name: String) {
-        self.id = id
+    init(_ name: String) {
+        self.id = UUID()
         self.name = name
+    }
+    
+    init() {
+        self.id = UUID()
+        self.name = ""
     }
 }

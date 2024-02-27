@@ -8,14 +8,8 @@
 import SwiftUI
 
 struct RecipeList: View {
-    @Environment(\.navigationPath) private var navigationPath
-    @State private var viewModel = RecipeListViewModel()
-    
     var body: some View {
         Text("Recipe List")
-            .onTapGesture {
-                navigationPath.append(Recipe())
-            }
     }
 }
 

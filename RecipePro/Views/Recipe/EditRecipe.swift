@@ -8,12 +8,12 @@
 import SwiftData
 import SwiftUI
 
-struct AddRecipe: View {
+struct EditRecipe: View {
     var body: some View {
-        Text("Add Recipe")
+        Text("Edit Recipe")
     }
 }
 
 #Preview {
-    AddRecipe()
+    EditRecipe()
 }

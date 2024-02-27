@@ -8,10 +8,18 @@
 import SwiftUI
 
 struct AppSettings: View {
-    @State private var viewModel = AppSettingsViewModel()
-    
     var body: some View {
-        Text("Settings")
+        List {
+            Section("Ingredients") {
+                NavigationLink(value: IngredientListDestination()) {
+                    SettingsOption("All Ingredients", systemName: Constants.Icons.Ingredient, iconColor: .orange)
+                }
+                NavigationLink(value: TagListEditDestination()) {
+                    SettingsOption("Tags", systemName: Constants.Icons.Tag, iconColor: .cyan)
+                }
+            }
+        }
+        .navigationTitle("Settings")
     }
 }
 

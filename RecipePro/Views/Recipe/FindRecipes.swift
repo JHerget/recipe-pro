@@ -8,8 +8,6 @@
 import SwiftUI
 
 struct FindRecipes: View {
-    @State private var viewModel = FindRecipesViewModel()
-    
     var body: some View {
         Text("Find Recipes")
     }
