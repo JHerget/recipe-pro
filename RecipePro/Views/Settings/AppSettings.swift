@@ -16,6 +16,7 @@ struct AppSettings: View {
                 }
                 NavigationLink(value: TagListEditDestination()) {
                     SettingsOption("Tags", systemName: Constants.Icons.Tag, iconColor: .cyan)
+                        .accessibilityIdentifier("AppSettings Tags")
                 }
             }
         }
