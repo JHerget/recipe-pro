@@ -24,6 +24,7 @@ struct EditTag: View {
             Form {
                 Section {
                     TextField("Tag Name", text: $tagName)
+                        .accessibilityIdentifier("Tag Name")
                 } footer: {
                     if !canSave && tagName != tag.name {
                         Text(nameErrorMessage.rawValue)
@@ -35,6 +36,7 @@ struct EditTag: View {
                     HStack {
                         Spacer()
                         Button("Delete Tag", role: .destructive, action: showDeleteConfirmation)
+                            .accessibilityIdentifier("Delete Tag")
                         Spacer()
                     }
                 }
@@ -47,11 +49,13 @@ struct EditTag: View {
                     saveTag(tag)
                     dismiss()
                 }
+                .accessibilityIdentifier("Save Tag")
                 .disabled(!canSave)
             }
             
             ToolbarItem(placement: .topBarLeading) {
                 Button("Cancel") { dismiss() }
+                    .accessibilityIdentifier("Cancel Edit Tag")
             }
         }
         .confirmationDialog(
@@ -59,10 +63,12 @@ struct EditTag: View {
             isPresented: $showingDeleteConfirmation, presenting: tag
         ) { tag in
             Button("Cancel", role: .cancel) {}
+                .accessibilityIdentifier("Cancel Delete Tag")
             Button("Delete", role: .destructive) {
                 deleteTag(tag)
                 dismiss()
             }
+            .accessibilityIdentifier("Confirm Delete Tag")
         } message: { _ in
             Text("Are you sure you want to delete this tag?")
         }

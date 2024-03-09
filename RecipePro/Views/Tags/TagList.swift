@@ -32,6 +32,7 @@ struct TagList<Content: View>: View {
                 Button(action: addTag){
                     Image(systemName: Constants.Icons.Add)
                 }
+                .accessibilityIdentifier("Add Tag")
             }
         }
         .sheet(item: $selectedTag) { tag in
