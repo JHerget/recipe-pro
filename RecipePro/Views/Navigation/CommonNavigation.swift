@@ -15,11 +15,14 @@ struct CommonNavigation<Content: View>: View {
     var body: some View {
         NavigationStack(path: $path) {
             content()
-                .navigationDestination(for: IngredientListDestination.self) { _ in
-                    IngredientList()
+                .navigationDestination(for: IngredientListEditDestination.self) { _ in
+                    IngredientListEdit(vm: IngredientViewModel())
                 }
                 .navigationDestination(for: TagListEditDestination.self) { _ in
-                    TagListEdit()
+                    TagListEdit(vm: TagViewModel())
+                }
+                .navigationDestination(for: RecipeDetailsDestination.self) {
+                    RecipeDetails(vm: RecipeDetailsViewModel(recipe: $0.recipe))
                 }
                 .environment(\.navigationPath, .init(path: $path))
         }

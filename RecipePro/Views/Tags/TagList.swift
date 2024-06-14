@@ -5,51 +5,65 @@
 //  Created by Jordan Herget on 2/10/24.
 //
 
-import SwiftData
+import Foundation
 import SwiftUI
 
+@MainActor
 struct TagList<Content: View>: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: \Tag.name) private var tags: [Tag]
-    
-    @State private var searchText = ""
-    @State private var selectedTag: Tag?
-    
+    @Bindable var vm: TagViewModel
+    var sortBy: ((Tag, Tag) -> Bool)?
     @ViewBuilder var content: (_ tag: Tag) -> Content
     
     var body: some View {
-        List(filteredTags) { tag in
+        List(filteredSortedTags) { tag in
             content(tag)
                 .contextMenu {
-                    Button("Edit") { selectTag(tag) }
-                    Button("Delete", role: .destructive) { deleteTag(tag) }
+                    Button("Edit") { vm.selectTag(tag) }
+                    Button("Delete", role: .destructive) { vm.deleteTag(tag) }
                 }
         }
-        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Tag name")
         .navigationTitle("Ingredient Tags")
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: addTag){
-                    Image(systemName: Constants.Icons.Add)
-                }
-                .accessibilityIdentifier("Add Tag")
-            }
-        }
-        .sheet(item: $selectedTag) { tag in
-            ModalCommonNavigation {
-                EditTag(tag: tag)
-            }
-            .presentationDetents([.medium, .large])
-        }
+        .searchable(text: $vm.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Tag name")
+        .overlay { contentUnavailable }
+        .addItemToolbar { vm.selectTag() }
+        .tagEditor(tag: $vm.tagEditor)
     }
 }
 
 extension TagList {
-    var filteredTags: [Tag] {
-        searchText.isEmpty ? tags : tags.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
+    var filteredSortedTags: [Tag] {
+        if let sortBy {
+            return vm.filteredTags.sorted(by: sortBy)
+        }
+        
+        return vm.filteredTags
     }
     
-    func addTag() { selectedTag = Tag() }
-    func selectTag(_ tag: Tag) { selectedTag = tag }
-    func deleteTag(_ tag: Tag) { modelContext.delete(tag) }
+    @ViewBuilder var contentUnavailable: some View {
+        if vm.tags.isEmpty {
+            ContentUnavailableView {
+                Label("No tags", systemImage: Constants.Icons.TagCircleFilled)
+            } description: {
+                Text("Add a tag to view it here")
+            }
+        } else if vm.filteredTags.isEmpty {
+            ContentUnavailableView {
+                Label("No Results", systemImage: Constants.Icons.MagnifyingGlass)
+            } description: {
+                Text("Check the spelling or try a new search.")
+                Button("Add new tag \"\(vm.searchText)\"") {
+                    vm.quickAddTag(name: vm.searchText)
+                }
+            }
+        }
+    }
+}
+
+#Preview {
+    let container = SwiftDataManager.container
+    
+    return NavigationStack {
+        TagList(vm: TagViewModel()) { _ in }
+    }
+    .modelContainer(container)
 }

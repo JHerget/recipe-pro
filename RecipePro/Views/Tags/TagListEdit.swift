@@ -10,27 +10,21 @@ import SwiftUI
 struct TagListEditDestination: Destination {}
 
 struct TagListEdit: View {
-    @State private var selectedTag: Tag?
+    @Bindable var vm: TagViewModel
     
     var body: some View {
-        TagList { tag in
-            Button(tag.name) {
-                selectTag(tag)
-            }
+        TagList(vm: vm) { tag in
+            Button(tag.name) { vm.selectTag(tag) }
         }
-        .sheet(item: $selectedTag) { tag in
-            ModalCommonNavigation {
-                EditTag(tag: tag)
-            }
-            .presentationDetents([.medium, .large])
-        }
-    }
-    
-    func selectTag(_ tag: Tag) {
-        selectedTag = tag
+        .tagEditor(tag: $vm.tagEditor)
     }
 }
 
 #Preview {
-    TagListEdit()
+    let container = SwiftDataManager.container
+    
+    return NavigationStack {
+        TagListEdit(vm: TagViewModel())
+    }
+    .modelContainer(container)
 }
