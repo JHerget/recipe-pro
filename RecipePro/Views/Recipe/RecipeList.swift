@@ -7,12 +7,58 @@
 
 import SwiftUI
 
+@MainActor
 struct RecipeList: View {
+    @Bindable var vm = RecipeViewModel()
+    
     var body: some View {
-        Text("Recipe List")
+        VStack {
+            List(vm.filteredRecipes) { recipe in
+                NavigationLink(value: RecipeDetailsDestination(recipe: recipe)) {
+                    RecipeListItem(recipe: recipe)
+                }
+                .contextMenu {
+                    Button("Edit") { vm.selectRecipe(recipe) }
+                    Button("Delete", role: .destructive) { vm.deleteRecipe(recipe) }
+                }
+            }
+        }
+        .navigationTitle("Recipes")
+        .searchable(text: $vm.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Recipe name")
+        .overlay { contentUnavailable }
+        .addItemToolbar { vm.selectRecipe() }
+        .recipeEditor(recipe: $vm.recipeEditor)
+    }
+}
+
+extension RecipeList {
+    @ViewBuilder var contentUnavailable: some View {
+        if vm.recipes.isEmpty {
+            ContentUnavailableView {
+                Label("No recipes", systemImage: Constants.Icons.RecipesFilled)
+            } description: {
+                Text("Add a recipe to view it here")
+            }
+        } else if vm.filteredRecipes.isEmpty {
+            ContentUnavailableView {
+                Label("No Results", systemImage: Constants.Icons.MagnifyingGlass)
+            } description: {
+                Text("Check the spelling or try a new search.")
+                Button("Add new recipe \"\(vm.searchText)\"") {
+                    vm.quickAddRecipe(name: vm.searchText)
+                }
+            }
+        }
     }
 }
 
 #Preview {
-    RecipeList()
+    let container = SwiftDataManager.container
+    
+    return NavigationStack {
+        NavigationStack {
+            RecipeList()
+        }
+    }
+    .modelContainer(container)
 }

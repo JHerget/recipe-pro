@@ -6,55 +6,64 @@
 //
 
 import Foundation
-import SwiftData
 import SwiftUI
 
-struct IngredientListDestination: Destination {}
-
-struct IngredientList: View {
-    @Environment(\.modelContext) private var modelContext
-    @Query(sort: \Ingredient.name) private var ingredients: [Ingredient]
-    
-    @State private var selectedIngredient: Ingredient?
-    @State private var searchText = ""
+@MainActor
+struct IngredientList<Content: View>: View {
+    @Bindable var vm: IngredientViewModel
+    var sortBy: ((Ingredient, Ingredient) -> Bool)?
+    @ViewBuilder var content: (_ ingredient: Ingredient) -> Content
     
     var body: some View {
-        List(filteredIngredients) { ingredient in
-            Button(ingredient.name) { selectIngredient(ingredient) }
+        List(filteredSortedIngredients) { ingredient in
+            content(ingredient)
+                .contextMenu {
+                    Button("Edit") { vm.selectIngredient(ingredient) }
+                    Button("Delete", role: .destructive) { vm.deleteIngredient(ingredient) }
+                }
         }
-        .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: newIngredient) {
-                    Image(systemName: Constants.Icons.Add)
+        .navigationTitle("Ingredients")
+        .searchable(text: $vm.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Ingredient name")
+        .overlay { contentUnavailable }
+        .addItemToolbar { vm.selectIngredient() }
+        .ingredientEditor(ingredient: $vm.ingredientEditor)
+    }
+}
+
+extension IngredientList {
+    var filteredSortedIngredients: [Ingredient] {
+        if let sortBy {
+            return vm.filteredIngredients.sorted(by: sortBy)
+        }
+        
+        return vm.filteredIngredients
+    }
+    
+    @ViewBuilder var contentUnavailable: some View {
+        if vm.ingredients.isEmpty {
+            ContentUnavailableView {
+                Label("No ingredients", systemImage: Constants.Icons.IngredientFilled)
+            } description: {
+                Text("Add an ingredient to view it here")
+            }
+        } else if vm.filteredIngredients.isEmpty {
+            ContentUnavailableView {
+                Label("No Results", systemImage: Constants.Icons.MagnifyingGlass)
+            } description: {
+                Text("Check the spelling or try a new search.")
+                Button("Add new ingredient \"\(vm.searchText)\"") {
+                    vm.quickAddIngredient(name: vm.searchText)
                 }
             }
         }
-        .searchable(text: $searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Ingredient name")
-        .navigationTitle("Ingredients")
-        .sheet(item: $selectedIngredient) { ingredient in
-            ModalCommonNavigation {
-                EditIngredient(ingredient: ingredient)
-            }
-        }
     }
-}
-
-extension IngredientList {
-    var filteredIngredients: [Ingredient] {
-        searchText.isEmpty ? ingredients : ingredients.filter { $0.name.localizedCaseInsensitiveContains(searchText) }
-    }
-}
-
-extension IngredientList {
-    func newIngredient() { selectedIngredient = Ingredient() }
-    func selectIngredient(_ ingredient: Ingredient) { selectedIngredient = ingredient }
 }
 
 #Preview {
-    let container = SwiftDataManager.PreviewContainer
+    let container = SwiftDataManager.container
     
     return NavigationStack {
-        IngredientList()
+        IngredientList(vm: IngredientViewModel()) { _ in }
     }
     .modelContainer(container)
 }

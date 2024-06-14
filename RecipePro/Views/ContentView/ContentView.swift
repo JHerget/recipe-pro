@@ -10,10 +10,12 @@ import SwiftUI
 struct ContentView: View {
     var body: some View {
         TabNavigation()
-            .accentColor(.primaryColor)
     }
 }
 
 #Preview {
-    ContentView()
+    let container = SwiftDataManager.container
+    
+    return ContentView()
+        .modelContainer(container)
 }

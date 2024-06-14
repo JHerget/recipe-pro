@@ -13,7 +13,7 @@ struct RecipeProApp: App {
     var body: some Scene {
         WindowGroup {
             ContentView()
-                .modelContainer(SwiftDataManager.AppContainer)
+                .modelContainer(SwiftDataManager.container)
         }
     }
 }

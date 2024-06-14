@@ -7,8 +7,16 @@
 
 import Foundation
 
-enum NameError: String {
-    case empty = "A name must be provided"
-    case notUnique = "Please provide a unique name"
-    case none
+enum NameError: Error {
+    case empty
+    case notUnique
+    
+    var description: String {
+        switch(self) {
+        case .empty:
+            return "A name must be provided."
+        case .notUnique:
+            return "This name must be unique."
+        }
+    }
 }

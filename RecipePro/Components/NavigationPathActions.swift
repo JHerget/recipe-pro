@@ -30,7 +30,7 @@ struct NavigationPathActions {
 }
 
 struct NavigationPathActionsKey: EnvironmentKey {
-    static var defaultValue = NavigationPathActions(path: .constant(NavigationPath()))
+    nonisolated(unsafe) static var defaultValue = NavigationPathActions(path: .constant(NavigationPath()))
 }
 
 extension EnvironmentValues {
