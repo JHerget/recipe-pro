@@ -17,12 +17,15 @@ struct CommonNavigation<Content: View>: View {
             content()
                 .navigationDestination(for: IngredientListEditDestination.self) { _ in
                     IngredientListEdit(vm: IngredientViewModel())
+                        .navigationBarBackButton()
                 }
                 .navigationDestination(for: TagListEditDestination.self) { _ in
                     TagListEdit(vm: TagViewModel())
+                        .navigationBarBackButton()
                 }
                 .navigationDestination(for: RecipeDetailsDestination.self) {
                     RecipeDetails(vm: RecipeDetailsViewModel(recipe: $0.recipe))
+                        .navigationBarBackButton(background: .visible)
                 }
                 .environment(\.navigationPath, .init(path: $path))
         }

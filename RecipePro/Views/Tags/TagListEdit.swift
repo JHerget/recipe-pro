@@ -21,7 +21,7 @@ struct TagListEdit: View {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         TagListEdit(vm: TagViewModel())

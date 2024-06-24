@@ -39,6 +39,7 @@ extension SwiftDataManaging {
 @MainActor
 struct SwiftDataManager {
     static let shared = SwiftDataManager()
+    static let preview = SwiftDataManager(storedInMemory: true)
     
     private let schema: [any PersistentModel.Type]
     private let modelContainer: ModelContainer
@@ -52,14 +53,23 @@ struct SwiftDataManager {
         shared.modelContext
     }
     
+    static var previewContainer: ModelContainer {
+        preview.modelContainer
+    }
+    
     init(
         schema: [any PersistentModel.Type] = .all,
-        modelContainer: ModelContainer? = nil
+        modelContainer: ModelContainer? = nil,
+        storedInMemory: Bool = false
     ) {
         self.schema = schema
-        self.modelContainer = modelContainer ?? .forTypes(schema, memoryOnly: false)
+        self.modelContainer = modelContainer ?? .forTypes(schema, memoryOnly: storedInMemory)
         
         modelContext = self.modelContainer.mainContext
+        
+        if storedInMemory {
+            self.modelContainer.insertTestData()
+        }
     }
 }
 
@@ -102,5 +112,52 @@ extension ModelContainer {
         } catch {
             fatalError("Failed to create a ModelContainer.")
         }
+    }
+    
+    @MainActor func insertTestData() {
+        let ingredients1 = [
+            IngredientItem(ingredient: Ingredient(name: "Water", tags: []), amount: 3, unit: .cup),
+            IngredientItem(ingredient: Ingredient(name: "Salt", tags: []), amount: 1, unit: .pinch),
+            IngredientItem(ingredient: Ingredient(name: "Carrot", tags: []), amount: 5, unit: .none),
+            IngredientItem(ingredient: Ingredient(name: "Beef Broth", tags: []), amount: 6, unit: .cup),
+            IngredientItem(ingredient: Ingredient(name: "Potato", tags: []), amount: 5, unit: .none),
+            IngredientItem(ingredient: Ingredient(name: "Onion", tags: []), amount: 1, unit: .none)
+        ]
+        
+        let instructions1 = [
+            Instruction(text: "Wash, peel, and cube the potatoes and carrots and add them to the crock pot."),
+            Instruction(text: "Dice the onion and add it to the crock pot."),
+            Instruction(text: "Add the water and beef broth to the crock pot and mix it together. Add a pinch of salt."),
+            Instruction(text: "Cube the beef and add it to the crock pot."),
+            Instruction(text: "Cook everything on high for 3 hours.")
+        ]
+        
+        let ingredients2 = [
+            IngredientItem(ingredient: Ingredient(name: "Flour", tags: []), amount: 3, unit: .cup),
+            IngredientItem(ingredient: Ingredient(name: "Yeast", tags: []), amount: 1, unit: .pinch),
+            IngredientItem(ingredient: Ingredient(name: "Butter", tags: []), amount: 5, unit: .none)
+        ]
+        
+       let instructions2 = [
+            Instruction(text: "Mix all of the ingredients together in a bowl."),
+            Instruction(text: "Cover the bowl with a rag and let it rise for 1 hour, or until doubled in size."),
+            Instruction(text: "Divide the dough into fist-sized balls and put on a cookie sheet."),
+            Instruction(text: "Cover the balls and let them rise for 30 additional minutes."),
+            Instruction(text: "Cook in the oven at 375 for 20 minutes.")
+        ]
+        
+        let tags = [
+            Tag("Healthy"),
+            Tag("Mom's Recipes"),
+            Tag("Soup")
+        ]
+        
+        let recipe = Recipe(name: "Potato Stew", tags: tags, parts: [
+            RecipePart(name: "Stew", ingredients: ingredients1, instructions: instructions1),
+//            RecipePart(name: "Rolls", ingredients: ingredients2, instructions: instructions2)
+        ])
+        
+        self.mainContext.insert(recipe)
+        Recipe.sampleRecipe = recipe
     }
 }

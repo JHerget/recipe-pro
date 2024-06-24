@@ -24,13 +24,7 @@ struct RecipeEditor: View {
                 .bold()
                 .padding()
             
-            if vm.editRecipe.parts.count > 1 {
-                ForEach($vm.editRecipe.parts) { $part in
-                    RecipeSection(name: $part.name, delete: vm.showSectionDeleteConfirmation) {
-                        RecipePartEditor(vm: vm, part: $part)
-                    }
-                }
-            } else {
+            if vm.editRecipe.parts.count == 1 {
                 RecipePartEditor(vm: vm, part: $vm.editRecipe.parts[0])
             }
         }
@@ -51,7 +45,7 @@ extension View {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         RecipeEditor(vm: RecipeEditorViewModel())

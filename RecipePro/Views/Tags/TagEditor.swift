@@ -39,7 +39,7 @@ extension View {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         TagEditor(vm: TagEditorViewModel())

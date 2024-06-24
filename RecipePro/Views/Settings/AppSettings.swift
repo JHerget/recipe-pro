@@ -12,10 +12,10 @@ struct AppSettings: View {
         List {
             Section("Ingredients") {
                 NavigationLink(value: IngredientListEditDestination()) {
-                    SettingsOption("All Ingredients", systemName: Constants.Icons.Ingredient, iconColor: .orange)
+                    SettingsOption("All Ingredients", systemName: .carrot, iconColor: .orange)
                 }
                 NavigationLink(value: TagListEditDestination()) {
-                    SettingsOption("Tags", systemName: Constants.Icons.Tag, iconColor: .cyan)
+                    SettingsOption("Tags", systemName: .tag, iconColor: .cyan)
                 }
             }
         }

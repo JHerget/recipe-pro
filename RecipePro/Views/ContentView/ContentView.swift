@@ -14,7 +14,7 @@ struct ContentView: View {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return ContentView()
         .modelContainer(container)

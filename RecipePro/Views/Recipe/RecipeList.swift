@@ -35,16 +35,17 @@ extension RecipeList {
     @ViewBuilder var contentUnavailable: some View {
         if vm.recipes.isEmpty {
             ContentUnavailableView {
-                Label("No recipes", systemImage: Constants.Icons.RecipesFilled)
+                Label("No recipes", systemImage: .bookPagesFilled)
             } description: {
                 Text("Add a recipe to view it here")
             }
         } else if vm.filteredRecipes.isEmpty {
             ContentUnavailableView {
-                Label("No Results", systemImage: Constants.Icons.MagnifyingGlass)
+                Label("No Results", systemImage: .magnifyingGlass)
             } description: {
                 Text("Check the spelling or try a new search.")
                 Button("Add new recipe \"\(vm.searchText)\"") {
+                    hideKeyboard()
                     vm.quickAddRecipe(name: vm.searchText)
                 }
             }
@@ -53,7 +54,7 @@ extension RecipeList {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         NavigationStack {

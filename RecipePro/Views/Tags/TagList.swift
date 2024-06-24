@@ -42,16 +42,17 @@ extension TagList {
     @ViewBuilder var contentUnavailable: some View {
         if vm.tags.isEmpty {
             ContentUnavailableView {
-                Label("No tags", systemImage: Constants.Icons.TagCircleFilled)
+                Label("No tags", systemImage: .tagCircleFilled)
             } description: {
                 Text("Add a tag to view it here")
             }
         } else if vm.filteredTags.isEmpty {
             ContentUnavailableView {
-                Label("No Results", systemImage: Constants.Icons.MagnifyingGlass)
+                Label("No Results", systemImage: .magnifyingGlass)
             } description: {
                 Text("Check the spelling or try a new search.")
                 Button("Add new tag \"\(vm.searchText)\"") {
+                    hideKeyboard()
                     vm.quickAddTag(name: vm.searchText)
                 }
             }
@@ -60,7 +61,7 @@ extension TagList {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         TagList(vm: TagViewModel()) { _ in }

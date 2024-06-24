@@ -8,48 +8,10 @@
 import Foundation
 import SwiftUI
 
-struct Constants {
-    struct Colors {
-        static let PrimaryColor = Color(red: 0.32, green: 0.44, blue: 0.65)
-        static let SecondaryColor = Color(red: 0.43, green: 0.53, blue: 0.76)
-    }
-    
-    struct Icons {
-        static let Recipes = "book.pages"
-        static let RecipesFilled = "book.pages.fill"
-        static let Calendar = "calendar"
-        static let ShoppingList = "list.bullet.rectangle.portrait"
-        static let FindRecipes = "doc.text.magnifyingglass"
-        static let Settings = "gearshape"
-        static let Groceries = "cart"
-        static let Ingredient = "carrot"
-        static let IngredientFilled = "carrot.fill"
-        static let Tag = "tag"
-        static let TagCircleFilled = "tag.circle.fill"
-        static let TagFilled = "tag.fill"
-        static let Add = "plus"
-        static let AddFilled = "plus.circle.fill"
-        static let XFilled = "xmark.circle.fill"
-        static let Checkmark = "checkmark"
-        static let PhotoRectangleFilled = "photo.fill.on.rectangle.fill"
-        static let PhotoFilled = "photo.circle.fill"
-        static let PencilFilled = "pencil.circle.fill"
-        static let ChevronUp = "chevron.up"
-        static let ChevronDown = "chevron.down"
-        static let ChevronLeft = "chevron.left"
-        static let ChevronRight = "chevron.right"
-        static let MinusCircleFilled = "minus.circle.fill"
-        static let Trash = "trash"
-        static let EllipsisCircle = "ellipsis.circle"
-        static let AddNote = "note.text.badge.plus"
-        static let MagnifyingGlass = "magnifyingglass"
-    }
-}
-
 enum UnitOfMeasure: String, CaseIterable, Identifiable, Codable {
     case teaspoon
     case tablespoon
-    case fluidOunce = "Fluid Ounce"
+    case fluidOunce
     case cup
     case pint
     case quart
@@ -62,6 +24,35 @@ enum UnitOfMeasure: String, CaseIterable, Identifiable, Codable {
     
     var id: String {
         rawValue
+    }
+    
+    var text: String {
+        switch self {
+        case .teaspoon:
+            return "Tsp"
+        case .tablespoon:
+            return "Tbsp"
+        case .fluidOunce:
+            return "Fl oz"
+        case .cup:
+            return "Cup"
+        case .pint:
+            return "Pt"
+        case .quart:
+            return "Qt"
+        case .gallon:
+            return "Gal"
+        case .ounce:
+            return "Oz"
+        case .pound:
+            return "lbs"
+        case .gram:
+            return "g"
+        case .pinch:
+            return "Pinch"
+        case .none:
+            return ""
+        }
     }
     
     func isFractional() -> Bool {

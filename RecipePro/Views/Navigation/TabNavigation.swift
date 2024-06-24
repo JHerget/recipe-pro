@@ -18,7 +18,7 @@ struct TabNavigation: View {
             }
             .tag(NavigationActions.Routes.recipeList)
             .tabItem {
-                Label("Recipes", systemImage: Constants.Icons.Recipes)
+                Label("Recipes", systemImage: .bookPages)
             }
             
             CommonNavigation(path: $navigationActions[.mealPlan]) {
@@ -26,7 +26,7 @@ struct TabNavigation: View {
             }
             .tag(NavigationActions.Routes.mealPlan)
             .tabItem {
-                Label("Meal Plan", systemImage: Constants.Icons.Calendar)
+                Label("Meal Plan", systemImage: .calendar)
             }
             
             CommonNavigation(path: $navigationActions[.shoppingList]) {
@@ -34,7 +34,7 @@ struct TabNavigation: View {
             }
             .tag(NavigationActions.Routes.shoppingList)
             .tabItem {
-                Label("Shopping List", systemImage: Constants.Icons.ShoppingList)
+                Label("Shopping List", systemImage: .list)
             }
             
             CommonNavigation(path: $navigationActions[.findRecipes]) {
@@ -42,7 +42,7 @@ struct TabNavigation: View {
             }
             .tag(NavigationActions.Routes.findRecipes)
             .tabItem {
-                Label("Find Recipes", systemImage: Constants.Icons.FindRecipes)
+                Label("Find Recipes", systemImage: .listSearch)
             }
             
             CommonNavigation(path: $navigationActions[.appSettings]) {
@@ -50,7 +50,7 @@ struct TabNavigation: View {
             }
             .tag(NavigationActions.Routes.appSettings)
             .tabItem {
-                Label("Settings", systemImage: Constants.Icons.Settings)
+                Label("Settings", systemImage: .gear)
             }
         }
     }

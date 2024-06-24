@@ -42,16 +42,17 @@ extension IngredientList {
     @ViewBuilder var contentUnavailable: some View {
         if vm.ingredients.isEmpty {
             ContentUnavailableView {
-                Label("No ingredients", systemImage: Constants.Icons.IngredientFilled)
+                Label("No ingredients", systemImage: .carrotFilled)
             } description: {
                 Text("Add an ingredient to view it here")
             }
         } else if vm.filteredIngredients.isEmpty {
             ContentUnavailableView {
-                Label("No Results", systemImage: Constants.Icons.MagnifyingGlass)
+                Label("No Results", systemImage: .magnifyingGlass)
             } description: {
                 Text("Check the spelling or try a new search.")
                 Button("Add new ingredient \"\(vm.searchText)\"") {
+                    hideKeyboard()
                     vm.quickAddIngredient(name: vm.searchText)
                 }
             }
@@ -60,7 +61,7 @@ extension IngredientList {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         IngredientList(vm: IngredientViewModel()) { _ in }

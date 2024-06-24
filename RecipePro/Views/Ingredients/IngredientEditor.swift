@@ -60,7 +60,7 @@ extension View {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         IngredientEditor(vm: IngredientEditorViewModel())

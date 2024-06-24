@@ -38,7 +38,7 @@ struct EditorToolbar: ViewModifier {
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if model.canDelete {
                         Button(action: model.showDeleteConfirmation) {
-                            Image(systemName: Constants.Icons.Trash)
+                            Image(systemName: .trash)
                         }
                         .confirmationDialog(
                             "Are you sure you want to delete this tag?",

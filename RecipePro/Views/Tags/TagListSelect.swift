@@ -21,7 +21,7 @@ struct TagListSelect: View {
                 
                 if selected.contains(tag) {
                     Spacer()
-                    Image(systemName: Constants.Icons.Checkmark)
+                    Image(systemName: .checkmark)
                 }
             }
         }
@@ -63,7 +63,7 @@ extension TagListSelect {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     let tag = Tag("Produce")
     
     return NavigationStack {

@@ -18,7 +18,7 @@ struct AddItemToolbar: ViewModifier {
                     Button {
                         action()
                     } label: {
-                        Image(systemName: Constants.Icons.Add)
+                        Image(systemName: .plus)
                     }
                 }
             }

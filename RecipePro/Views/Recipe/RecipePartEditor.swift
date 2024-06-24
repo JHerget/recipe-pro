@@ -58,11 +58,11 @@ struct RecipePartEditor: View {
                 .frame(maxWidth: .infinity, alignment: .leading)
             
             VStack {
-                ForEach(part.instructions.indices, id: \.self) { index in
+                ForEach($part.instructions) { $instruction in
                     HStack {
-                        minusButton { removeInstruction(at: index) }
+                        minusButton { removeInstruction(instruction) }
                         
-                        TextEditor(text: $part.instructions[index])
+                        TextEditor(text: $instruction.text)
                             .frame(minHeight: 32)
                             .padding(4)
                             .overlay(
@@ -92,12 +92,12 @@ extension RecipePartEditor {
         vm.selectedIngredients.removeAll { $0.id == item.ingredient.id }
     }
     
-    func removeInstruction(at index: Int) {
-        part.instructions.remove(at: index)
+    func removeInstruction(_ instruction: EditableInstruction) {
+        part.instructions.removeAll { $0.id == instruction.id }
     }
     
     func addInstruction() {
-        part.instructions.append("")
+        part.instructions.append(EditableInstruction(for: Instruction()))
     }
     
     @ViewBuilder var selectIngredientsLink: some View {
@@ -110,13 +110,13 @@ extension RecipePartEditor {
         Button(role: .destructive) {
             action()
         } label: {
-            Image(systemName: Constants.Icons.MinusCircleFilled)
+            Image(systemName: .minusCircleFilled)
         }
     }
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         RecipeEditor(vm: RecipeEditorViewModel())

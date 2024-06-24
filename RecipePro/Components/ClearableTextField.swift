@@ -19,7 +19,7 @@ struct ClearableTextField: View {
                 HStack {
                     Spacer()
                     
-                    Image(systemName: Constants.Icons.XFilled)
+                    Image(systemName: .xCircleFilled)
                         .padding(.trailing, 7)
                         .foregroundColor(.gray.opacity(0.6))
                         .onTapGesture {

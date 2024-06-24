@@ -8,8 +8,32 @@
 import Foundation
 import SwiftUI
 
-fileprivate enum Direction {
+enum Direction {
     case up, down, left, right
+}
+
+struct ChevronButton: View {
+    var icon: Image
+    var action: () -> Void
+    
+    var body: some View {
+        Button(action: action) { icon }
+    }
+}
+
+extension ChevronButton {
+    init(direction: Direction, action: @escaping () -> Void) {
+        switch direction {
+        case .up:
+            self.init(icon: Image(systemName: .chevronUp), action: action)
+        case .down:
+            self.init(icon: Image(systemName: .chevronDown), action: action)
+        case .left:
+            self.init(icon: Image(systemName: .chevronLeft), action: action)
+        case .right:
+            self.init(icon: Image(systemName: .chevronRight), action: action)
+        }
+    }
 }
 
 struct ChevronUpButton: View {
@@ -41,25 +65,5 @@ struct ChevronRightButton: View {
     
     var body: some View {
         ChevronButton(direction: .right, action: action)
-    }
-}
-
-struct ChevronButton: View {
-    fileprivate var direction: Direction
-    var action: () -> Void
-    
-    var body: some View {
-        Button(action: action) {
-            switch direction {
-            case .up:
-                Image(systemName: Constants.Icons.ChevronUp)
-            case .down:
-                Image(systemName: Constants.Icons.ChevronDown)
-            case .left:
-                Image(systemName: Constants.Icons.ChevronLeft)
-            case .right:
-                Image(systemName: Constants.Icons.ChevronRight)
-            }
-        }
     }
 }

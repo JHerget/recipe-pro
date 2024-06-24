@@ -18,13 +18,14 @@ class Recipe: Codable {
     @Attribute(.externalStorage) var imageData: Data?
     var tags: [Tag]
     @Relationship(deleteRule: .cascade) var parts: [RecipePart]
+    var isFavorite: Bool = false
     
-    var image: UIImage {
+    var image: UIImage? {
         if let data = imageData {
             return UIImage(data: data)!
         }
         
-        return UIImage()
+        return nil
     }
     
     init(name: String, tags: [Tag], parts: [RecipePart], imageData: Data? = nil) {
@@ -65,31 +66,7 @@ extension Recipe: Equatable {
 }
 
 extension Recipe {
-    static var testRecipe: Recipe {
-        let recipe = Recipe(name: "Potato Stew", tags: [], parts: [])
-        let part = RecipePart()
-        
-        part.ingredients = [
-            IngredientItem(ingredient: Ingredient(name: "Water", tags: []), amount: 3, unit: .cup),
-            IngredientItem(ingredient: Ingredient(name: "Salt", tags: []), amount: 1, unit: .pinch),
-            IngredientItem(ingredient: Ingredient(name: "Carrot", tags: []), amount: 5, unit: .none),
-            IngredientItem(ingredient: Ingredient(name: "Beef Broth", tags: []), amount: 6, unit: .cup),
-            IngredientItem(ingredient: Ingredient(name: "Potato", tags: []), amount: 5, unit: .none),
-            IngredientItem(ingredient: Ingredient(name: "Onion", tags: []), amount: 1, unit: .none)
-        ]
-        
-        part.instructions = [
-            "Wash, peel, and cube the potatoes and carrots and add them to the crock pot.",
-            "Dice the onion and add it to the crock pot.",
-            "Add the water and beef broth to the crock pot and mix it together. Add a pinch of salt.",
-            "Cube the beef and add it to the crock pot.",
-            "Cook everything on high for 3 hours."
-        ]
-        
-        recipe.parts.append(part)
-        
-        return recipe
-    }
+    @MainActor static var sampleRecipe = Recipe()
 }
 
 @MainActor

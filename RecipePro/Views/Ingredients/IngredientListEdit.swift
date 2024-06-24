@@ -21,7 +21,7 @@ struct IngredientListEdit: View {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         IngredientListEdit(vm: IngredientViewModel())

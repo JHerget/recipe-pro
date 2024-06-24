@@ -13,12 +13,17 @@ struct RecipeListItem: View {
     
     var body: some View {
         HStack {
-            Image(uiImage: recipe.image)
+            Image(uiImage: recipe.image ?? UIImage())
                 .resizable()
                 .frame(width: 50, height: 50)
                 .clipShape(RoundedRectangle(cornerRadius: 8))
             
             Text(recipe.name)
+            
+            if recipe.isFavorite {
+                Spacer()
+                FavoriteIcon()
+            }
         }
     }
 }

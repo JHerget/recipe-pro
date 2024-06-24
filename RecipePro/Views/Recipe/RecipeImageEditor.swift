@@ -39,7 +39,7 @@ struct RecipeImageEditor: View {
                 PhotosPickerWrapper(imageData: $imageData) {
                     ZStack {
                         Color.gray
-                        Image(systemName: Constants.Icons.PhotoRectangleFilled)
+                        Image(systemName: .photoRectangleFilled)
                             .resizable()
                             .scaledToFit()
                             .frame(width: 50, height: 50)

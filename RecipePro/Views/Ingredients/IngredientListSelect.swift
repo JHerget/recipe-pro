@@ -21,7 +21,7 @@ struct IngredientListSelect: View {
                     
                     if selected.contains(ingredient) {
                         Spacer()
-                        Image(systemName: Constants.Icons.Checkmark)
+                        Image(systemName: .checkmark)
                     }
                 }
             }
@@ -64,7 +64,7 @@ extension IngredientListSelect {
 }
 
 #Preview {
-    let container = SwiftDataManager.container
+    let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
         IngredientListSelect(selected: .constant([Ingredient()]))

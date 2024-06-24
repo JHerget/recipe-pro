@@ -9,9 +9,22 @@ import Foundation
 
 @Observable
 final class RecipeDetailsViewModel: ViewModel {
-    let recipe: Recipe
+    var recipe: Recipe
+    var editor: RecipeEditorViewModel?
     
     init(recipe: Recipe) {
         self.recipe = recipe
+    }
+    
+    func editRecipe() {
+        editor = RecipeEditorViewModel(recipe: recipe)
+    }
+    
+    func sortedIngredients(_ items: [IngredientItem]) -> [IngredientItem] {
+        items.sorted { $0.name < $1.name }
+    }
+    
+    func sortedInstructions(_ instructions: [Instruction]) -> [Instruction] {
+        instructions.sorted { $0.orderNumber < $1.orderNumber }
     }
 }
