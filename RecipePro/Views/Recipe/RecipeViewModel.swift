@@ -29,6 +29,6 @@ final class RecipeViewModel: ViewModel, RecipeService {
     }
     
     func quickAddRecipe(name: String) {
-        selectRecipe(Recipe(name: name, tags: [], parts: []))
+        selectRecipe(Recipe(name: name))
     }
 }

@@ -83,7 +83,7 @@ extension EditableIngredient: Equatable {
 
 extension EditableIngredient: TempModel, SwiftDataManaging {
     var isNew: Bool {
-        let id = original.id
+        let id = original.persistentModelID
         let results = fetch(predicate: #Predicate<Ingredient> { ingredient in
             ingredient.persistentModelID == id
         })

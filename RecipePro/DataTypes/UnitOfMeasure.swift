@@ -55,7 +55,7 @@ enum UnitOfMeasure: String, CaseIterable, Identifiable, Codable {
         }
     }
     
-    func isFractional() -> Bool {
+    var isFractional: Bool {
         switch self {
         case .teaspoon, .tablespoon, .cup:
             return true

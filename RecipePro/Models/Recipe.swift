@@ -11,13 +11,15 @@ import SwiftUI
 @Model
 class Recipe: Codable {
     enum CodingKeys: CodingKey {
-        case name, imageData, tags, parts
+        case name, ingredients, instructions, related, tags, imageData
     }
     
     var name: String
+    var ingredients: [IngredientItem]
+    var instructions: [Instruction]
+    @Relationship(deleteRule: .noAction) var related: [Recipe]
+    @Relationship(deleteRule: .noAction) var tags: [Tag]
     @Attribute(.externalStorage) var imageData: Data?
-    var tags: [Tag]
-    @Relationship(deleteRule: .cascade) var parts: [RecipePart]
     var isFavorite: Bool = false
     
     var image: UIImage? {
@@ -28,34 +30,42 @@ class Recipe: Codable {
         return nil
     }
     
-    init(name: String, tags: [Tag], parts: [RecipePart], imageData: Data? = nil) {
+    init(name: String, ingredients: [IngredientItem] = [], instructions: [Instruction] = [], related: [Recipe] = [], tags: [Tag] = [], imageData: Data? = nil) {
         self.name = name
-        self.imageData = imageData
+        self.ingredients = ingredients
+        self.instructions = instructions
+        self.related = related
         self.tags = tags
-        self.parts = parts
+        self.imageData = imageData
     }
     
     init() {
         name = ""
-        imageData = nil
+        ingredients = []
+        instructions = []
+        related = []
         tags = []
-        parts = []
+        imageData = nil
     }
     
     required init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
-        imageData = try container.decode(Data?.self, forKey: .imageData)
+        ingredients = try container.decode([IngredientItem].self, forKey: .tags)
+        instructions = try container.decode([Instruction].self, forKey: .tags)
+        related = try container.decode([Recipe].self, forKey: .tags)
         tags = try container.decode([Tag].self, forKey: .tags)
-        parts = try container.decode([RecipePart].self, forKey: .parts)
+        imageData = try container.decode(Data?.self, forKey: .imageData)
     }
     
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
-        try container.encode(imageData, forKey: .imageData)
+        try container.encode(ingredients, forKey: .ingredients)
+        try container.encode(instructions, forKey: .instructions)
+        try container.encode(related, forKey: .related)
         try container.encode(tags, forKey: .tags)
-        try container.encode(parts, forKey: .parts)
+        try container.encode(imageData, forKey: .imageData)
     }
 }
 
@@ -75,9 +85,11 @@ struct EditableRecipe: Identifiable {
     
     let id = UUID()
     var name: String
-    var imageData: Data?
+    var ingredients: [IngredientItem]
+    var instructions: [EditableInstruction]
+    var related: [Recipe]
     var tags: [Tag]
-    var parts: [EditableRecipePart]
+    var imageData: Data?
     
     var isNameChanged: Bool {
         name != original.name
@@ -86,25 +98,23 @@ struct EditableRecipe: Identifiable {
     init(for recipe: Recipe) {
         original = recipe
         name = original.name
-        imageData = original.imageData
+        ingredients = original.ingredients
+        instructions = original.instructions.map { EditableInstruction(for: $0) }
+        related = original.related
         tags = original.tags
-        parts = original.parts.map { EditableRecipePart(for: $0) }
+        imageData = original.imageData
         
-        if parts.isEmpty {
-            parts.append(EditableRecipePart())
-        }
+        instructions.sort()
     }
     
     init() {
         original = Recipe()
         name = original.name
-        imageData = original.imageData
+        ingredients = original.ingredients
+        instructions = original.instructions.map { EditableInstruction(for: $0) }
+        related = original.related
         tags = original.tags
-        parts = original.parts.map { EditableRecipePart(for: $0) }
-        
-        if parts.isEmpty {
-            parts.append(EditableRecipePart())
-        }
+        imageData = original.imageData
     }
 }
 
@@ -116,7 +126,7 @@ extension EditableRecipe: Equatable {
 
 extension EditableRecipe: TempModel, SwiftDataManaging {
     var isNew: Bool {
-        let id = original.id
+        let id = original.persistentModelID
         let results = fetch(predicate: #Predicate<Recipe> { recipe in
             recipe.persistentModelID == id
         })
@@ -125,27 +135,40 @@ extension EditableRecipe: TempModel, SwiftDataManaging {
     }
     
     var hasUnsavedChanges: Bool {
-        if isNameChanged || imageData != original.imageData || tags != original.tags {
-            return true
-        }
-        
-        for part in parts {
-            if part.hasUnsavedChanges {
-                return true
-            }
-        }
-        
-        return false
+        isNameChanged ||
+        ingredients != original.ingredients ||
+        !instructions.map { $0.hasUnsavedChanges }.isEmpty ||
+        related != original.related ||
+        tags != original.tags ||
+        imageData != original.imageData
     }
     
     func save() {
         original.name = name.trimmingCharacters(in: .whitespaces).lowercased().capitalized(with: .current)
-        original.imageData = imageData
+        original.related = related
         original.tags = tags
-        original.parts = parts.map {
+        original.imageData = imageData
+        
+        original.ingredients.forEach { item in
+            if !ingredients.contains(item) {
+                delete(item)
+            }
+        }
+        
+        original.ingredients = ingredients
+        
+        let currentInstructions = instructions.map { $0.original }
+        original.instructions.forEach { instruction in
+            if !currentInstructions.contains(instruction) {
+                delete(instruction)
+            }
+        }
+        
+        original.instructions = instructions.map {
             $0.save()
             return $0.original
         }
+        original.instructions.removeAll { $0.text.isEmpty }
         
         insert(original)
     }

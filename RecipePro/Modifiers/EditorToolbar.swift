@@ -37,7 +37,7 @@ struct EditorToolbar: ViewModifier {
                 
                 ToolbarItemGroup(placement: .topBarTrailing) {
                     if model.canDelete {
-                        Button(action: model.showDeleteConfirmation) {
+                        Button(action: { model.showDeleteConfirmation() }) {
                             Image(systemName: .trash)
                         }
                         .confirmationDialog(

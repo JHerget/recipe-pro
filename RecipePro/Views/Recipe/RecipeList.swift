@@ -23,10 +23,17 @@ struct RecipeList: View {
                 }
             }
         }
-        .navigationTitle("Recipes")
+        .navigationTitle("All Recipes")
+        .navigationBarTitleDisplayMode(.large)
         .searchable(text: $vm.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Recipe name")
         .overlay { contentUnavailable }
-        .addItemToolbar { vm.selectRecipe() }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: { vm.selectRecipe() }) {
+                    Image(systemName: .plus)
+                }
+            }
+        }
         .recipeEditor(recipe: $vm.recipeEditor)
     }
 }

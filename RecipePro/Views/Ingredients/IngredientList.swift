@@ -25,20 +25,18 @@ struct IngredientList<Content: View>: View {
         .navigationTitle("Ingredients")
         .searchable(text: $vm.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Ingredient name")
         .overlay { contentUnavailable }
-        .addItemToolbar { vm.selectIngredient() }
+        .toolbar {
+            ToolbarItem(placement: .topBarTrailing) {
+                Button(action: { vm.selectIngredient() }) {
+                    Image(systemName: .plus)
+                }
+            }
+        }
         .ingredientEditor(ingredient: $vm.ingredientEditor)
     }
 }
 
 extension IngredientList {
-    var filteredSortedIngredients: [Ingredient] {
-        if let sortBy {
-            return vm.filteredIngredients.sorted(by: sortBy)
-        }
-        
-        return vm.filteredIngredients
-    }
-    
     @ViewBuilder var contentUnavailable: some View {
         if vm.ingredients.isEmpty {
             ContentUnavailableView {
@@ -57,6 +55,14 @@ extension IngredientList {
                 }
             }
         }
+    }
+    
+    var filteredSortedIngredients: [Ingredient] {
+        if let sortBy {
+            return vm.filteredIngredients.sorted(by: sortBy)
+        }
+        
+        return vm.filteredIngredients
     }
 }
 

@@ -13,35 +13,17 @@ final class FractionalTextFieldViewModel {
     var numerator = 0
     var denominator = 0
     var standardWidth = 35.0
-    let precision = 1000
     
     func getFloatValue() -> Float {
-        let value = Float(coefficient) + Float(numerator) / Float(denominator)
-        return Float(round(value * Float(precision)) / Float(precision))
+        Float(coefficient) + Float(numerator) / Float(denominator)
     }
     
     func setFractionInputs(from value: Float) {
-        let wholeNumber = Int(value)
-        let decimal = value - Float(wholeNumber)
-        let numerator = Int(decimal * Float(precision))
-        let commonDivisor = gcd(numerator, precision)
+        coefficient = Int(value)
         
-        coefficient = wholeNumber
-        self.numerator = numerator / commonDivisor
-        denominator = precision / commonDivisor
-    }
-    
-    func gcd(_ a: Int, _ b: Int) -> Int {
-        var a = a
-        var b = b
-        
-        while b != 0 {
-            let t = b
-            b = a % b
-            a = t
-        }
-        
-        return a
+        let ratio = Rational(approximating: value - Float(coefficient))
+        numerator = ratio.numerator
+        denominator = ratio.denominator
     }
 }
 

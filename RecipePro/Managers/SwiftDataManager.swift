@@ -18,10 +18,12 @@ protocol SwiftDataManaging {
 extension SwiftDataManaging {
     func insert<T: PersistentModel>(_ model: T) {
         SwiftDataManager.context.insert(model)
+        try! SwiftDataManager.context.save()
     }
     
     func delete<T: PersistentModel>(_ model: T) {
         SwiftDataManager.context.delete(model)
+        try! SwiftDataManager.context.save()
     }
     
     func fetch<T: PersistentModel>(predicate: Predicate<T>? = nil, sortBy: [SortDescriptor<T>] = []) -> [T] {
@@ -98,7 +100,7 @@ actor SwiftDataActor {
 
 extension [any PersistentModel.Type] {
     static var all: [any PersistentModel.Type] {
-        [Recipe.self, RecipePart.self, Tag.self, Ingredient.self, IngredientItem.self]
+        [Recipe.self, Tag.self, Ingredient.self, IngredientItem.self, Instruction.self]
     }
 }
 
@@ -116,7 +118,7 @@ extension ModelContainer {
     
     @MainActor func insertTestData() {
         let ingredients1 = [
-            IngredientItem(ingredient: Ingredient(name: "Water", tags: []), amount: 3, unit: .cup),
+            IngredientItem(ingredient: Ingredient(name: "Water", tags: []), amount: 3.625, unit: .cup),
             IngredientItem(ingredient: Ingredient(name: "Salt", tags: []), amount: 1, unit: .pinch),
             IngredientItem(ingredient: Ingredient(name: "Carrot", tags: []), amount: 5, unit: .none),
             IngredientItem(ingredient: Ingredient(name: "Beef Broth", tags: []), amount: 6, unit: .cup),
@@ -125,11 +127,11 @@ extension ModelContainer {
         ]
         
         let instructions1 = [
-            Instruction(text: "Wash, peel, and cube the potatoes and carrots and add them to the crock pot."),
-            Instruction(text: "Dice the onion and add it to the crock pot."),
-            Instruction(text: "Add the water and beef broth to the crock pot and mix it together. Add a pinch of salt."),
-            Instruction(text: "Cube the beef and add it to the crock pot."),
-            Instruction(text: "Cook everything on high for 3 hours.")
+            Instruction(text: "Wash, peel, and cube the potatoes and carrots and add them to the crock pot.", order: 1),
+            Instruction(text: "Dice the onion and add it to the crock pot.", order: 2),
+            Instruction(text: "Add the water and beef broth to the crock pot and mix it together. Add a pinch of salt.", order: 3),
+            Instruction(text: "Cube the beef and add it to the crock pot.", order: 4),
+            Instruction(text: "Cook everything on high for 3 hours.", order: 5)
         ]
         
         let ingredients2 = [
@@ -139,25 +141,23 @@ extension ModelContainer {
         ]
         
        let instructions2 = [
-            Instruction(text: "Mix all of the ingredients together in a bowl."),
-            Instruction(text: "Cover the bowl with a rag and let it rise for 1 hour, or until doubled in size."),
-            Instruction(text: "Divide the dough into fist-sized balls and put on a cookie sheet."),
-            Instruction(text: "Cover the balls and let them rise for 30 additional minutes."),
-            Instruction(text: "Cook in the oven at 375 for 20 minutes.")
+            Instruction(text: "Mix all of the ingredients together in a bowl.", order: 1),
+            Instruction(text: "Cover the bowl with a rag and let it rise for 1 hour, or until doubled in size.", order: 2),
+            Instruction(text: "Divide the dough into fist-sized balls and put on a cookie sheet.", order: 3),
+            Instruction(text: "Cover the balls and let them rise for 30 additional minutes.", order: 4),
+            Instruction(text: "Cook in the oven at 375 for 20 minutes.", order: 5)
         ]
         
         let tags = [
-            Tag("Healthy"),
-            Tag("Mom's Recipes"),
-            Tag("Soup")
+            Tag("Healthy", type: .ingredient),
+            Tag("Mom's Recipes", type: .ingredient),
+            Tag("Soup", type: .ingredient)
         ]
         
-        let recipe = Recipe(name: "Potato Stew", tags: tags, parts: [
-            RecipePart(name: "Stew", ingredients: ingredients1, instructions: instructions1),
-//            RecipePart(name: "Rolls", ingredients: ingredients2, instructions: instructions2)
-        ])
+        let rolls = Recipe(name: "Buttery Rolls", ingredients: ingredients2, instructions: instructions2)
+        let stew = Recipe(name: "Potato Stew", ingredients: ingredients1, instructions: instructions1, related: [rolls], tags: tags)
         
-        self.mainContext.insert(recipe)
-        Recipe.sampleRecipe = recipe
+        self.mainContext.insert(stew)
+        Recipe.sampleRecipe = stew
     }
 }

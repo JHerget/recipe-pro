@@ -23,6 +23,7 @@ extension String {
     static let gear = "gearshape"
     static let heart = "heart"
     static let heartFilled = "heart.fill"
+    static let lineHorizontalDecreaseCircle = "line.3.horizontal.decrease.circle"
     static let list = "list.bullet.rectangle.portrait"
     static let listSearch = "doc.text.magnifyingglass"
     static let magnifyingGlass = "magnifyingglass"

@@ -64,7 +64,7 @@ extension TagListSelect {
 
 #Preview {
     let container = SwiftDataManager.previewContainer
-    let tag = Tag("Produce")
+    let tag = Tag("Produce", type: .ingredient)
     
     return NavigationStack {
         TagListSelect(selected: .constant([tag]))

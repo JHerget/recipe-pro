@@ -19,12 +19,4 @@ final class RecipeDetailsViewModel: ViewModel {
     func editRecipe() {
         editor = RecipeEditorViewModel(recipe: recipe)
     }
-    
-    func sortedIngredients(_ items: [IngredientItem]) -> [IngredientItem] {
-        items.sorted { $0.name < $1.name }
-    }
-    
-    func sortedInstructions(_ instructions: [Instruction]) -> [Instruction] {
-        instructions.sorted { $0.orderNumber < $1.orderNumber }
-    }
 }

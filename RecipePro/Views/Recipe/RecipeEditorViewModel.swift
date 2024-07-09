@@ -6,12 +6,13 @@
 //
 
 import Foundation
+import SwiftUI
 
 @Observable
 final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     var editRecipe = EditableRecipe()
-    var showingSectionDeleteConfirmation = false
     var selectedIngredients = [Ingredient]()
+    var editMode = EditMode.inactive
     
     override var canDelete: Bool {
         !editRecipe.isNew
@@ -33,9 +34,22 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
         editRecipe.name.isEmpty && editRecipe.isNameChanged
     }
     
+    var canAddInstruction: Bool {
+        if editMode == .active {
+            return false
+        }
+        
+        if let last = editRecipe.instructions.last, last.text.count > 0 {
+            return true
+        }
+        
+        return false
+    }
+    
     init(recipe: Recipe? = nil) {
         if let recipe {
             editRecipe = EditableRecipe(for: recipe)
+            selectedIngredients = recipe.ingredients.map { $0.ingredient }
         }
     }
     
@@ -48,38 +62,60 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
         editRecipe.save()
     }
     
-    func addSection() {
-        editRecipe.parts.append(EditableRecipePart())
-    }
-    
-    func removeSection(_ section: EditableRecipePart) {
-        editRecipe.parts.removeAll { $0.id == section.id }
-    }
-    
-    func showSectionDeleteConfirmation() {
-        showingSectionDeleteConfirmation = true
-    }
-    
-    func setSelectedIngredients(_ ingredients: [EditableIngredientItem]) {
+    func setSelectedIngredients(_ ingredients: [IngredientItem]) {
         selectedIngredients = ingredients.map { $0.ingredient }
     }
     
-    func syncIngredients(_ items: [EditableIngredientItem]) -> [EditableIngredientItem] {
-        var newItemsList = items
-        let currentIngredients = items.map { $0.ingredient }
-        
-        for ingredient in selectedIngredients {
-            if !currentIngredients.contains(ingredient) {
-                newItemsList.append(EditableIngredientItem(ingredient: ingredient))
+    func syncIngredients(old: [Ingredient], new: [Ingredient]) {
+        old.forEach { ingredient in
+            if !new.contains(ingredient) {
+                editRecipe.ingredients.removeAll { $0.ingredient == ingredient }
             }
         }
         
-        for ingredient in currentIngredients {
-            if !selectedIngredients.contains(ingredient) {
-                newItemsList.removeAll { $0.ingredient.id == ingredient.id }
+        new.forEach { ingredient in
+            if !old.contains(ingredient) {
+                let newItem = IngredientItem(ingredient: ingredient)
+                
+                service.insert(newItem)
+                editRecipe.ingredients.append(newItem)
             }
         }
+    }
+    
+    func deleteIngredient(_ item: IngredientItem) {
+        editRecipe.ingredients.removeAll { $0.id == item.id }
+        selectedIngredients.removeAll { $0 == item.ingredient }
+    }
+    
+    func toggleEditMode() {
+        switch editMode {
+        case .inactive:
+            editMode = .active
+            return
+        default:
+            editMode = .inactive
+            return
+        }
+    }
+    
+    func addInstruction() {
+        if editRecipe.instructions.isEmpty {
+            editRecipe.instructions.append(EditableInstruction(for: Instruction(text: "", order: 1)))
+        }
         
-        return newItemsList
+        if canAddInstruction {
+            editRecipe.instructions.append(EditableInstruction(for: Instruction(text: "", order: editRecipe.instructions.count + 1)))
+        }
+    }
+    
+    func deleteInstruction(_ instruction: EditableInstruction) {
+        editRecipe.instructions.removeAll { $0.id == instruction.id }
+        editRecipe.instructions.setOrder()
+    }
+    
+    func reorderInstructions(_ source: IndexSet, _ destination: Int) {
+        editRecipe.instructions.move(fromOffsets: source, toOffset: destination)
+        editRecipe.instructions.setOrder()
     }
 }

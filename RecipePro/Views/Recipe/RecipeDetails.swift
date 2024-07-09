@@ -22,7 +22,8 @@ struct RecipeDetails: View {
             VStack {
                 recipePhoto
                 titleAndActions
-                recipeSections
+                recipeDetails
+                relatedRecipes
                 tags
             }
         }
@@ -83,22 +84,62 @@ extension RecipeDetails {
         .padding(.horizontal)
     }
     
-    @ViewBuilder var recipeSections: some View {
-        if vm.recipe.parts.count > 1 {
-            VStack(spacing: 0) {
-                ForEach($vm.recipe.parts) { $part in
-                    CollapsibleBox(name: part.name) {
-                        recipeDetails(part)
+    @ViewBuilder var recipeDetails: some View {
+        if !vm.recipe.ingredients.isEmpty {
+            DynamicallySizedList(vm.recipe.ingredients.sorted()) { $ingredient in
+                HStack {
+                    Text(ingredient.name)
+                    Spacer()
+                    if ingredient.unit.isFractional {
+                        Fraction(ingredient.amount)
+                    } else {
+                        Text("\(ingredient.amount.formattedString())")
                     }
-                    
-                    Divider()
+                    Text("\(ingredient.unit.text)")
                 }
             }
-            .card()
-            .padding()
-        } else if vm.recipe.parts.count == 1 {
-            recipeDetails(vm.recipe.parts.first!)
+            .sectionLabel("Ingredients")
         }
+        
+        if !vm.recipe.instructions.isEmpty {
+            VStack {
+                ForEach(vm.recipe.instructions.sorted()) { instruction in
+                    HStack {
+                        Text("\(instruction.orderNumber)")
+                            .frame(width: 25, height: 25)
+                            .background(Color.themeTertiary)
+                            .foregroundColor(.themePrimary)
+                            .font(.system(size: 15))
+                            .bold()
+                            .clipShape(Circle())
+                            .frame(maxHeight: .infinity, alignment: .top)
+                            .padding(.trailing, 8)
+                        
+                        Text(instruction.text)
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding()
+                    .card()
+                }
+            }
+            .sectionLabel("Instructions")
+        }
+    }
+    
+    @ViewBuilder var relatedRecipes: some View {
+        VStack(alignment: .leading) {
+            WrappingHStack {
+                ForEach(vm.recipe.related) { recipe in
+                    NavigationLink(value: RecipeDetailsDestination(recipe: recipe)) {
+                        TagItem(recipe.name, style: .button)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 25, alignment: .leading)
+            .padding(10)
+            .card()
+        }
+        .sectionLabel("Related Recipes")
     }
     
     @ViewBuilder var tags: some View {
@@ -108,32 +149,11 @@ extension RecipeDetails {
                     TagItem(tag.name)
                 }
             }
-            .frame(maxWidth: .infinity, minHeight: 18, alignment: .leading)
+            .frame(maxWidth: .infinity, minHeight: 25, alignment: .leading)
             .padding(10)
             .card()
         }
         .sectionLabel("Tags")
-    }
-    
-    @ViewBuilder func recipeDetails(_ part: RecipePart) -> some View {
-        if !part.ingredients.isEmpty {
-            DynamicallySizedList(vm.sortedIngredients(part.ingredients)) { ingredient in
-                HStack {
-                    Text(ingredient.name)
-                    Spacer()
-                    Text("\(Int(ingredient.amount))")
-                    Text("\(ingredient.unit.text)")
-                }
-            }
-            .sectionLabel("Ingredients")
-        }
-        
-        if !part.instructions.isEmpty {
-            DynamicallySizedList(vm.sortedInstructions(part.instructions)) { instruction in
-                Text(instruction.text)
-            }
-            .sectionLabel("Instructions")
-        }
     }
     
     @ToolbarContentBuilder func toolbarItems() -> some ToolbarContent {
@@ -147,7 +167,7 @@ extension RecipeDetails {
 #Preview {
     let container = SwiftDataManager.previewContainer
     
-    return NavigationStack {
+    return ModalCommonNavigation {
         RecipeDetails(vm: RecipeDetailsViewModel(recipe: Recipe.sampleRecipe))
             .navigationBarBackButton(background: .visible)
     }

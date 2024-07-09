@@ -15,20 +15,23 @@ class Instruction: Codable {
     }
     
     var text: String
-    var orderNumber: Int = 0
+    var orderNumber: Int
     
-    init(text: String = "") {
+    init(text: String = "", order: Int) {
         self.text = text
+        orderNumber = order
     }
     
     required init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         text = try container.decode(String.self, forKey: .text)
+        orderNumber = try container.decode(Int.self, forKey: .orderNumber)
     }
     
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(text, forKey: .text)
+        try container.encode(orderNumber, forKey: .orderNumber)
     }
 }
 
@@ -44,10 +47,12 @@ struct EditableInstruction: Identifiable {
     
     let id = UUID()
     var text: String
+    var orderNumber: Int
     
     init(for instruction: Instruction) {
         original = instruction
         text = original.text
+        orderNumber = original.orderNumber
     }
 }
 
@@ -59,7 +64,7 @@ extension EditableInstruction: Equatable {
 
 extension EditableInstruction: TempModel, SwiftDataManaging {
     var isNew: Bool {
-        let id = original.id
+        let id = original.persistentModelID
         let results = fetch(predicate: #Predicate<Instruction> { item in
             item.persistentModelID == id
         })
@@ -68,11 +73,13 @@ extension EditableInstruction: TempModel, SwiftDataManaging {
     }
     
     var hasUnsavedChanges: Bool {
-        text != original.text
+        text != original.text || orderNumber != original.orderNumber
     }
     
     func save() {
         original.text = text
+        original.orderNumber = orderNumber
+        
         insert(original)
     }
     
@@ -80,3 +87,10 @@ extension EditableInstruction: TempModel, SwiftDataManaging {
         delete(original)
     }
 }
+
+@MainActor
+protocol OrderableInstruction {
+    var orderNumber: Int { get set }
+}
+
+extension EditableInstruction: OrderableInstruction {}

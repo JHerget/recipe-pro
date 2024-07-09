@@ -42,8 +42,8 @@ struct IngredientEditor: View {
 
 extension IngredientEditor {
     @ViewBuilder var selectTagsLink: some View {
-        NavigationLink(destination: TagListSelect(selected: $vm.editIngredient.tags)) {
-            Text("Select Tags")
+        NavigationLink(destination: TagListSelect(vm: TagViewModel(type: .ingredient), selected: $vm.editIngredient.tags)) {
+            Text("Add Tags")
                 .font(.subheadline)
         }
     }

@@ -14,23 +14,184 @@ struct RecipeEditor: View {
     
     var body: some View {
         ScrollView {
-            RecipeImageEditor(imageData: $vm.editRecipe.imageData)
-            
-            TextField("Recipe Name", text: $vm.editRecipe.name)
-                .validate(message: NameError.empty.description, condition: vm.isEmptyAndChanged)
-                .validate(message: NameError.notUnique.description, condition: !vm.isUnique)
-                .textFieldStyle(.roundedBorder)
-                .font(.title)
-                .bold()
-                .padding()
-            
-            if vm.editRecipe.parts.count == 1 {
-                RecipePartEditor(vm: vm, part: $vm.editRecipe.parts[0])
-            }
+            RecipeImagePicker(imageData: $vm.editRecipe.imageData)
+            nameField
+            recipeDetails
+            relatedRecipes
+            tags
         }
         .navigationTitle("Recipe")
         .navigationBarTitleDisplayMode(.inline)
+        .background(Color.systemGroupedBackground)
         .editorToolbar(model: vm)
+        .onChange(of: vm.selectedIngredients) { oldSelection, newSelection in
+            vm.syncIngredients(old: oldSelection, new: newSelection)
+        }
+    }
+}
+
+extension RecipeEditor {
+    @ViewBuilder var nameField: some View {
+        TextField("Grandma's Chocolate Pudding", text: $vm.editRecipe.name)
+            .validate(message: NameError.empty.description, condition: vm.isEmptyAndChanged)
+            .validate(message: NameError.notUnique.description, condition: !vm.isUnique)
+            .textFieldStyle(.roundedBorder)
+            .font(.title2)
+            .bold()
+            .padding()
+            .card()
+            .sectionLabel("Recipe Name")
+    }
+    
+    @ViewBuilder var recipeDetails: some View {
+        VStack {
+            selectIngredientsButton
+            
+            if !vm.editRecipe.ingredients.isEmpty {
+                DynamicallySizedList(vm.editRecipe.ingredients.sorted()) { $ingredient in
+                    HStack {
+                        Button(action: { vm.deleteIngredient(ingredient) }) {
+                            Image(systemName: .minusCircleFilled)
+                        }
+                        .foregroundColor(.themeRed)
+                        .buttonStyle(.borderless)
+                        
+                        Button(action: { }) {
+                            HStack {
+                                Text(ingredient.name)
+                                Spacer()
+                                if ingredient.unit.isFractional {
+                                    Fraction(ingredient.amount)
+                                } else {
+                                    Text("\(ingredient.amount.formattedString())")
+                                }
+                                Text("\(ingredient.unit.text)")
+                            }
+                        }
+                        .buttonStyle(.borderless)
+                        .foregroundColor(Color.systemLabel)
+                    }
+                }
+            }
+        }
+        .sectionLabel("Ingredients")
+        
+        VStack {
+            addInstructionButton
+            
+            if !vm.editRecipe.instructions.isEmpty {
+                DynamicallySizedList($vm.editRecipe.instructions, move: vm.reorderInstructions) { $instruction in
+                    HStack {
+                        Button(action: { vm.deleteInstruction(instruction) }) {
+                            Image(systemName: .minusCircleFilled)
+                        }
+                        .foregroundColor(.themeRed)
+                        .padding(.trailing, 8)
+                        .buttonStyle(.borderless)
+                        
+                        if vm.editMode == .active {
+                            Text(instruction.text)
+                        } else {
+                            TextField("Preheat the oven...", text: $instruction.text, axis: .vertical)
+                                .lineLimit(1...10)
+                        }
+                    }
+                }
+                .toolbar {
+                    ToolbarItemGroup(placement: .keyboard) {
+                        if vm.canAddInstruction {
+                            Button("New Instruction", action: { vm.addInstruction() })
+                        }
+                        
+                        Button("Done", action: { hideKeyboard() })
+                            .bold()
+                            .frame(maxWidth: .infinity, alignment: .trailing)
+                    }
+                }
+            }
+        }
+        .sectionHeader {
+            HStack {
+                Text("Instructions")
+                if vm.editRecipe.instructions.count > 1 {
+                    Spacer()
+                    Button(vm.editMode == .inactive ? "Reorder" : "Done") {
+                        withAnimation(.none) {
+                            vm.toggleEditMode()
+                        }
+                    }
+                    .foregroundColor(.accentColor)
+                }
+            }
+        }
+        .environment(\.editMode, $vm.editMode)
+    }
+    
+    @ViewBuilder var selectIngredientsButton: some View {
+        NavigationLink(destination: IngredientListSelect(selected: $vm.selectedIngredients)) {
+            Label("Select Ingredients", systemImage: .carrot)
+                .frame(maxWidth: .infinity)
+                .padding()
+        }
+        .card()
+    }
+    
+    @ViewBuilder var addInstructionButton: some View {
+        Button(action: vm.addInstruction) {
+            Label("Add Instruction", systemImage: .plus)
+                .frame(maxWidth: .infinity)
+                .padding()
+        }
+        .card()
+        .disabled(!vm.canAddInstruction)
+    }
+    
+    @ViewBuilder var relatedRecipes: some View {
+        VStack(alignment: .leading) {
+            WrappingHStack {
+                ForEach(vm.editRecipe.related) { recipe in
+                    NavigationLink(value: RecipeDetailsDestination(recipe: recipe)) {
+                        TagItem(recipe.name, style: .button)
+                    }
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 25, alignment: .leading)
+            .padding(10)
+            .card()
+        }
+        .sectionHeader {
+            HStack {
+                Text("Related Recipes")
+                Spacer()
+                NavigationLink(destination: Text("RecipeListSelect")) {
+                    Text("Add Recipes")
+                }
+                .foregroundColor(.accentColor)
+            }
+        }
+    }
+    
+    @ViewBuilder var tags: some View {
+        VStack(alignment: .leading) {
+            WrappingHStack {
+                ForEach(vm.editRecipe.tags) { tag in
+                    TagItem(tag.name)
+                }
+            }
+            .frame(maxWidth: .infinity, minHeight: 25, alignment: .leading)
+            .padding(10)
+            .card()
+        }
+        .sectionHeader {
+            HStack {
+                Text("Tags")
+                Spacer()
+                NavigationLink(destination: TagListSelect(vm: TagViewModel(type: .recipe), selected: $vm.editRecipe.tags)) {
+                    Text("Add Tags")
+                }
+                .foregroundColor(.accentColor)
+            }
+        }
     }
 }
 
@@ -48,7 +209,7 @@ extension View {
     let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
-        RecipeEditor(vm: RecipeEditorViewModel())
+        RecipeEditor(vm: RecipeEditorViewModel(recipe: Recipe.sampleRecipe))
     }
     .modelContainer(container)
 }

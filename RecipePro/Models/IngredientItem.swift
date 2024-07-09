@@ -14,7 +14,7 @@ class IngredientItem: Codable {
         case ingredient, amount, unit
     }
     
-    @Relationship(deleteRule: .nullify) var ingredient: Ingredient
+    @Relationship(deleteRule: .noAction) var ingredient: Ingredient
     var amount: Float
     var unit: UnitOfMeasure
     
@@ -22,7 +22,7 @@ class IngredientItem: Codable {
         ingredient.name
     }
     
-    init(ingredient: Ingredient, amount: Float, unit: UnitOfMeasure = .none) {
+    init(ingredient: Ingredient, amount: Float = 0, unit: UnitOfMeasure = .none) {
         self.ingredient = ingredient
         self.amount = amount
         self.unit = unit
@@ -45,7 +45,7 @@ class IngredientItem: Codable {
 
 extension IngredientItem: Equatable {
     static func ==(lhs: IngredientItem, rhs: IngredientItem) -> Bool {
-        lhs.id == rhs.id
+        lhs.ingredient == rhs.ingredient
     }
 }
 
@@ -88,7 +88,7 @@ extension EditableIngredientItem: Equatable {
 
 extension EditableIngredientItem: TempModel, SwiftDataManaging {
     var isNew: Bool {
-        let id = original.id
+        let id = original.persistentModelID
         let results = fetch(predicate: #Predicate<IngredientItem> { item in
             item.persistentModelID == id
         })

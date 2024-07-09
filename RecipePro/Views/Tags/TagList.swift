@@ -22,23 +22,15 @@ struct TagList<Content: View>: View {
                     Button("Delete", role: .destructive) { vm.deleteTag(tag) }
                 }
         }
-        .navigationTitle("Ingredient Tags")
+        .navigationTitle("Tags")
         .searchable(text: $vm.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Tag name")
         .overlay { contentUnavailable }
-        .addItemToolbar { vm.selectTag() }
+        .toolbar(content: toolbarItems)
         .tagEditor(tag: $vm.tagEditor)
     }
 }
 
 extension TagList {
-    var filteredSortedTags: [Tag] {
-        if let sortBy {
-            return vm.filteredTags.sorted(by: sortBy)
-        }
-        
-        return vm.filteredTags
-    }
-    
     @ViewBuilder var contentUnavailable: some View {
         if vm.tags.isEmpty {
             ContentUnavailableView {
@@ -55,6 +47,50 @@ extension TagList {
                     hideKeyboard()
                     vm.quickAddTag(name: vm.searchText)
                 }
+            }
+        }
+    }
+    
+    var filteredSortedTags: [Tag] {
+        if let sortBy {
+            return vm.filteredTags.sorted(by: sortBy)
+        }
+        
+        return vm.filteredTags
+    }
+    
+    @ToolbarContentBuilder func toolbarItems() -> some ToolbarContent {
+        if vm.canSort {
+            ToolbarItem(placement: .topBarTrailing) {
+                Menu {
+                    Button(action: { vm.tagType = nil }) {
+                        Text("All")
+                        
+                        if vm.tagType == nil {
+                            Spacer()
+                            Image(systemName: .checkmark)
+                        }
+                    }
+                    
+                    ForEach(TagType.allCases) { type in
+                        Button(action: { vm.tagType = type }) {
+                            Text(type.rawValue.capitalized(with: .current))
+                            
+                            if vm.tagType == type {
+                                Spacer()
+                                Image(systemName: .checkmark)
+                            }
+                        }
+                    }
+                } label: {
+                    Label("Filter", systemImage: .lineHorizontalDecreaseCircle)
+                }
+            }
+        }
+        
+        ToolbarItem(placement: .topBarTrailing) {
+            Button(action: { vm.selectTag() }) {
+                Image(systemName: .plus)
             }
         }
     }

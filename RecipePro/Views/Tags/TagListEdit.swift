@@ -7,7 +7,9 @@
 
 import SwiftUI
 
-struct TagListEditDestination: Destination {}
+struct TagListEditDestination: Destination {
+    var type: TagType? = nil
+}
 
 struct TagListEdit: View {
     @Bindable var vm: TagViewModel
