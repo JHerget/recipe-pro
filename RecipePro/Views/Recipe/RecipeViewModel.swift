@@ -31,4 +31,8 @@ final class RecipeViewModel: ViewModel, RecipeService {
     func quickAddRecipe(name: String) {
         selectRecipe(Recipe(name: name))
     }
+    
+    func favoriteRecipe(_ recipe: Recipe) {
+        recipe.isFavorite.toggle()
+    }
 }

@@ -43,7 +43,7 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
             return true
         }
         
-        return false
+        return true
     }
     
     init(recipe: Recipe? = nil) {
@@ -102,10 +102,12 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     func addInstruction() {
         if editRecipe.instructions.isEmpty {
             editRecipe.instructions.append(EditableInstruction(for: Instruction(text: "", order: 1)))
+            return
         }
         
         if canAddInstruction {
             editRecipe.instructions.append(EditableInstruction(for: Instruction(text: "", order: editRecipe.instructions.count + 1)))
+            return
         }
     }
     

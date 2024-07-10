@@ -137,7 +137,7 @@ extension RecipeEditor {
     }
     
     @ViewBuilder var addInstructionButton: some View {
-        Button(action: vm.addInstruction) {
+        Button(action: { vm.addInstruction() }) {
             Label("Add Instruction", systemImage: .plus)
                 .frame(maxWidth: .infinity)
                 .padding()

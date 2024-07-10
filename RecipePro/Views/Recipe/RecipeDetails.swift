@@ -160,6 +160,7 @@ extension RecipeDetails {
         ToolbarItem(placement: .topBarTrailing) {
             Button("Edit", action: { vm.editRecipe() })
                 .buttonStyle(.capsuleMaterial)
+                .bold()
         }
     }
 }

@@ -18,6 +18,7 @@ struct RecipeList: View {
                     RecipeListItem(recipe: recipe)
                 }
                 .contextMenu {
+                    Button(recipe.isFavorite ? "Unfavorite" : "Favorite") { vm.favoriteRecipe(recipe) }
                     Button("Edit") { vm.selectRecipe(recipe) }
                     Button("Delete", role: .destructive) { vm.deleteRecipe(recipe) }
                 }
