@@ -137,7 +137,7 @@ extension EditableRecipe: TempModel, SwiftDataManaging {
     var hasUnsavedChanges: Bool {
         isNameChanged ||
         ingredients != original.ingredients ||
-        !instructions.map { $0.hasUnsavedChanges }.isEmpty ||
+        instructions.map({ $0.hasUnsavedChanges }).contains(true) ||
         related != original.related ||
         tags != original.tags ||
         imageData != original.imageData
