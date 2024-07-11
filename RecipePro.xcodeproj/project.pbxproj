@@ -85,6 +85,8 @@
 		DDCF147F2B858B4900057105 /* SwiftDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCF147E2B858B4900057105 /* SwiftDataManager.swift */; };
 		DDCF14822B8B92A300057105 /* NameError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCF14812B8B92A300057105 /* NameError.swift */; };
 		DDCF14852B8BEFD700057105 /* OnFirstAppear.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCF14842B8BEFD700057105 /* OnFirstAppear.swift */; };
+		E5B32E622C403CD80042308C /* RecipeListDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B32E612C403CD80042308C /* RecipeListDetails.swift */; };
+		E5B32E642C403CE20042308C /* RecipeListSelect.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B32E632C403CE20042308C /* RecipeListSelect.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -186,6 +188,8 @@
 		DDCF14842B8BEFD700057105 /* OnFirstAppear.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnFirstAppear.swift; sourceTree = "<group>"; };
 		DDCF148A2B8EAE8300057105 /* RecipeProTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecipeProTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DDCF14972B8EAE9400057105 /* RecipeProUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecipeProUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E5B32E612C403CD80042308C /* RecipeListDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListDetails.swift; sourceTree = "<group>"; };
+		E5B32E632C403CE20042308C /* RecipeListSelect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListSelect.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -287,6 +291,8 @@
 				DD9EFED32C194F03004E0198 /* RecipeListItem.swift */,
 				DD9EFEE12C1BB197004E0198 /* RecipeDetails.swift */,
 				DD9EFEE32C1BF1CC004E0198 /* RecipeDetailsViewModel.swift */,
+				E5B32E612C403CD80042308C /* RecipeListDetails.swift */,
+				E5B32E632C403CE20042308C /* RecipeListSelect.swift */,
 			);
 			path = Recipe;
 			sourceTree = "<group>";
@@ -640,6 +646,7 @@
 				DD26953C2BC4B9B3009FE438 /* IngredientItem.swift in Sources */,
 				DD4197372B6620AC00768981 /* UnitOfMeasure.swift in Sources */,
 				DD52BF472C2864E00077ECA2 /* DynamicallySizedList.swift in Sources */,
+				E5B32E642C403CE20042308C /* RecipeListSelect.swift in Sources */,
 				DD26954D2BF7C61A009FE438 /* CollapsibleBox.swift in Sources */,
 				DD41972A2B66208400768981 /* FindRecipes.swift in Sources */,
 				DDCF14752B83FA6100057105 /* TagListSelect.swift in Sources */,
@@ -660,6 +667,7 @@
 				DD4197292B66208400768981 /* MealPlan.swift in Sources */,
 				DD7908E32B6C247300495B37 /* CommonNavigation.swift in Sources */,
 				DDB84F722B54916B00B952FA /* RecipeProApp.swift in Sources */,
+				E5B32E622C403CD80042308C /* RecipeListDetails.swift in Sources */,
 				DD9EFECE2C16B048004E0198 /* RecipeEditorViewModel.swift in Sources */,
 				DD91E39C2B77F9A700D627D8 /* IngredientList.swift in Sources */,
 				DD16DFB62C067E1B0092DE88 /* IngredientService.swift in Sources */,

@@ -11,10 +11,13 @@ import SwiftUI
 @Model
 class Recipe: Codable {
     enum CodingKeys: CodingKey {
-        case name, ingredients, instructions, related, tags, imageData
+        case name, servings, prepTime, calories, ingredients, instructions, related, tags, imageData
     }
     
     var name: String
+    var servings: Int?
+    var prepTime: Int?
+    var calories: Int?
     var ingredients: [IngredientItem]
     var instructions: [Instruction]
     @Relationship(deleteRule: .noAction) var related: [Recipe]
@@ -30,8 +33,21 @@ class Recipe: Codable {
         return nil
     }
     
-    init(name: String, ingredients: [IngredientItem] = [], instructions: [Instruction] = [], related: [Recipe] = [], tags: [Tag] = [], imageData: Data? = nil) {
+    init(
+        name: String,
+        servings: Int? = nil,
+        prepTime: Int? = nil,
+        calories: Int? = nil,
+        ingredients: [IngredientItem] = [],
+        instructions: [Instruction] = [],
+        related: [Recipe] = [],
+        tags: [Tag] = [],
+        imageData: Data? = nil
+    ) {
         self.name = name
+        self.servings = servings
+        self.prepTime = prepTime
+        self.calories = calories
         self.ingredients = ingredients
         self.instructions = instructions
         self.related = related
@@ -41,6 +57,9 @@ class Recipe: Codable {
     
     init() {
         name = ""
+        servings = nil
+        prepTime = nil
+        calories = nil
         ingredients = []
         instructions = []
         related = []
@@ -51,6 +70,9 @@ class Recipe: Codable {
     required init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
+        servings = try container.decode(Int?.self, forKey: .servings)
+        prepTime = try container.decode(Int?.self, forKey: .prepTime)
+        calories = try container.decode(Int?.self, forKey: .calories)
         ingredients = try container.decode([IngredientItem].self, forKey: .tags)
         instructions = try container.decode([Instruction].self, forKey: .tags)
         related = try container.decode([Recipe].self, forKey: .tags)
@@ -61,6 +83,9 @@ class Recipe: Codable {
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
+        try container.encode(servings, forKey: .servings)
+        try container.encode(prepTime, forKey: .prepTime)
+        try container.encode(calories, forKey: .calories)
         try container.encode(ingredients, forKey: .ingredients)
         try container.encode(instructions, forKey: .instructions)
         try container.encode(related, forKey: .related)
@@ -69,9 +94,13 @@ class Recipe: Codable {
     }
 }
 
-extension Recipe: Equatable {
+extension Recipe: Equatable, Comparable {
     static func ==(lhs: Recipe, rhs: Recipe) -> Bool {
         lhs.id == rhs.id
+    }
+    
+    static func <(lhs: Recipe, rhs: Recipe) -> Bool {
+        lhs.name < rhs.name
     }
 }
 

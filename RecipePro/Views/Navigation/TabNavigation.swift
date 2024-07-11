@@ -14,7 +14,7 @@ struct TabNavigation: View {
     var body: some View {
         TabView(selection: $navigationActions.selection) {
             CommonNavigation(path: $navigationActions[.recipeList]) {
-                RecipeList()
+                RecipeListDetails()
             }
             .tag(NavigationActions.Routes.recipeList)
             .tabItem {

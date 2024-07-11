@@ -35,7 +35,6 @@ extension RecipeEditor {
         TextField("Grandma's Chocolate Pudding", text: $vm.editRecipe.name)
             .validate(message: NameError.empty.description, condition: vm.isEmptyAndChanged)
             .validate(message: NameError.notUnique.description, condition: !vm.isUnique)
-            .textFieldStyle(.roundedBorder)
             .font(.title2)
             .bold()
             .padding()
@@ -163,7 +162,7 @@ extension RecipeEditor {
             HStack {
                 Text("Related Recipes")
                 Spacer()
-                NavigationLink(destination: Text("RecipeListSelect")) {
+                NavigationLink(destination: RecipeListSelect(selected: $vm.editRecipe.related)) {
                     Text("Add Recipes")
                 }
                 .foregroundColor(.accentColor)

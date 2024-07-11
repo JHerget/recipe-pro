@@ -8,20 +8,20 @@
 import SwiftUI
 
 @MainActor
-struct RecipeList: View {
-    @Bindable var vm = RecipeViewModel()
+struct RecipeList<Content: View>: View {
+    @Bindable var vm: RecipeViewModel
+    var sortBy: ((Recipe, Recipe) -> Bool)?
+    @ViewBuilder var content: (Recipe) -> Content
     
     var body: some View {
         VStack {
-            List(vm.filteredRecipes) { recipe in
-                NavigationLink(value: RecipeDetailsDestination(recipe: recipe)) {
-                    RecipeListItem(recipe: recipe)
-                }
-                .contextMenu {
-                    Button(recipe.isFavorite ? "Unfavorite" : "Favorite") { vm.favoriteRecipe(recipe) }
-                    Button("Edit") { vm.selectRecipe(recipe) }
-                    Button("Delete", role: .destructive) { vm.deleteRecipe(recipe) }
-                }
+            List(filteredSortedRecipes) { recipe in
+                content(recipe)
+                    .contextMenu {
+                        Button(recipe.isFavorite ? "Unfavorite" : "Favorite", action: { vm.favoriteRecipe(recipe) })
+                        Button("Edit", action: { vm.selectRecipe(recipe) })
+                        Button("Delete", role: .destructive, action: { vm.deleteRecipe(recipe) })
+                    }
             }
         }
         .navigationTitle("All Recipes")
@@ -59,14 +59,24 @@ extension RecipeList {
             }
         }
     }
+    
+    var filteredSortedRecipes: [Recipe] {
+        if let sortBy {
+            return vm.filteredRecipes.sorted(by: sortBy)
+        }
+        
+        return vm.filteredRecipes
+    }
 }
 
 #Preview {
     let container = SwiftDataManager.previewContainer
     
     return NavigationStack {
-        NavigationStack {
-            RecipeList()
+        RecipeList(vm: RecipeViewModel()) { recipe in
+            NavigationLink(value: RecipeDetailsDestination(recipe: Recipe.sampleRecipe)) {
+                RecipeListItem(recipe: Recipe.sampleRecipe)
+            }
         }
     }
     .modelContainer(container)

@@ -18,7 +18,6 @@ struct TagListEdit: View {
         TagList(vm: vm) { tag in
             Button(tag.name) { vm.selectTag(tag) }
         }
-        .tagEditor(tag: $vm.tagEditor)
     }
 }
 

@@ -27,6 +27,10 @@ struct CommonNavigation<Content: View>: View {
                     RecipeDetails(vm: RecipeDetailsViewModel(recipe: $0.recipe))
                         .navigationBarBackButton(background: .visible)
                 }
+                .navigationDestination(for: RecipeListDetailsDestination.self) { _ in
+                    RecipeListDetails(vm: RecipeViewModel())
+                        .navigationBarBackButton(background: .visible)
+                }
                 .environment(\.navigationPath, .init(path: $path))
         }
     }
