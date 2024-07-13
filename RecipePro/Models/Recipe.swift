@@ -114,6 +114,9 @@ struct EditableRecipe: Identifiable {
     
     let id = UUID()
     var name: String
+    var servings: Int?
+    var prepTime: Int?
+    var calories: Int?
     var ingredients: [IngredientItem]
     var instructions: [EditableInstruction]
     var related: [Recipe]
@@ -127,6 +130,9 @@ struct EditableRecipe: Identifiable {
     init(for recipe: Recipe) {
         original = recipe
         name = original.name
+        servings = original.servings
+        prepTime = original.prepTime
+        calories = original.calories
         ingredients = original.ingredients
         instructions = original.instructions.map { EditableInstruction(for: $0) }
         related = original.related
@@ -139,6 +145,9 @@ struct EditableRecipe: Identifiable {
     init() {
         original = Recipe()
         name = original.name
+        servings = original.servings
+        prepTime = original.prepTime
+        calories = original.calories
         ingredients = original.ingredients
         instructions = original.instructions.map { EditableInstruction(for: $0) }
         related = original.related
