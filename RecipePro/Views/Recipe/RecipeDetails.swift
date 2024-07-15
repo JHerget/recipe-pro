@@ -45,6 +45,7 @@ extension RecipeDetails {
                     .aspectRatio(contentMode: .fill)
             } else {
                 Color.themePrimary
+                    .aspectRatio(contentMode: .fill)
             }
         }
         .frame(maxHeight: 350)

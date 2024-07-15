@@ -7,22 +7,15 @@
 
 import Foundation
 import SwiftUI
-import UIKit
 
-struct DisableBounce: ViewModifier {
-    func body(content: Content) -> some View {
-        content
+extension ScrollView {
+    @MainActor func disableBounce() -> some View {
+        self
             .onAppear {
                 UIScrollView.appearance().bounces = false
             }
             .onDisappear {
                 UIScrollView.appearance().bounces = true
             }
-    }
-}
-
-extension ScrollView {
-    func disableBounce() -> some View {
-        modifier(DisableBounce())
     }
 }

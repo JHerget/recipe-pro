@@ -70,7 +70,7 @@
 		DD9EFEEA2C1D00CA004E0198 /* FavoriteButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFEE92C1D00CA004E0198 /* FavoriteButton.swift */; };
 		DD9EFEEC2C1D0688004E0198 /* HeaderAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFEEB2C1D0688004E0198 /* HeaderAction.swift */; };
 		DD9EFEF12C1DD359004E0198 /* String.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFEF02C1DD359004E0198 /* String.swift */; };
-		DD9EFEF72C1EC646004E0198 /* DisableBounce.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFEF62C1EC646004E0198 /* DisableBounce.swift */; };
+		DD9EFEF72C1EC646004E0198 /* ScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFEF62C1EC646004E0198 /* ScrollView.swift */; };
 		DD9EFEFD2C20F387004E0198 /* NavigationBarBackButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFEFC2C20F387004E0198 /* NavigationBarBackButton.swift */; };
 		DD9EFF012C22492C004E0198 /* Instruction.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFF002C22492C004E0198 /* Instruction.swift */; };
 		DDB84F722B54916B00B952FA /* RecipeProApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDB84F712B54916B00B952FA /* RecipeProApp.swift */; };
@@ -170,7 +170,7 @@
 		DD9EFEE92C1D00CA004E0198 /* FavoriteButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteButton.swift; sourceTree = "<group>"; };
 		DD9EFEEB2C1D0688004E0198 /* HeaderAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HeaderAction.swift; sourceTree = "<group>"; };
 		DD9EFEF02C1DD359004E0198 /* String.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = String.swift; sourceTree = "<group>"; };
-		DD9EFEF62C1EC646004E0198 /* DisableBounce.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisableBounce.swift; sourceTree = "<group>"; };
+		DD9EFEF62C1EC646004E0198 /* ScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollView.swift; sourceTree = "<group>"; };
 		DD9EFEFC2C20F387004E0198 /* NavigationBarBackButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationBarBackButton.swift; sourceTree = "<group>"; };
 		DD9EFF002C22492C004E0198 /* Instruction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Instruction.swift; sourceTree = "<group>"; };
 		DDB84F6E2B54916B00B952FA /* RecipePro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RecipePro.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -365,6 +365,7 @@
 		DD9EFED72C195647004E0198 /* Extensions */ = {
 			isa = PBXGroup;
 			children = (
+				DD9EFEF62C1EC646004E0198 /* ScrollView.swift */,
 				DD804DB32BB23AF900A2E9A4 /* UIDevice.swift */,
 				DD9EFED82C1956C1004E0198 /* Array.swift */,
 				DD9EFEDA2C196E57004E0198 /* Color.swift */,
@@ -462,7 +463,6 @@
 		DDCF14832B8BEF7500057105 /* Modifiers */ = {
 			isa = PBXGroup;
 			children = (
-				DD9EFEF62C1EC646004E0198 /* DisableBounce.swift */,
 				DDCF14842B8BEFD700057105 /* OnFirstAppear.swift */,
 				DD2695462BC98A04009FE438 /* Focus.swift */,
 				DD16DFBD2C0F51650092DE88 /* Validate.swift */,
@@ -672,7 +672,7 @@
 				DD91E39C2B77F9A700D627D8 /* IngredientList.swift in Sources */,
 				DD16DFB62C067E1B0092DE88 /* IngredientService.swift in Sources */,
 				DD804DA22BAA3E8800A2E9A4 /* TagViewModel.swift in Sources */,
-				DD9EFEF72C1EC646004E0198 /* DisableBounce.swift in Sources */,
+				DD9EFEF72C1EC646004E0198 /* ScrollView.swift in Sources */,
 				DD2695492BCB3FFD009FE438 /* FractionalTextField.swift in Sources */,
 				DD4197312B66208400768981 /* RecipeList.swift in Sources */,
 				DD91E3972B730FEC00D627D8 /* NavigationPathActions.swift in Sources */,
