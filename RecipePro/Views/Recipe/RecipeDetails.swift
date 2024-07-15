@@ -42,12 +42,13 @@ extension RecipeDetails {
             if let image = vm.recipe.image {
                 Image(uiImage: image)
                     .resizable()
-                    .scaledToFill()
+                    .aspectRatio(contentMode: .fill)
             } else {
                 Color.themePrimary
             }
         }
-        .frame(maxWidth: .infinity, minHeight: 350)
+        .frame(maxHeight: 350)
+        .clipped()
     }
     
     @ViewBuilder var titleAndActions: some View {

@@ -174,6 +174,9 @@ extension EditableRecipe: TempModel, SwiftDataManaging {
     
     var hasUnsavedChanges: Bool {
         isNameChanged ||
+        servings != original.servings ||
+        prepTime != original.prepTime ||
+        calories != original.calories ||
         ingredients != original.ingredients ||
         instructions.map({ $0.hasUnsavedChanges }).contains(true) ||
         related != original.related ||
@@ -183,6 +186,9 @@ extension EditableRecipe: TempModel, SwiftDataManaging {
     
     func save() {
         original.name = name.trimmingCharacters(in: .whitespaces).lowercased().capitalized(with: .current)
+        original.servings = servings
+        original.prepTime = prepTime
+        original.calories = calories
         original.related = related
         original.tags = tags
         original.imageData = imageData
