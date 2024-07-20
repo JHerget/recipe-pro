@@ -15,6 +15,9 @@ struct RecipeDetailsDestination: Destination {
 
 @MainActor
 struct RecipeDetails: View {
+    @State private var isScrolling = false
+    
+    @Environment(\.dismiss) private var dismiss
     @Bindable var vm: RecipeDetailsViewModel
     
     var body: some View {
@@ -26,12 +29,18 @@ struct RecipeDetails: View {
                 relatedRecipes
                 tags
             }
+            .background(GeometryReader { geo in
+                Color.clear
+                    .onChange(of: geo.frame(in: .global).minY) { oldValue, newValue in
+                        isScrolling = newValue < 0 ? true : false
+                    }
+            })
         }
-        .disableBounce()
         .ignoresSafeArea(edges: .top)
         .padding(.bottom)
         .background(Color.systemGroupedBackground)
-        .toolbar(content: toolbarItems)
+        .toolbar(.hidden, for: .navigationBar)
+        .safeAreaInset(edge: .top, content: toolbarItems)
         .recipeEditor(recipe: $vm.editor)
     }
 }
@@ -158,11 +167,24 @@ extension RecipeDetails {
         .sectionLabel("Tags")
     }
     
-    @ToolbarContentBuilder func toolbarItems() -> some ToolbarContent {
-        ToolbarItem(placement: .topBarTrailing) {
+    @ViewBuilder func toolbarItems() -> some View {
+        HStack {
+            Button(action: { dismiss() }) {
+                HStack {
+                    Image(systemName: .chevronLeft)
+                    Text("Back")
+                }
+                .bold()
+            }
+            .buttonStyle(.capsuleMaterial)
+            Spacer()
             Button("Edit", action: { vm.editRecipe() })
                 .buttonStyle(.capsuleMaterial)
                 .bold()
+        }
+        .padding([.horizontal, .bottom])
+        .if(isScrolling) {
+            $0.background(.regularMaterial)
         }
     }
 }

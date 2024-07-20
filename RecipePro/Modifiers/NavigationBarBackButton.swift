@@ -22,13 +22,10 @@ struct NavigationBarBackButton: ViewModifier {
             .navigationBarBackButtonHidden(true)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
-                    switch background {
-                    case .hidden:
-                        backButton
-                    case .visible:
-                        backButton
-                            .buttonStyle(.capsuleMaterial)
-                    }
+                    backButton
+                        .if(background == .visible) {
+                            $0.buttonStyle(.capsuleMaterial)
+                        }
                 }
             }
             .gesture(DragGesture(minimumDistance: 50, coordinateSpace: .global).onEnded { gesture in
