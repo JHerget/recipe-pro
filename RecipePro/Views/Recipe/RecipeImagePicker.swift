@@ -18,7 +18,9 @@ struct RecipeImagePicker: View {
                     VStack {
                         Image(uiImage: uiImage)
                             .resizable()
-                            .scaledToFit()
+                            .aspectRatio(contentMode: .fill)
+                            .frame(maxHeight: 350)
+                            .clipped()
                         
                         editButton
                     }
@@ -49,7 +51,7 @@ extension RecipeImagePicker {
             }
         }
         .foregroundColor(.accentColor)
-        .frame(height: 300)
+        .frame(height: 350)
     }
     
     @ViewBuilder var editButton: some View {

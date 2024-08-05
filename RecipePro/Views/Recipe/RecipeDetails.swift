@@ -64,14 +64,39 @@ extension RecipeDetails {
     @ViewBuilder var titleAndActions: some View {
         VStack {
             HStack {
-                Text(vm.recipe.name)
-                    .font(.title2)
+                VStack(alignment: .leading) {
+                    Text(vm.recipe.name)
+                        .font(.title2)
+                        .fontWeight(.medium)
+                        .fixedSize(horizontal: false, vertical: true)
+
+                    HStack {
+                        Group {
+                            if let servings = vm.recipe.servings {
+                                Divider()
+                                Label("\(servings)", systemImage: .personFilled2)
+                            }
+                            if let prepTime = vm.recipe.prepTime {
+                                Divider()
+                                Label("\(prepTime)", systemImage: .clockFilled)
+                            }
+                            if let calories = vm.recipe.calories {
+                                Divider()
+                                Label("\(calories)", systemImage: .flameFilled)
+                            }
+                        }
+                    }
+                    .foregroundColor(.systemGray2)
+                    .font(.footnote)
                     .bold()
+                }
                 
                 Spacer()
                 
                 FavoriteButton(isFavorite: $vm.recipe.isFavorite)
+                    .frame(maxHeight: .infinity)
             }
+            .frame(maxWidth: .infinity, alignment: .leading)
             .padding()
             .card()
         }

@@ -16,6 +16,7 @@ struct RecipeEditor: View {
         ScrollView {
             RecipeImagePicker(imageData: $vm.editRecipe.imageData)
             nameField
+            secondaryDetails
             recipeDetails
             relatedRecipes
             tags
@@ -40,6 +41,25 @@ extension RecipeEditor {
             .padding()
             .card()
             .sectionLabel("Recipe Name")
+    }
+    
+    @ViewBuilder var secondaryDetails: some View {
+        VStack {
+            VStack {
+                TextField("Optional", value: $vm.editRecipe.servings, format: .number)
+                    .title("Servings")
+                Divider()
+                TextField("Optional", value: $vm.editRecipe.prepTime, format: .number)
+                    .title("Prep Time")
+                Divider()
+                TextField("Optional", value: $vm.editRecipe.calories, format: .number)
+                    .title("Calories")
+            }
+            .padding()
+        }
+        .keyboardType(.numberPad)
+        .card()
+        .padding(.horizontal)
     }
     
     @ViewBuilder var recipeDetails: some View {
