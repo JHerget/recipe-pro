@@ -10,6 +10,7 @@ import SwiftUI
 
 @MainActor
 struct RecipeEditor: View {
+    @Environment(\.dismiss) private var dismiss
     @Bindable var vm: RecipeEditorViewModel
     
     var body: some View {
@@ -46,14 +47,81 @@ extension RecipeEditor {
     @ViewBuilder var secondaryDetails: some View {
         VStack {
             VStack {
-                TextField("Optional", value: $vm.editRecipe.servings, format: .number)
-                    .title("Servings")
+                HStack {
+                    Text("Servings")
+                        .font(.headline)
+                        .fontWeight(.medium)
+                        .foregroundColor(.black)
+                    
+                    Button(action: {
+                        vm.showServingsPicker = true
+                    }) {
+                        if let servings = vm.editRecipe.servings {
+                            Text("\(servings)")
+                        } else {
+                            Text("Optional")
+                                .foregroundColor(.systemGray3)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+                    .sheet(isPresented: $vm.showServingsPicker) {
+                        NavigationStack {
+                            Picker("Servings", selection: $vm.editRecipe.servings) {
+                                ForEach(1...50, id: \.self) { serving in
+                                    Text("\(serving)")
+                                }
+                            }
+                            .pickerStyle(.wheel)
+                            .toolbar {
+                                ToolbarItem(placement: .topBarTrailing) {
+                                    Button(action: { dismiss() }) {
+                                        Text("Done")
+                                            .bold()
+                                    }
+                                }
+                                
+                                ToolbarItem(placement: .topBarLeading) {
+                                    Button(action: { vm.editRecipe.servings = nil }) {
+                                        Text("Clear")
+                                    }
+                                }
+                            }
+                        }
+                        .presentationDetents([.height(200)])
+                    }
+                }
                 Divider()
-                TextField("Optional", value: $vm.editRecipe.prepTime, format: .number)
-                    .title("Prep Time")
+                Button(action: {}) {
+                    Text("Prep Time")
+                        .font(.headline)
+                        .fontWeight(.medium)
+                        .foregroundColor(.black)
+                    
+                    Spacer()
+                    
+                    if let servings = vm.editRecipe.prepTime {
+                        Text("\(servings)")
+                    } else {
+                        Text("Optional")
+                            .foregroundColor(.systemGray3)
+                    }
+                }
                 Divider()
-                TextField("Optional", value: $vm.editRecipe.calories, format: .number)
-                    .title("Calories")
+                Button(action: {}) {
+                    Text("Calories")
+                        .font(.headline)
+                        .fontWeight(.medium)
+                        .foregroundColor(.black)
+                    
+                    Spacer()
+                    
+                    if let servings = vm.editRecipe.calories {
+                        Text("\(servings)")
+                    } else {
+                        Text("Optional")
+                            .foregroundColor(.systemGray3)
+                    }
+                }
             }
             .padding()
         }

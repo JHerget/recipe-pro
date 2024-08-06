@@ -13,6 +13,7 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     var editRecipe = EditableRecipe()
     var selectedIngredients = [Ingredient]()
     var editMode = EditMode.inactive
+    var showServingsPicker = false
     
     override var canDelete: Bool {
         !editRecipe.isNew
