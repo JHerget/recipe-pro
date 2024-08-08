@@ -10,7 +10,6 @@ import SwiftUI
 
 @MainActor
 struct RecipeEditor: View {
-    @Environment(\.dismiss) private var dismiss
     @Bindable var vm: RecipeEditorViewModel
     
     var body: some View {
@@ -64,31 +63,7 @@ extension RecipeEditor {
                         }
                     }
                     .frame(maxWidth: .infinity, alignment: .trailing)
-                    .sheet(isPresented: $vm.showServingsPicker) {
-                        NavigationStack {
-                            Picker("Servings", selection: $vm.editRecipe.servings) {
-                                ForEach(1...50, id: \.self) { serving in
-                                    Text("\(serving)")
-                                }
-                            }
-                            .pickerStyle(.wheel)
-                            .toolbar {
-                                ToolbarItem(placement: .topBarTrailing) {
-                                    Button(action: { dismiss() }) {
-                                        Text("Done")
-                                            .bold()
-                                    }
-                                }
-                                
-                                ToolbarItem(placement: .topBarLeading) {
-                                    Button(action: { vm.editRecipe.servings = nil }) {
-                                        Text("Clear")
-                                    }
-                                }
-                            }
-                        }
-                        .presentationDetents([.height(200)])
-                    }
+                    
                 }
                 Divider()
                 Button(action: {}) {
