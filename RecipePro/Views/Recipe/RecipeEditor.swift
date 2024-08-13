@@ -67,13 +67,11 @@ extension RecipeEditor {
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     
                 }
-                Text("\(test ?? 0)")
-                Picker("Servings", selection: $test) {
+                .wheelPickerSheet(isPresented: $vm.showServingsPicker, value: $vm.editRecipe.servings) {
                     ForEach(1...50, id: \.self) { serving in
                         Text("\(serving)").tag(Optional(serving))
                     }
                 }
-                .pickerStyle(.wheel)
                 Divider()
                 Button(action: {}) {
                     Text("Prep Time")

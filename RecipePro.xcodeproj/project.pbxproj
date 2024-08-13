@@ -85,6 +85,7 @@
 		DDCF147F2B858B4900057105 /* SwiftDataManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCF147E2B858B4900057105 /* SwiftDataManager.swift */; };
 		DDCF14822B8B92A300057105 /* NameError.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCF14812B8B92A300057105 /* NameError.swift */; };
 		DDCF14852B8BEFD700057105 /* OnFirstAppear.swift in Sources */ = {isa = PBXBuildFile; fileRef = DDCF14842B8BEFD700057105 /* OnFirstAppear.swift */; };
+		E50BA9D72C6C0A5100B8B318 /* WheelPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E50BA9D62C6C0A5100B8B318 /* WheelPickerSheet.swift */; };
 		E5B32E622C403CD80042308C /* RecipeListDetails.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B32E612C403CD80042308C /* RecipeListDetails.swift */; };
 		E5B32E642C403CE20042308C /* RecipeListSelect.swift in Sources */ = {isa = PBXBuildFile; fileRef = E5B32E632C403CE20042308C /* RecipeListSelect.swift */; };
 /* End PBXBuildFile section */
@@ -188,6 +189,7 @@
 		DDCF14842B8BEFD700057105 /* OnFirstAppear.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnFirstAppear.swift; sourceTree = "<group>"; };
 		DDCF148A2B8EAE8300057105 /* RecipeProTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecipeProTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		DDCF14972B8EAE9400057105 /* RecipeProUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RecipeProUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E50BA9D62C6C0A5100B8B318 /* WheelPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelPickerSheet.swift; sourceTree = "<group>"; };
 		E5B32E612C403CD80042308C /* RecipeListDetails.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListDetails.swift; sourceTree = "<group>"; };
 		E5B32E632C403CE20042308C /* RecipeListSelect.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeListSelect.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
@@ -470,6 +472,7 @@
 				DD9EFEFC2C20F387004E0198 /* NavigationBarBackButton.swift */,
 				DD52BF3E2C24C6320077ECA2 /* SectionHeader.swift */,
 				DD52BF4F2C2F8AF60077ECA2 /* SegmentAccented.swift */,
+				E50BA9D62C6C0A5100B8B318 /* WheelPickerSheet.swift */,
 			);
 			path = Modifiers;
 			sourceTree = "<group>";
@@ -616,6 +619,7 @@
 				DD16DFCA2C14C2B60092DE88 /* ViewModel.swift in Sources */,
 				DD91E3B62B7B25A000D627D8 /* TagItem.swift in Sources */,
 				DD52BF492C2A28F20077ECA2 /* Fraction.swift in Sources */,
+				E50BA9D72C6C0A5100B8B318 /* WheelPickerSheet.swift in Sources */,
 				DD2695412BC6E161009FE438 /* ChevronButton.swift in Sources */,
 				DD16DFB82C067EFC0092DE88 /* RecipeService.swift in Sources */,
 				DD52BF502C2F8AF60077ECA2 /* SegmentAccented.swift in Sources */,

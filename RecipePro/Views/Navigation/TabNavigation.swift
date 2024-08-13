@@ -26,7 +26,7 @@ struct TabNavigation: View {
             }
             .tag(NavigationActions.Routes.mealPlan)
             .tabItem {
-                Label("Meal Plan", systemImage: .calendar)
+                Label("Plan", systemImage: .calendar)
             }
             
             CommonNavigation(path: $navigationActions[.shoppingList]) {
@@ -34,7 +34,7 @@ struct TabNavigation: View {
             }
             .tag(NavigationActions.Routes.shoppingList)
             .tabItem {
-                Label("Shopping List", systemImage: .list)
+                Label("Shopping", systemImage: .list)
             }
             
             CommonNavigation(path: $navigationActions[.findRecipes]) {
