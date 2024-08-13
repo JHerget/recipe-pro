@@ -42,7 +42,6 @@
 		DD52BF4B2C2AFD940077ECA2 /* Rational.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD52BF4A2C2AFD940077ECA2 /* Rational.swift */; };
 		DD52BF4D2C2B026E0077ECA2 /* BinaryFloatingPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD52BF4C2C2B026E0077ECA2 /* BinaryFloatingPoint.swift */; };
 		DD52BF502C2F8AF60077ECA2 /* SegmentAccented.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD52BF4F2C2F8AF60077ECA2 /* SegmentAccented.swift */; };
-		DD52BF542C6468C60077ECA2 /* WheelPickerSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD52BF532C6468C60077ECA2 /* WheelPickerSheet.swift */; };
 		DD5BD9AB2C23E0E200B7926D /* CapsuleMaterialStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD5BD9AA2C23E0E200B7926D /* CapsuleMaterialStyle.swift */; };
 		DD7908DD2B6C21A800495B37 /* TabNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908DC2B6C21A800495B37 /* TabNavigation.swift */; };
 		DD7908E32B6C247300495B37 /* CommonNavigation.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD7908E22B6C247300495B37 /* CommonNavigation.swift */; };
@@ -143,7 +142,6 @@
 		DD52BF4A2C2AFD940077ECA2 /* Rational.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Rational.swift; sourceTree = "<group>"; };
 		DD52BF4C2C2B026E0077ECA2 /* BinaryFloatingPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BinaryFloatingPoint.swift; sourceTree = "<group>"; };
 		DD52BF4F2C2F8AF60077ECA2 /* SegmentAccented.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SegmentAccented.swift; sourceTree = "<group>"; };
-		DD52BF532C6468C60077ECA2 /* WheelPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelPickerSheet.swift; sourceTree = "<group>"; };
 		DD5BD9AA2C23E0E200B7926D /* CapsuleMaterialStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CapsuleMaterialStyle.swift; sourceTree = "<group>"; };
 		DD7908DC2B6C21A800495B37 /* TabNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabNavigation.swift; sourceTree = "<group>"; };
 		DD7908E22B6C247300495B37 /* CommonNavigation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonNavigation.swift; sourceTree = "<group>"; };
@@ -472,7 +470,6 @@
 				DD9EFEFC2C20F387004E0198 /* NavigationBarBackButton.swift */,
 				DD52BF3E2C24C6320077ECA2 /* SectionHeader.swift */,
 				DD52BF4F2C2F8AF60077ECA2 /* SegmentAccented.swift */,
-				DD52BF532C6468C60077ECA2 /* WheelPickerSheet.swift */,
 			);
 			path = Modifiers;
 			sourceTree = "<group>";
@@ -619,7 +616,6 @@
 				DD16DFCA2C14C2B60092DE88 /* ViewModel.swift in Sources */,
 				DD91E3B62B7B25A000D627D8 /* TagItem.swift in Sources */,
 				DD52BF492C2A28F20077ECA2 /* Fraction.swift in Sources */,
-				DD52BF542C6468C60077ECA2 /* WheelPickerSheet.swift in Sources */,
 				DD2695412BC6E161009FE438 /* ChevronButton.swift in Sources */,
 				DD16DFB82C067EFC0092DE88 /* RecipeService.swift in Sources */,
 				DD52BF502C2F8AF60077ECA2 /* SegmentAccented.swift in Sources */,

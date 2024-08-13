@@ -12,6 +12,8 @@ import SwiftUI
 struct RecipeEditor: View {
     @Bindable var vm: RecipeEditorViewModel
     
+    @State private var test: Int? = 1
+    
     var body: some View {
         ScrollView {
             RecipeImagePicker(imageData: $vm.editRecipe.imageData)
@@ -65,6 +67,13 @@ extension RecipeEditor {
                     .frame(maxWidth: .infinity, alignment: .trailing)
                     
                 }
+                Text("\(test ?? 0)")
+                Picker("Servings", selection: $test) {
+                    ForEach(1...50, id: \.self) { serving in
+                        Text("\(serving)").tag(Optional(serving))
+                    }
+                }
+                .pickerStyle(.wheel)
                 Divider()
                 Button(action: {}) {
                     Text("Prep Time")
