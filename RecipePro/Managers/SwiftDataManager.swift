@@ -154,8 +154,8 @@ extension ModelContainer {
             Tag("Soup", type: .ingredient)
         ]
         
-        let rolls = Recipe(name: "Buttery Rolls", servings: 6, prepTime: 110, ingredients: ingredients2, instructions: instructions2)
-        let stew = Recipe(name: "Potato Stew", servings: 8, prepTime: 180, ingredients: ingredients1, instructions: instructions1, related: [rolls], tags: tags)
+        let rolls = Recipe(name: "Buttery Rolls", servings: 6, prepTime: Time(hour: 1, min: 27), ingredients: ingredients2, instructions: instructions2)
+        let stew = Recipe(name: "Potato Stew", servings: 8, prepTime: Time(hour: 3, min: 0), ingredients: ingredients1, instructions: instructions1, related: [rolls], tags: tags)
         
         self.mainContext.insert(stew)
         Recipe.sampleRecipe = stew

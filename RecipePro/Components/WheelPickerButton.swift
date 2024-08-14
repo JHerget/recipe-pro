@@ -38,6 +38,35 @@ struct WheelPickerButton<T: Hashable, Content: View>: View {
     }
 }
 
+struct TimePickerButton: View {
+    @State private var isPresented = false
+    
+    var title: LocalizedStringKey
+    var placeholder: LocalizedStringKey = "Optional"
+    @Binding var value: Time
+    
+    var body: some View {
+        HStack {
+            Text(title)
+                .font(.headline)
+                .fontWeight(.medium)
+                .foregroundColor(.systemLabel)
+            
+            Button(action: { isPresented = true }) {
+                if value.hasValue {
+                    Text(value.string)
+                } else {
+                    Text(placeholder)
+                        .foregroundColor(.systemGray3)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
+            
+        }
+//        .timePickerSheet(isPresented: $isPresented, time: $time)
+    }
+}
+
 #Preview {
     WheelPickerButton(title: "Title", value: .constant(Optional(5))) {
         ForEach(1...10, id: \.self) { num in

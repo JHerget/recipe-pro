@@ -60,11 +60,7 @@ extension RecipeEditor {
                     }
                 }
                 Divider()
-                WheelPickerButton(title: "Prep Time", value: $vm.editRecipe.prepTime) {
-                    ForEach(1...50, id: \.self) { time in
-                        Text("\(time)").tag(Optional(time))
-                    }
-                }
+                TimePickerButton(title: "Prep Time", value: $vm.editRecipe.prepTime)
             }
             .padding()
         }

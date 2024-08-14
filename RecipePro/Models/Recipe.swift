@@ -16,7 +16,7 @@ class Recipe: Codable {
     
     var name: String
     var servings: Int?
-    var prepTime: Int?
+    var prepTime: Time
     var ingredients: [IngredientItem]
     var instructions: [Instruction]
     @Relationship(deleteRule: .noAction) var related: [Recipe]
@@ -35,7 +35,7 @@ class Recipe: Codable {
     init(
         name: String,
         servings: Int? = nil,
-        prepTime: Int? = nil,
+        prepTime: Time = Time(),
         ingredients: [IngredientItem] = [],
         instructions: [Instruction] = [],
         related: [Recipe] = [],
@@ -55,7 +55,7 @@ class Recipe: Codable {
     init() {
         name = ""
         servings = nil
-        prepTime = nil
+        prepTime = Time()
         ingredients = []
         instructions = []
         related = []
@@ -67,7 +67,7 @@ class Recipe: Codable {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
         servings = try container.decode(Int?.self, forKey: .servings)
-        prepTime = try container.decode(Int?.self, forKey: .prepTime)
+        prepTime = try container.decode(Time.self, forKey: .prepTime)
         ingredients = try container.decode([IngredientItem].self, forKey: .tags)
         instructions = try container.decode([Instruction].self, forKey: .tags)
         related = try container.decode([Recipe].self, forKey: .tags)
@@ -109,7 +109,7 @@ struct EditableRecipe: Identifiable {
     let id = UUID()
     var name: String
     var servings: Int?
-    var prepTime: Int?
+    var prepTime: Time
     var ingredients: [IngredientItem]
     var instructions: [EditableInstruction]
     var related: [Recipe]
