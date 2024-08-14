@@ -27,6 +27,12 @@ struct RecipeEditor: View {
         .navigationBarTitleDisplayMode(.inline)
         .background(Color.systemGroupedBackground)
         .editorToolbar(model: vm)
+        .toolbar {
+            ToolbarItemGroup(placement: .keyboard) {
+                Button(action: { hideKeyboard() }, label: { Text("Done").bold() })
+                    .frame(maxWidth: .infinity, alignment: .trailing)
+            }
+        }
         .onChange(of: vm.selectedIngredients) { oldSelection, newSelection in
             vm.syncIngredients(old: oldSelection, new: newSelection)
         }
@@ -48,66 +54,20 @@ extension RecipeEditor {
     @ViewBuilder var secondaryDetails: some View {
         VStack {
             VStack {
-                HStack {
-                    Text("Servings")
-                        .font(.headline)
-                        .fontWeight(.medium)
-                        .foregroundColor(.black)
-                    
-                    Button(action: {
-                        vm.showServingsPicker = true
-                    }) {
-                        if let servings = vm.editRecipe.servings {
-                            Text("\(servings)")
-                        } else {
-                            Text("Optional")
-                                .foregroundColor(.systemGray3)
-                        }
-                    }
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-                    
-                }
-                .wheelPickerSheet(isPresented: $vm.showServingsPicker, value: $vm.editRecipe.servings) {
+                WheelPickerButton(title: "Servings", value: $vm.editRecipe.servings) {
                     ForEach(1...50, id: \.self) { serving in
                         Text("\(serving)").tag(Optional(serving))
                     }
                 }
                 Divider()
-                Button(action: {}) {
-                    Text("Prep Time")
-                        .font(.headline)
-                        .fontWeight(.medium)
-                        .foregroundColor(.black)
-                    
-                    Spacer()
-                    
-                    if let servings = vm.editRecipe.prepTime {
-                        Text("\(servings)")
-                    } else {
-                        Text("Optional")
-                            .foregroundColor(.systemGray3)
-                    }
-                }
-                Divider()
-                Button(action: {}) {
-                    Text("Calories")
-                        .font(.headline)
-                        .fontWeight(.medium)
-                        .foregroundColor(.black)
-                    
-                    Spacer()
-                    
-                    if let servings = vm.editRecipe.calories {
-                        Text("\(servings)")
-                    } else {
-                        Text("Optional")
-                            .foregroundColor(.systemGray3)
+                WheelPickerButton(title: "Prep Time", value: $vm.editRecipe.prepTime) {
+                    ForEach(1...50, id: \.self) { time in
+                        Text("\(time)").tag(Optional(time))
                     }
                 }
             }
             .padding()
         }
-        .keyboardType(.numberPad)
         .card()
         .padding(.horizontal)
     }
@@ -164,17 +124,6 @@ extension RecipeEditor {
                             TextField("Preheat the oven...", text: $instruction.text, axis: .vertical)
                                 .lineLimit(1...10)
                         }
-                    }
-                }
-                .toolbar {
-                    ToolbarItemGroup(placement: .keyboard) {
-                        if vm.canAddInstruction {
-                            Button("New Instruction", action: { vm.addInstruction() })
-                        }
-                        
-                        Button("Done", action: { hideKeyboard() })
-                            .bold()
-                            .frame(maxWidth: .infinity, alignment: .trailing)
                     }
                 }
             }

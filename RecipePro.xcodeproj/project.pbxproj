@@ -58,6 +58,7 @@
 		DD91E3B42B7B133800D627D8 /* Destination.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91E3B32B7B133800D627D8 /* Destination.swift */; };
 		DD91E3B62B7B25A000D627D8 /* TagItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91E3B52B7B25A000D627D8 /* TagItem.swift */; };
 		DD91E3B82B7BD37900D627D8 /* TagEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD91E3B72B7BD37900D627D8 /* TagEditor.swift */; };
+		DD92AFF22C6C32EE00180F38 /* WheelPickerButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD92AFF12C6C32EE00180F38 /* WheelPickerButton.swift */; };
 		DD9EFECA2C1593D5004E0198 /* TagEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFEC92C1593D5004E0198 /* TagEditorViewModel.swift */; };
 		DD9EFECC2C16AEB7004E0198 /* IngredientEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFECB2C16AEB7004E0198 /* IngredientEditorViewModel.swift */; };
 		DD9EFECE2C16B048004E0198 /* RecipeEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFECD2C16B048004E0198 /* RecipeEditorViewModel.swift */; };
@@ -159,6 +160,7 @@
 		DD91E3B32B7B133800D627D8 /* Destination.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Destination.swift; sourceTree = "<group>"; };
 		DD91E3B52B7B25A000D627D8 /* TagItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagItem.swift; sourceTree = "<group>"; };
 		DD91E3B72B7BD37900D627D8 /* TagEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagEditor.swift; sourceTree = "<group>"; };
+		DD92AFF12C6C32EE00180F38 /* WheelPickerButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WheelPickerButton.swift; sourceTree = "<group>"; };
 		DD9EFEC92C1593D5004E0198 /* TagEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagEditorViewModel.swift; sourceTree = "<group>"; };
 		DD9EFECB2C16AEB7004E0198 /* IngredientEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientEditorViewModel.swift; sourceTree = "<group>"; };
 		DD9EFECD2C16B048004E0198 /* RecipeEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeEditorViewModel.swift; sourceTree = "<group>"; };
@@ -333,6 +335,7 @@
 				DD9EFEE92C1D00CA004E0198 /* FavoriteButton.swift */,
 				DD9EFEEB2C1D0688004E0198 /* HeaderAction.swift */,
 				DD52BF482C2A28F20077ECA2 /* Fraction.swift */,
+				DD92AFF12C6C32EE00180F38 /* WheelPickerButton.swift */,
 			);
 			path = Components;
 			sourceTree = "<group>";
@@ -673,6 +676,7 @@
 				DDB84F722B54916B00B952FA /* RecipeProApp.swift in Sources */,
 				E5B32E622C403CD80042308C /* RecipeListDetails.swift in Sources */,
 				DD9EFECE2C16B048004E0198 /* RecipeEditorViewModel.swift in Sources */,
+				DD92AFF22C6C32EE00180F38 /* WheelPickerButton.swift in Sources */,
 				DD91E39C2B77F9A700D627D8 /* IngredientList.swift in Sources */,
 				DD16DFB62C067E1B0092DE88 /* IngredientService.swift in Sources */,
 				DD804DA22BAA3E8800A2E9A4 /* TagViewModel.swift in Sources */,

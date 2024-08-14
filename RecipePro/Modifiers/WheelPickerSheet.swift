@@ -37,7 +37,7 @@ struct WheelPickerSheet<T: Hashable, PickerContent: View>: ViewModifier {
 }
 
 extension View {
-    func wheelPickerSheet<T: Hashable, Content: View>(isPresented: Binding<Bool>, value: Binding<T?>, @ViewBuilder _ content: @escaping () -> Content) -> some View {
+    func wheelPickerSheet<T: Hashable, Content: View>(isPresented: Binding<Bool>, value: Binding<T?>, @ViewBuilder content: @escaping () -> Content) -> some View {
         modifier(WheelPickerSheet(isPresented: isPresented, value: value, pickerContent: content))
     }
 }

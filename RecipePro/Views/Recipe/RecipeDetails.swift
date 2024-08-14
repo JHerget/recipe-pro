@@ -80,10 +80,6 @@ extension RecipeDetails {
                                 Divider()
                                 Label("\(prepTime)", systemImage: .clockFilled)
                             }
-                            if let calories = vm.recipe.calories {
-                                Divider()
-                                Label("\(calories)", systemImage: .flameFilled)
-                            }
                         }
                     }
                     .foregroundColor(.systemGray2)

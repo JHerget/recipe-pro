@@ -11,13 +11,12 @@ import SwiftUI
 @Model
 class Recipe: Codable {
     enum CodingKeys: CodingKey {
-        case name, servings, prepTime, calories, ingredients, instructions, related, tags, imageData
+        case name, servings, prepTime, ingredients, instructions, related, tags, imageData
     }
     
     var name: String
     var servings: Int?
     var prepTime: Int?
-    var calories: Int?
     var ingredients: [IngredientItem]
     var instructions: [Instruction]
     @Relationship(deleteRule: .noAction) var related: [Recipe]
@@ -37,7 +36,6 @@ class Recipe: Codable {
         name: String,
         servings: Int? = nil,
         prepTime: Int? = nil,
-        calories: Int? = nil,
         ingredients: [IngredientItem] = [],
         instructions: [Instruction] = [],
         related: [Recipe] = [],
@@ -47,7 +45,6 @@ class Recipe: Codable {
         self.name = name
         self.servings = servings
         self.prepTime = prepTime
-        self.calories = calories
         self.ingredients = ingredients
         self.instructions = instructions
         self.related = related
@@ -59,7 +56,6 @@ class Recipe: Codable {
         name = ""
         servings = nil
         prepTime = nil
-        calories = nil
         ingredients = []
         instructions = []
         related = []
@@ -72,7 +68,6 @@ class Recipe: Codable {
         name = try container.decode(String.self, forKey: .name)
         servings = try container.decode(Int?.self, forKey: .servings)
         prepTime = try container.decode(Int?.self, forKey: .prepTime)
-        calories = try container.decode(Int?.self, forKey: .calories)
         ingredients = try container.decode([IngredientItem].self, forKey: .tags)
         instructions = try container.decode([Instruction].self, forKey: .tags)
         related = try container.decode([Recipe].self, forKey: .tags)
@@ -85,7 +80,6 @@ class Recipe: Codable {
         try container.encode(name, forKey: .name)
         try container.encode(servings, forKey: .servings)
         try container.encode(prepTime, forKey: .prepTime)
-        try container.encode(calories, forKey: .calories)
         try container.encode(ingredients, forKey: .ingredients)
         try container.encode(instructions, forKey: .instructions)
         try container.encode(related, forKey: .related)
@@ -116,7 +110,6 @@ struct EditableRecipe: Identifiable {
     var name: String
     var servings: Int?
     var prepTime: Int?
-    var calories: Int?
     var ingredients: [IngredientItem]
     var instructions: [EditableInstruction]
     var related: [Recipe]
@@ -132,7 +125,6 @@ struct EditableRecipe: Identifiable {
         name = original.name
         servings = original.servings
         prepTime = original.prepTime
-        calories = original.calories
         ingredients = original.ingredients
         instructions = original.instructions.map { EditableInstruction(for: $0) }
         related = original.related
@@ -147,7 +139,6 @@ struct EditableRecipe: Identifiable {
         name = original.name
         servings = original.servings
         prepTime = original.prepTime
-        calories = original.calories
         ingredients = original.ingredients
         instructions = original.instructions.map { EditableInstruction(for: $0) }
         related = original.related
@@ -176,7 +167,6 @@ extension EditableRecipe: TempModel, SwiftDataManaging {
         isNameChanged ||
         servings != original.servings ||
         prepTime != original.prepTime ||
-        calories != original.calories ||
         ingredients != original.ingredients ||
         instructions.map({ $0.hasUnsavedChanges }).contains(true) ||
         related != original.related ||
@@ -188,7 +178,6 @@ extension EditableRecipe: TempModel, SwiftDataManaging {
         original.name = name.trimmingCharacters(in: .whitespaces).lowercased().capitalized(with: .current)
         original.servings = servings
         original.prepTime = prepTime
-        original.calories = calories
         original.related = related
         original.tags = tags
         original.imageData = imageData
