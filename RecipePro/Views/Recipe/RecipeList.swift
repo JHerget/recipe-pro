@@ -70,7 +70,7 @@ extension RecipeList {
 }
 
 #Preview {
-    let container = SwiftDataManager.previewContainer
+    let container = SwiftDataManager.container
     
     return NavigationStack {
         RecipeList(vm: RecipeViewModel()) { recipe in

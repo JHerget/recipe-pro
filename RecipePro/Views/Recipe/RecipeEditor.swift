@@ -220,7 +220,7 @@ extension View {
 }
 
 #Preview {
-    let container = SwiftDataManager.previewContainer
+    let container = SwiftDataManager.container
     
     return NavigationStack {
         RecipeEditor(vm: RecipeEditorViewModel(recipe: Recipe.sampleRecipe))

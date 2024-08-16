@@ -7,6 +7,7 @@
 
 import Foundation
 import SwiftData
+import UIKit
 
 protocol SwiftDataManaging {
     func insert<T: PersistentModel>(_ model: T)
@@ -40,8 +41,7 @@ extension SwiftDataManaging {
 
 @MainActor
 struct SwiftDataManager {
-    static let shared = SwiftDataManager()
-    static let preview = SwiftDataManager(storedInMemory: true)
+    static let shared = SwiftDataManager(storedInMemory: UIDevice.isPreview)
     
     private let schema: [any PersistentModel.Type]
     private let modelContainer: ModelContainer
@@ -53,10 +53,6 @@ struct SwiftDataManager {
     
     static var context: ModelContext {
         shared.modelContext
-    }
-    
-    static var previewContainer: ModelContainer {
-        preview.modelContainer
     }
     
     init(
@@ -112,7 +108,7 @@ extension ModelContainer {
             
             return try ModelContainer(for: schema, configurations: config)
         } catch {
-            fatalError("Failed to create a ModelContainer.")
+            fatalError("Failed to create a ModelContainer. \(error.localizedDescription)")
         }
     }
     
@@ -155,7 +151,7 @@ extension ModelContainer {
         ]
         
         let rolls = Recipe(name: "Buttery Rolls", servings: 6, prepTime: Time(hour: 1, min: 27), ingredients: ingredients2, instructions: instructions2)
-        let stew = Recipe(name: "Potato Stew", servings: 8, prepTime: Time(hour: 3, min: 0), ingredients: ingredients1, instructions: instructions1, related: [rolls], tags: tags)
+        let stew = Recipe(name: "Potato Stew", servings: 8, prepTime: Time(hour: 3, min: 12), ingredients: ingredients1, instructions: instructions1, related: [rolls], tags: tags)
         
         self.mainContext.insert(stew)
         Recipe.sampleRecipe = stew

@@ -63,7 +63,7 @@ extension TagListSelect {
 }
 
 #Preview {
-    let container = SwiftDataManager.previewContainer
+    let container = SwiftDataManager.container
     let tag = Tag("Produce", type: .ingredient)
     
     return NavigationStack {

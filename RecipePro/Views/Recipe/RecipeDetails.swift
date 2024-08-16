@@ -76,9 +76,9 @@ extension RecipeDetails {
                                 Divider()
                                 Label("\(servings)", systemImage: .personFilled2)
                             }
-                            if let prepTime = vm.recipe.prepTime {
+                            if vm.recipe.prepTime.hasValue {
                                 Divider()
-                                Label("\(prepTime)", systemImage: .clockFilled)
+                                Label(vm.recipe.prepTime.string, systemImage: .clockFilled)
                             }
                         }
                     }
@@ -211,7 +211,7 @@ extension RecipeDetails {
 }
 
 #Preview {
-    let container = SwiftDataManager.previewContainer
+    let container = SwiftDataManager.container
     
     return ModalCommonNavigation {
         RecipeDetails(vm: RecipeDetailsViewModel(recipe: Recipe.sampleRecipe))

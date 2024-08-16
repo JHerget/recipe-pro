@@ -64,7 +64,7 @@ extension IngredientListSelect {
 }
 
 #Preview {
-    let container = SwiftDataManager.previewContainer
+    let container = SwiftDataManager.container
     
     return NavigationStack {
         IngredientListSelect(selected: .constant([Ingredient()]))

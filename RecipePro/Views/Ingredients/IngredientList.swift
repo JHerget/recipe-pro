@@ -67,7 +67,7 @@ extension IngredientList {
 }
 
 #Preview {
-    let container = SwiftDataManager.previewContainer
+    let container = SwiftDataManager.container
     
     return NavigationStack {
         IngredientList(vm: IngredientViewModel()) { _ in }

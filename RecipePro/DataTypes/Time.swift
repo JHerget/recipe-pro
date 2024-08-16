@@ -28,6 +28,11 @@ struct Time: Codable {
         
         return timeStrings.joined(separator: " ")
     }
+    
+    mutating func reset() {
+        hour = 0
+        min = 0
+    }
 }
 
 extension Time: Equatable, Comparable {

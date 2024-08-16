@@ -63,7 +63,7 @@ struct TimePickerButton: View {
             .frame(maxWidth: .infinity, alignment: .trailing)
             
         }
-//        .timePickerSheet(isPresented: $isPresented, time: $time)
+        .timePickerSheet(isPresented: $isPresented, value: $value)
     }
 }
 

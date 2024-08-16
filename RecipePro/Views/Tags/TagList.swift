@@ -97,7 +97,7 @@ extension TagList {
 }
 
 #Preview {
-    let container = SwiftDataManager.previewContainer
+    let container = SwiftDataManager.container
     
     return NavigationStack {
         TagList(vm: TagViewModel()) { _ in }
