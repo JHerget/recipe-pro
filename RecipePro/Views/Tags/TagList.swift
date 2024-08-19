@@ -59,35 +59,7 @@ extension TagList {
         return vm.filteredTags
     }
     
-    @ToolbarContentBuilder func toolbarItems() -> some ToolbarContent {
-        if vm.canSort {
-            ToolbarItem(placement: .topBarTrailing) {
-                Menu {
-                    Button(action: { vm.tagType = nil }) {
-                        Text("All")
-                        
-                        if vm.tagType == nil {
-                            Spacer()
-                            Image(systemName: .checkmark)
-                        }
-                    }
-                    
-                    ForEach(TagType.allCases) { type in
-                        Button(action: { vm.tagType = type }) {
-                            Text(type.rawValue.capitalized(with: .current))
-                            
-                            if vm.tagType == type {
-                                Spacer()
-                                Image(systemName: .checkmark)
-                            }
-                        }
-                    }
-                } label: {
-                    Label("Filter", systemImage: .lineHorizontalDecreaseCircle)
-                }
-            }
-        }
-        
+    @ToolbarContentBuilder func toolbarItems() -> some ToolbarContent {        
         ToolbarItem(placement: .topBarTrailing) {
             Button(action: { vm.selectTag() }) {
                 Image(systemName: .plus)

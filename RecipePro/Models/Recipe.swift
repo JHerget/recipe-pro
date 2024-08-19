@@ -17,7 +17,7 @@ class Recipe: Codable {
     var name: String
     var servings: Int?
     var prepTime: Time
-    var ingredients: [IngredientItem]
+    var ingredients: [Ingredient]
     var instructions: [Instruction]
     @Relationship(deleteRule: .noAction) var related: [Recipe]
     @Relationship(deleteRule: .noAction) var tags: [Tag]
@@ -36,7 +36,7 @@ class Recipe: Codable {
         name: String,
         servings: Int? = nil,
         prepTime: Time = Time(),
-        ingredients: [IngredientItem] = [],
+        ingredients: [Ingredient] = [],
         instructions: [Instruction] = [],
         related: [Recipe] = [],
         tags: [Tag] = [],
@@ -68,7 +68,7 @@ class Recipe: Codable {
         name = try container.decode(String.self, forKey: .name)
         servings = try container.decode(Int?.self, forKey: .servings)
         prepTime = try container.decode(Time.self, forKey: .prepTime)
-        ingredients = try container.decode([IngredientItem].self, forKey: .tags)
+        ingredients = try container.decode([Ingredient].self, forKey: .tags)
         instructions = try container.decode([Instruction].self, forKey: .tags)
         related = try container.decode([Recipe].self, forKey: .tags)
         tags = try container.decode([Tag].self, forKey: .tags)
@@ -110,7 +110,7 @@ struct EditableRecipe: Identifiable {
     var name: String
     var servings: Int?
     var prepTime: Time
-    var ingredients: [IngredientItem]
+    var ingredients: [Ingredient]
     var instructions: [EditableInstruction]
     var related: [Recipe]
     var tags: [Tag]
@@ -182,13 +182,14 @@ extension EditableRecipe: TempModel, SwiftDataManaging {
         original.tags = tags
         original.imageData = imageData
         
-        original.ingredients.forEach { item in
-            if !ingredients.contains(item) {
-                delete(item)
+        original.ingredients.forEach { ingredient in
+            if !ingredients.contains(ingredient) {
+                delete(ingredient)
             }
         }
         
         original.ingredients = ingredients
+        original.ingredients.removeAll { $0.name.isEmpty }
         
         let currentInstructions = instructions.map { $0.original }
         original.instructions.forEach { instruction in

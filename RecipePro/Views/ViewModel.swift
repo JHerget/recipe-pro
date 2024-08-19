@@ -11,3 +11,9 @@ import Foundation
 open class ViewModel: Identifiable {
     public let id = UUID()
 }
+
+extension ViewModel: Equatable {
+    public nonisolated static func ==(lhs: ViewModel, rhs: ViewModel) -> Bool {
+        lhs.id == rhs.id
+    }
+}

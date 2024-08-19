@@ -27,14 +27,12 @@ struct RecipeEditor: View {
         .navigationBarTitleDisplayMode(.inline)
         .background(Color.systemGroupedBackground)
         .editorToolbar(model: vm)
+        .ingredientEditor(ingredient: $vm.ingredientEditor)
         .toolbar {
             ToolbarItemGroup(placement: .keyboard) {
                 Button(action: { hideKeyboard() }, label: { Text("Done").bold() })
                     .frame(maxWidth: .infinity, alignment: .trailing)
             }
-        }
-        .onChange(of: vm.selectedIngredients) { oldSelection, newSelection in
-            vm.syncIngredients(old: oldSelection, new: newSelection)
         }
     }
 }
@@ -70,8 +68,6 @@ extension RecipeEditor {
     
     @ViewBuilder var recipeDetails: some View {
         VStack {
-            selectIngredientsButton
-            
             if !vm.editRecipe.ingredients.isEmpty {
                 DynamicallySizedList(vm.editRecipe.ingredients.sorted()) { $ingredient in
                     HStack {
@@ -98,12 +94,12 @@ extension RecipeEditor {
                     }
                 }
             }
+            
+            addIngredientsButton
         }
         .sectionLabel("Ingredients")
         
         VStack {
-            addInstructionButton
-            
             if !vm.editRecipe.instructions.isEmpty {
                 DynamicallySizedList($vm.editRecipe.instructions, move: vm.reorderInstructions) { $instruction in
                     HStack {
@@ -123,6 +119,8 @@ extension RecipeEditor {
                     }
                 }
             }
+            
+            addInstructionButton
         }
         .sectionHeader {
             HStack {
@@ -141,23 +139,30 @@ extension RecipeEditor {
         .environment(\.editMode, $vm.editMode)
     }
     
-    @ViewBuilder var selectIngredientsButton: some View {
-        NavigationLink(destination: IngredientListSelect(selected: $vm.selectedIngredients)) {
-            Label("Select Ingredients", systemImage: .carrot)
-                .frame(maxWidth: .infinity)
-                .padding()
+    @ViewBuilder var addIngredientsButton: some View {
+        HStack {
+            Button(action: { vm.addIngredient() }) {
+                Label("Add Ingredient", systemImage: .carrot)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .tint(.accentColor)
         }
+        .padding(5)
         .card()
     }
     
     @ViewBuilder var addInstructionButton: some View {
-        Button(action: { vm.addInstruction() }) {
-            Label("Add Instruction", systemImage: .plus)
-                .frame(maxWidth: .infinity)
-                .padding()
+        HStack {
+            Button(action: { vm.addInstruction() }) {
+                Label("Add Instruction", systemImage: .plus)
+                    .frame(maxWidth: .infinity)
+            }
+            .buttonStyle(.bordered)
+            .tint(.accentColor)
         }
+        .padding(5)
         .card()
-        .disabled(!vm.canAddInstruction)
     }
     
     @ViewBuilder var relatedRecipes: some View {
@@ -200,7 +205,7 @@ extension RecipeEditor {
             HStack {
                 Text("Tags")
                 Spacer()
-                NavigationLink(destination: TagListSelect(vm: TagViewModel(type: .recipe), selected: $vm.editRecipe.tags)) {
+                NavigationLink(destination: TagListSelect(vm: TagViewModel(), selected: $vm.editRecipe.tags)) {
                     Text("Add Tags")
                 }
                 .foregroundColor(.accentColor)

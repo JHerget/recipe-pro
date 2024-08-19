@@ -11,9 +11,6 @@ struct AppSettings: View {
     var body: some View {
         List {
             Section("Ingredients") {
-                NavigationLink(value: IngredientListEditDestination()) {
-                    SettingsOption("All Ingredients", systemName: .carrot, iconColor: .orange)
-                }
                 NavigationLink(value: TagListEditDestination()) {
                     SettingsOption("Tags", systemName: .tag, iconColor: .cyan)
                 }

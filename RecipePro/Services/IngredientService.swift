@@ -1,11 +1,12 @@
 //
-//  IngredientService.swift
+//  RecipeService.swift
 //  RecipePro
 //
 //  Created by Jordan Herget on 5/28/24.
 //
 
 import Foundation
+import SwiftData
 
 @MainActor
 final class SharedIngredientService: ModelService<Ingredient> {

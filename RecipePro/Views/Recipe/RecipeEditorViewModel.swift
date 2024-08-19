@@ -11,9 +11,10 @@ import SwiftUI
 @Observable
 final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     var editRecipe = EditableRecipe()
-    var selectedIngredients = [Ingredient]()
     var editMode = EditMode.inactive
-    var showServingsPicker = false
+    var ingredientEditor: IngredientEditorViewModel? {
+        didSet { editRecipe.ingredients.removeAll { $0.name.isEmpty } }
+    }
     
     override var canDelete: Bool {
         !editRecipe.isNew
@@ -44,13 +45,12 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
             return true
         }
         
-        return true
+        return false
     }
     
     init(recipe: Recipe? = nil) {
         if let recipe {
             editRecipe = EditableRecipe(for: recipe)
-            selectedIngredients = recipe.ingredients.map { $0.ingredient }
         }
     }
     
@@ -63,30 +63,24 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
         editRecipe.save()
     }
     
-    func setSelectedIngredients(_ ingredients: [IngredientItem]) {
-        selectedIngredients = ingredients.map { $0.ingredient }
+    func addIngredient() {
+        let ingredient = Ingredient()
+        editRecipe.ingredients.append(ingredient)
+        ingredientEditor = IngredientEditorViewModel(ingredient: ingredient)
     }
     
-    func syncIngredients(old: [Ingredient], new: [Ingredient]) {
-        old.forEach { ingredient in
-            if !new.contains(ingredient) {
-                editRecipe.ingredients.removeAll { $0.ingredient == ingredient }
+    func deleteIngredient(_ item: Ingredient) {
+        editRecipe.ingredients.removeAll { $0.id == item.id }
+    }
+    
+    func dismissIngredientEditor() {
+        if let editor = ingredientEditor {
+            if !editor.editIngredient.name.isEmpty {
+                editRecipe.ingredients.append(editor.editIngredient.original)
             }
         }
         
-        new.forEach { ingredient in
-            if !old.contains(ingredient) {
-                let newItem = IngredientItem(ingredient: ingredient)
-                
-                service.insert(newItem)
-                editRecipe.ingredients.append(newItem)
-            }
-        }
-    }
-    
-    func deleteIngredient(_ item: IngredientItem) {
-        editRecipe.ingredients.removeAll { $0.id == item.id }
-        selectedIngredients.removeAll { $0 == item.ingredient }
+        ingredientEditor = nil
     }
     
     func toggleEditMode() {

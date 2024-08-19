@@ -96,7 +96,7 @@ actor SwiftDataActor {
 
 extension [any PersistentModel.Type] {
     static var all: [any PersistentModel.Type] {
-        [Recipe.self, Tag.self, Ingredient.self, IngredientItem.self, Instruction.self]
+        [Recipe.self, Tag.self, Ingredient.self, Instruction.self]
     }
 }
 
@@ -114,12 +114,12 @@ extension ModelContainer {
     
     @MainActor func insertTestData() {
         let ingredients1 = [
-            IngredientItem(ingredient: Ingredient(name: "Water", tags: []), amount: 3.625, unit: .cup),
-            IngredientItem(ingredient: Ingredient(name: "Salt", tags: []), amount: 1, unit: .pinch),
-            IngredientItem(ingredient: Ingredient(name: "Carrot", tags: []), amount: 5, unit: .none),
-            IngredientItem(ingredient: Ingredient(name: "Beef Broth", tags: []), amount: 6, unit: .cup),
-            IngredientItem(ingredient: Ingredient(name: "Potato", tags: []), amount: 5, unit: .none),
-            IngredientItem(ingredient: Ingredient(name: "Onion", tags: []), amount: 1, unit: .none)
+            Ingredient(name: "Water", amount: 3.625, unit: .cup),
+            Ingredient(name: "Salt", amount: 1, unit: .pinch),
+            Ingredient(name: "Carrot", amount: 5, unit: .none),
+            Ingredient(name: "Beef Broth", amount: 6, unit: .cup),
+            Ingredient(name: "Potato", amount: 5, unit: .none),
+            Ingredient(name: "Onion", amount: 1, unit: .none)
         ]
         
         let instructions1 = [
@@ -131,9 +131,9 @@ extension ModelContainer {
         ]
         
         let ingredients2 = [
-            IngredientItem(ingredient: Ingredient(name: "Flour", tags: []), amount: 3, unit: .cup),
-            IngredientItem(ingredient: Ingredient(name: "Yeast", tags: []), amount: 1, unit: .pinch),
-            IngredientItem(ingredient: Ingredient(name: "Butter", tags: []), amount: 5, unit: .none)
+            Ingredient(name: "Flour", amount: 3, unit: .cup),
+            Ingredient(name: "Yeast", amount: 1, unit: .pinch),
+            Ingredient(name: "Butter", amount: 5, unit: .none)
         ]
         
        let instructions2 = [
@@ -145,9 +145,9 @@ extension ModelContainer {
         ]
         
         let tags = [
-            Tag("Healthy", type: .ingredient),
-            Tag("Mom's Recipes", type: .ingredient),
-            Tag("Soup", type: .ingredient)
+            Tag("Healthy"),
+            Tag("Mom's Recipes"),
+            Tag("Soup")
         ]
         
         let rolls = Recipe(name: "Buttery Rolls", servings: 6, prepTime: Time(hour: 1, min: 27), ingredients: ingredients2, instructions: instructions2)

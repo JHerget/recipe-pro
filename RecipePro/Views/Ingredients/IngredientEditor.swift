@@ -10,52 +10,83 @@ import SwiftUI
 
 @MainActor
 struct IngredientEditor: View {
+    @State private var keyboardActive = false
+    
     @Bindable var vm: IngredientEditorViewModel
+    var dismiss: () -> Void
     
     var body: some View {
-        Form {
-            Section("Ingredient Name") {
-                TextField("Ingredient Name", text: $vm.editIngredient.name)
-                    .validate(message: NameError.empty.description, condition: vm.isEmptyAndChanged)
-                    .validate(message: NameError.notUnique.description, condition: !vm.isUnique)
-            }
-            
-            Section {
-                WrappingHStack {
-                    ForEach(vm.editIngredient.tags) { tag in
-                        TagItem(tag.name)
+        GeometryReader { geo in
+            Color.clear
+                .safeAreaInset(edge: .bottom) {
+                    VStack {
+                        toolbar
+                        textfield
+                    }
+                    .frame(width: geo.size.width * 0.9, height: keyboardActive ? 150 : 400)
+                    .background(Color.secondarySystemBackground)
+                    .clipShape(RoundedRectangle(cornerRadius: 30))
+                    .padding()
+                }
+                .onChange(of: geo.safeAreaInsets.bottom) { oldValue, newValue in
+                    withAnimation {
+                        keyboardActive = newValue > 50
                     }
                 }
-            } header: {
-                HStack {
-                    Text("Tags")
-                    Spacer()
-                    selectTagsLink
-                }
-            }
         }
-        .navigationTitle("Ingredient")
-        .navigationBarTitleDisplayMode(.inline)
-        .editorToolbar(model: vm)
     }
 }
 
 extension IngredientEditor {
-    @ViewBuilder var selectTagsLink: some View {
-        NavigationLink(destination: TagListSelect(vm: TagViewModel(type: .ingredient), selected: $vm.editIngredient.tags)) {
-            Text("Add Tags")
-                .font(.subheadline)
+    @ViewBuilder var toolbar: some View {
+        HStack {
+            Button("Cancel", action: { dismiss() })
+            
+            Spacer()
+            
+            Button("Save") {
+                vm.save()
+                dismiss()
+            }
+            .disabled(!vm.canSave)
         }
+        .padding()
+    }
+    
+    @ViewBuilder var textfield: some View {
+        TextField("Ingredient", text: $vm.editIngredient.name)
+            .font(.title)
+            .bold()
+            .multilineTextAlignment(.center)
+    }
+}
+
+struct IngredientEditorViewModifier: ViewModifier {
+    @Binding var ingredient: IngredientEditorViewModel?
+    var dismiss: () -> Void
+    
+    func body(content: Content) -> some View {
+        ZStack {
+            content
+            if let vm = ingredient {
+                Color.black.opacity(0.3)
+                    .onTapGesture { dismiss() }
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+                    .zIndex(2)
+                
+                IngredientEditor(vm: vm, dismiss: dismiss)
+                    .transition(.move(edge: .bottom))
+                    .zIndex(2)
+            }
+        }
+        .animation(.default, value: ingredient)
     }
 }
 
 extension View {
-    @MainActor func ingredientEditor(ingredient: Binding<IngredientEditorViewModel?>) -> some View {
-        sheet(item: ingredient) { vm in
-            NavigationStack {
-                IngredientEditor(vm: vm)
-            }
-        }
+    @MainActor func ingredientEditor(ingredient: Binding<IngredientEditorViewModel?>, dismiss: @escaping () -> Void) -> some View {
+        modifier(IngredientEditorViewModifier(ingredient: ingredient, dismiss: dismiss))
     }
 }
 
@@ -63,7 +94,8 @@ extension View {
     let container = SwiftDataManager.container
     
     return NavigationStack {
-        IngredientEditor(vm: IngredientEditorViewModel())
+        IngredientEditor(vm: IngredientEditorViewModel(), dismiss: {})
+            .background(.black.opacity(0.3))
     }
     .modelContainer(container)
 }

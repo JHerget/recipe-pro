@@ -1,8 +1,8 @@
 //
-//  Ingredient.swift
+//  IngredientItem.swift
 //  RecipePro
 //
-//  Created by Jordan Herget on 1/15/24.
+//  Created by Jordan Herget on 4/8/24.
 //
 
 import Foundation
@@ -11,42 +11,37 @@ import SwiftData
 @Model
 class Ingredient: Codable {
     enum CodingKeys: CodingKey {
-        case name, tags
+        case name, amount, unit
     }
     
     var name: String
-    var tags: [Tag]
+    var amount: Float
+    var unit: UnitOfMeasure
     
-    init(name: String, tags: [Tag]) {
+    init(name: String = "", amount: Float = 0, unit: UnitOfMeasure = .none) {
         self.name = name
-        self.tags = tags
-    }
-    
-    init() {
-        name = ""
-        tags = []
+        self.amount = amount
+        self.unit = unit
     }
     
     required init(from decoder: any Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         name = try container.decode(String.self, forKey: .name)
-        tags = try container.decode([Tag].self, forKey: .tags)
+        amount = try container.decode(Float.self, forKey: .amount)
+        unit = try container.decode(UnitOfMeasure.self, forKey: .unit)
     }
     
     func encode(to encoder: any Encoder) throws {
         var container = encoder.container(keyedBy: CodingKeys.self)
         try container.encode(name, forKey: .name)
-        try container.encode(tags, forKey: .tags)
+        try container.encode(amount, forKey: .amount)
+        try container.encode(unit, forKey: .unit)
     }
 }
 
-extension Ingredient: Equatable, Comparable {
+extension Ingredient: Equatable {
     static func ==(lhs: Ingredient, rhs: Ingredient) -> Bool {
-        lhs.id == rhs.id
-    }
-    
-    static func <(lhs: Ingredient, rhs: Ingredient) -> Bool {
-        lhs.name < rhs.name
+        lhs.name == rhs.name
     }
 }
 
@@ -56,7 +51,8 @@ struct EditableIngredient: Identifiable {
     
     let id = UUID()
     var name: String
-    var tags: [Tag]
+    var amount: Float
+    var unit: UnitOfMeasure
     
     var isNameChanged: Bool {
         name != original.name
@@ -65,13 +61,15 @@ struct EditableIngredient: Identifiable {
     init(for ingredient: Ingredient) {
         original = ingredient
         name = original.name
-        tags = original.tags
+        amount = original.amount
+        unit = original.unit
     }
     
     init() {
         original = Ingredient()
         name = original.name
-        tags = original.tags
+        amount = original.amount
+        unit = original.unit
     }
 }
 
@@ -84,20 +82,21 @@ extension EditableIngredient: Equatable {
 extension EditableIngredient: TempModel, SwiftDataManaging {
     var isNew: Bool {
         let id = original.persistentModelID
-        let results = fetch(predicate: #Predicate<Ingredient> { ingredient in
-            ingredient.persistentModelID == id
+        let results = fetch(predicate: #Predicate<Ingredient> { item in
+            item.persistentModelID == id
         })
         
         return results.isEmpty // no results means it hasn't been inserted yet
     }
     
     var hasUnsavedChanges: Bool {
-        isNameChanged || tags != original.tags
+        name != original.name || amount != original.amount || unit != original.unit
     }
     
     func save() {
-        original.name = name.trimmingCharacters(in: .whitespaces).lowercased().capitalized(with: .current)
-        original.tags = tags
+        original.name = name
+        original.amount = amount
+        original.unit = unit
         
         insert(original)
     }

@@ -15,10 +15,6 @@ struct CommonNavigation<Content: View>: View {
     var body: some View {
         NavigationStack(path: $path) {
             content()
-                .navigationDestination(for: IngredientListEditDestination.self) { _ in
-                    IngredientListEdit(vm: IngredientViewModel())
-                        .navigationBarBackButton()
-                }
                 .navigationDestination(for: TagListEditDestination.self) { _ in
                     TagListEdit(vm: TagViewModel())
                         .navigationBarBackButton()

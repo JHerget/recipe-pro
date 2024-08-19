@@ -10,23 +10,10 @@ import Foundation
 @Observable
 final class TagViewModel: ViewModel, TagService {
     var tagEditor: TagEditorViewModel?
-    var tagType: TagType?
-    var canSort = true
     var searchText = ""
     
     var tags: [Tag] {
-        if let tagType {
-            return service.tags.filter { $0.type == tagType }
-        }
-        
-        return service.tags
-    }
-    
-    init(type: TagType? = nil) {
-        if let type {
-            tagType = type
-            canSort = false
-        }
+        service.tags
     }
     
     var filteredTags: [Tag] {
@@ -38,12 +25,12 @@ final class TagViewModel: ViewModel, TagService {
     }
     
     func quickAddTag(name: String) {
-        selectTag(Tag(name, type: tagType ?? .ingredient))
+        selectTag(Tag(name))
     }
     
     func selectTag(_ tag: Tag? = nil) {
         if tag == nil {
-            tagEditor = TagEditorViewModel(tag: Tag(type: tagType ?? .ingredient))
+            tagEditor = TagEditorViewModel(tag: Tag())
             return
         }
         

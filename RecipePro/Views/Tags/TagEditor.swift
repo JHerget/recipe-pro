@@ -20,15 +20,6 @@ struct TagEditor: View {
                         .validate(message: NameError.empty.description, condition: vm.isEmptyAndChanged)
                         .validate(message: NameError.notUnique.description, condition: !vm.isUnique)
                 }
-                
-                Section("Tag Type") {
-                    Picker("Type", selection: $vm.editTag.type) {
-                        ForEach(TagType.allCases, id: \.self) { type in
-                            Text(type.rawValue.capitalized(with: .current))
-                        }
-                    }
-                    .segmentAccented()
-                }
             }
         }
         .navigationTitle("Tag")

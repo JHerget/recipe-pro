@@ -66,8 +66,8 @@ extension Array where Element: OrderableInstruction {
     }
 }
 
-extension Array where Element: IngredientItem {
-    func sorted() -> [IngredientItem] {
+extension Array where Element: Ingredient {
+    func sorted() -> [Ingredient] {
         self.sorted { $0.name < $1.name }
     }
 }
