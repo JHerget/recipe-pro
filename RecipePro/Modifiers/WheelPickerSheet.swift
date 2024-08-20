@@ -31,7 +31,7 @@ struct WheelPickerSheet<T: Hashable, PickerContent: View>: ViewModifier {
                         }
                     }
                 }
-                .presentationDetents([.height(200)])
+                .presentationDetents([.height(250)])
             }
     }
 }
@@ -73,7 +73,7 @@ struct TimePickerSheet: ViewModifier {
                         }
                     }
                 }
-                .presentationDetents([.height(200)])
+                .presentationDetents([.height(250)])
             }
     }
 }
