@@ -22,8 +22,9 @@ struct IngredientEditor: View {
                     VStack {
                         toolbar
                         textfield
+                        keypad
                     }
-                    .frame(width: geo.size.width * 0.9, height: keyboardActive ? 150 : 400)
+                    .frame(width: geo.size.width * 0.9, height: keyboardActive ? 125 : 400)
                     .background(Color.secondarySystemBackground)
                     .clipShape(RoundedRectangle(cornerRadius: 30))
                     .padding()
@@ -59,11 +60,16 @@ extension IngredientEditor {
             .bold()
             .multilineTextAlignment(.center)
     }
+    
+    @ViewBuilder var keypad: some View {
+        VStack {
+            
+        }
+    }
 }
 
 struct IngredientEditorViewModifier: ViewModifier {
     @Binding var ingredient: IngredientEditorViewModel?
-    var dismiss: () -> Void
     
     func body(content: Content) -> some View {
         ZStack {
@@ -82,11 +88,13 @@ struct IngredientEditorViewModifier: ViewModifier {
         }
         .animation(.default, value: ingredient)
     }
+    
+    func dismiss() { ingredient = nil }
 }
 
 extension View {
-    @MainActor func ingredientEditor(ingredient: Binding<IngredientEditorViewModel?>, dismiss: @escaping () -> Void) -> some View {
-        modifier(IngredientEditorViewModifier(ingredient: ingredient, dismiss: dismiss))
+    @MainActor func ingredientEditor(ingredient: Binding<IngredientEditorViewModel?>) -> some View {
+        modifier(IngredientEditorViewModifier(ingredient: ingredient))
     }
 }
 
@@ -94,7 +102,7 @@ extension View {
     let container = SwiftDataManager.container
     
     return NavigationStack {
-        IngredientEditor(vm: IngredientEditorViewModel(), dismiss: {})
+        IngredientEditor(vm: IngredientEditorViewModel(recipe: EditableRecipe()), dismiss: {})
             .background(.black.opacity(0.3))
     }
     .modelContainer(container)

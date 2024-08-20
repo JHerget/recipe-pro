@@ -12,9 +12,7 @@ import SwiftUI
 final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     var editRecipe = EditableRecipe()
     var editMode = EditMode.inactive
-    var ingredientEditor: IngredientEditorViewModel? {
-        didSet { editRecipe.ingredients.removeAll { $0.name.isEmpty } }
-    }
+    var ingredientEditor: IngredientEditorViewModel?
     
     override var canDelete: Bool {
         !editRecipe.isNew
@@ -64,23 +62,16 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     }
     
     func addIngredient() {
-        let ingredient = Ingredient()
+        ingredientEditor = IngredientEditorViewModel(recipe: editRecipe)
+    }
+    
+    func deleteIngredient(_ ingredient: Ingredient) {
+        editRecipe.ingredients.removeAll { $0.id == ingredient.id }
+        service.delete(ingredient)
+    }
+    
+    func saveNewIngredient(_ ingredient: Ingredient) {
         editRecipe.ingredients.append(ingredient)
-        ingredientEditor = IngredientEditorViewModel(ingredient: ingredient)
-    }
-    
-    func deleteIngredient(_ item: Ingredient) {
-        editRecipe.ingredients.removeAll { $0.id == item.id }
-    }
-    
-    func dismissIngredientEditor() {
-        if let editor = ingredientEditor {
-            if !editor.editIngredient.name.isEmpty {
-                editRecipe.ingredients.append(editor.editIngredient.original)
-            }
-        }
-        
-        ingredientEditor = nil
     }
     
     func toggleEditMode() {

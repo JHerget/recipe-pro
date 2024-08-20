@@ -42,7 +42,7 @@ extension Instruction: Equatable {
 }
 
 @MainActor
-struct EditableInstruction: Identifiable {
+class EditableInstruction: Identifiable {
     let original: Instruction
     
     let id = UUID()

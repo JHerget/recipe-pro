@@ -103,7 +103,7 @@ extension Recipe {
 }
 
 @MainActor
-struct EditableRecipe: Identifiable {
+class EditableRecipe: Identifiable {
     let original: Recipe
     
     let id = UUID()

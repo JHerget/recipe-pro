@@ -46,7 +46,7 @@ extension Tag: Equatable, Comparable {
 }
 
 @MainActor
-struct EditableTag: Identifiable {
+class EditableTag: Identifiable {
     let original: Tag
     
     let id = UUID()

@@ -46,7 +46,7 @@ extension Ingredient: Equatable {
 }
 
 @MainActor
-struct EditableIngredient: Identifiable {
+class EditableIngredient: Identifiable {
     let original: Ingredient
     
     let id = UUID()
@@ -94,7 +94,7 @@ extension EditableIngredient: TempModel, SwiftDataManaging {
     }
     
     func save() {
-        original.name = name
+        original.name = name.lowercased()
         original.amount = amount
         original.unit = unit
         
