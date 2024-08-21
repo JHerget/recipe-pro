@@ -20,11 +20,18 @@ struct IngredientEditor: View {
             Color.clear
                 .safeAreaInset(edge: .bottom) {
                     VStack {
-                        toolbar
-                        textfield
-                        keypad
+                        VStack {
+                            toolbar
+                            textfield
+                            
+                            if !keyboardActive {
+                                keypad
+                                    .transition(.move(edge: .bottom))
+                            }
+                        }
+                        .padding(.bottom)
                     }
-                    .frame(width: geo.size.width * 0.9, height: keyboardActive ? 125 : 400)
+                    .frame(width: geo.size.width * 0.9)
                     .background(Color.secondarySystemBackground)
                     .clipShape(RoundedRectangle(cornerRadius: 30))
                     .padding()
@@ -62,8 +69,40 @@ extension IngredientEditor {
     }
     
     @ViewBuilder var keypad: some View {
-        VStack {
+        Grid {
+            GridRow {
+                keypadButton()
+                keypadButton()
+                keypadButton()
+                keypadButton()
+            }
             
+            GridRow {
+                keypadButton()
+                keypadButton()
+                keypadButton()
+                keypadButton()
+            }
+            
+            GridRow {
+                keypadButton()
+                keypadButton()
+                keypadButton()
+                keypadButton()
+            }
+            
+            GridRow {
+                keypadButton()
+                keypadButton()
+                keypadButton()
+                keypadButton()
+            }
+        }
+    }
+    
+    @ViewBuilder func keypadButton() -> some View {
+        Button(action: {}) {
+            Text("Test")
         }
     }
 }
