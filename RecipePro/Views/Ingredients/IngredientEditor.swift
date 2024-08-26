@@ -71,39 +71,46 @@ extension IngredientEditor {
     @ViewBuilder var keypad: some View {
         Grid {
             GridRow {
-                keypadButton()
-                keypadButton()
-                keypadButton()
-                keypadButton()
+                keypadButton(text: "1")
+                keypadButton(text: "2")
+                keypadButton(text: "3")
+                keypadButton(text: "/")
             }
             
             GridRow {
-                keypadButton()
-                keypadButton()
-                keypadButton()
-                keypadButton()
+                keypadButton(text: "4")
+                keypadButton(text: "5")
+                keypadButton(text: "6")
+                keypadButton(text: "-")
             }
             
             GridRow {
-                keypadButton()
-                keypadButton()
-                keypadButton()
-                keypadButton()
+                keypadButton(text: "7")
+                keypadButton(text: "8")
+                keypadButton(text: "9")
+                keypadButton(text: ".")
             }
             
             GridRow {
-                keypadButton()
-                keypadButton()
-                keypadButton()
-                keypadButton()
+                keypadButton(text: "0")
+                    .gridCellColumns(2)
+                
+                keypadButton(text: "delete")
+                    .gridCellColumns(2)
             }
         }
+        .padding([.top, .leading, .trailing])
     }
     
-    @ViewBuilder func keypadButton() -> some View {
+    @ViewBuilder func keypadButton(text: String) -> some View {
         Button(action: {}) {
-            Text("Test")
+            Text(text)
+                .frame(minWidth: 75, maxWidth: .infinity)
+                .frame(height: 30)
         }
+        .background(.themeSecondary)
+        .foregroundColor(.white)
+        .clipShape(RoundedRectangle(cornerRadius: 10))
     }
 }
 
