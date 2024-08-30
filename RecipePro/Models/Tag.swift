@@ -46,6 +46,7 @@ extension Tag: Equatable, Comparable {
 }
 
 @MainActor
+@Observable
 class EditableTag: Identifiable {
     let original: Tag
     

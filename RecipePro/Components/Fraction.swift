@@ -23,7 +23,7 @@ struct Fraction: View {
                     Text("\(numerator)")
                     
                     Rectangle()
-                        .frame(width: 15, height: 1.5)
+                        .frame(width: 18, height: 1.5)
                     
                     Text("\(denominator)")
                 }

@@ -25,6 +25,8 @@ struct IngredientEditor: View {
                             textfield
                             
                             if !keyboardActive {
+                                units
+                                fractions
                                 keypad
                                     .transition(.move(edge: .bottom))
                             }
@@ -62,55 +64,116 @@ extension IngredientEditor {
     }
     
     @ViewBuilder var textfield: some View {
-        TextField("Ingredient", text: $vm.editIngredient.name)
-            .font(.title)
-            .bold()
-            .multilineTextAlignment(.center)
+        VStack {
+            HStack {
+                if vm.editIngredient.unit.isFractional {
+                    Fraction(vm.editIngredient.amount)
+                        .font(.system(size: 20))
+                        .bold()
+                        .foregroundColor(.themePrimary)
+                } else {
+                    Text(vm.editIngredient.amountString)
+                        .font(.system(size: 20))
+                        .bold()
+                        .foregroundColor(.themePrimary)
+                }
+                
+                Text(vm.editIngredient.unit.text)
+                    .font(.system(size: 20))
+                    .bold()
+                    .foregroundColor(.themeSecondary)
+            }
+            
+            TextField("Ingredient", text: $vm.editIngredient.name, axis: .vertical)
+                .font(.title)
+                .bold()
+                .multilineTextAlignment(.center)
+        }
+    }
+    
+    @ViewBuilder var units: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack {
+                ForEach(UnitOfMeasure.allCases) { unit in
+                    Button(action: { vm.editIngredient.unit = unit }) {
+                        Text(unit.text)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(.themeSecondary)
+                }
+            }
+        }
+        .padding(.horizontal)
+    }
+    
+    @ViewBuilder var fractions: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack {
+                ForEach(CommonFractions.allCases) { fraction in
+                    Button(action: {}) {
+                        Text(fraction.text)
+                    }
+                    .buttonStyle(.bordered)
+                    .tint(.themeSecondary)
+                }
+            }
+        }
+        .padding(.horizontal)
     }
     
     @ViewBuilder var keypad: some View {
         Grid {
             GridRow {
-                keypadButton(text: "1")
-                keypadButton(text: "2")
-                keypadButton(text: "3")
-                keypadButton(text: "/")
+                keypadButton(text: "1", action: { vm.editIngredient.amountBuffer.append("1") })
+                keypadButton(text: "2", action: { vm.editIngredient.amountBuffer.append("2") })
+                keypadButton(text: "3", action: { vm.editIngredient.amountBuffer.append("3") })
             }
             
             GridRow {
-                keypadButton(text: "4")
-                keypadButton(text: "5")
-                keypadButton(text: "6")
-                keypadButton(text: "-")
+                keypadButton(text: "4", action: { vm.editIngredient.amountBuffer.append("4") })
+                keypadButton(text: "5", action: { vm.editIngredient.amountBuffer.append("5") })
+                keypadButton(text: "6", action: { vm.editIngredient.amountBuffer.append("6") })
             }
             
             GridRow {
-                keypadButton(text: "7")
-                keypadButton(text: "8")
-                keypadButton(text: "9")
-                keypadButton(text: ".")
+                keypadButton(text: "7", action: { vm.editIngredient.amountBuffer.append("7") })
+                keypadButton(text: "8", action: { vm.editIngredient.amountBuffer.append("8") })
+                keypadButton(text: "9", action: { vm.editIngredient.amountBuffer.append("9") })
             }
             
             GridRow {
-                keypadButton(text: "0")
-                    .gridCellColumns(2)
-                
-                keypadButton(text: "delete")
-                    .gridCellColumns(2)
+                keypadButton(text: "0", action: { vm.editIngredient.amountBuffer.append("0") })
+                keypadButton(text: ".") {
+                    if !vm.editIngredient.amountBuffer.contains(".") {
+                        vm.editIngredient.amountBuffer.append(".")
+                    }
+                }
+                keypadButton(text: "delete", color: .red) {
+                    if vm.editIngredient.unit.isFractional && vm.editIngredient.amountBuffer.contains(".") {
+                        if let index = vm.editIngredient.amountBuffer.firstIndex(of: ".") {
+                            vm.editIngredient.amountBuffer.removeSubrange(index..<vm.editIngredient.amountBuffer.count)
+                        }
+                        
+                        return
+                    }
+                    
+                    _ = vm.editIngredient.amountBuffer.removeLast()
+                }
             }
         }
-        .padding([.top, .leading, .trailing])
+        .padding([.horizontal])
     }
     
-    @ViewBuilder func keypadButton(text: String) -> some View {
-        Button(action: {}) {
+    @ViewBuilder func keypadButton(text: String, color: Color = .accentColor, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
             Text(text)
+                .font(.title3)
+                .bold()
                 .frame(minWidth: 75, maxWidth: .infinity)
                 .frame(height: 30)
         }
-        .background(.themeSecondary)
-        .foregroundColor(.white)
-        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .buttonStyle(.bordered)
+        .tint(color)
     }
 }
 

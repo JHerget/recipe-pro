@@ -46,29 +46,43 @@ extension Ingredient: Equatable {
 }
 
 @MainActor
+@Observable
 class EditableIngredient: Identifiable {
     let original: Ingredient
     
     let id = UUID()
     var name: String
-    var amount: Float
+    var amountBuffer = [String]()
     var unit: UnitOfMeasure
     
     var isNameChanged: Bool {
         name != original.name
     }
     
+    var amount: Float {
+        Float(amountString) ?? 0
+    }
+    
+    var amountString: String {
+        amountBuffer.joined()
+    }
+    
     init(for ingredient: Ingredient) {
         original = ingredient
+        
+        if original.amount > 0 {
+            amountBuffer = original.amount.truncatingRemainder(dividingBy: 1) == 0
+            ? String(Int(original.amount)).map { String($0) }
+            : String(original.amount).map { String($0) }
+        }
+        
         name = original.name
-        amount = original.amount
         unit = original.unit
     }
     
     init() {
         original = Ingredient()
         name = original.name
-        amount = original.amount
         unit = original.unit
     }
 }

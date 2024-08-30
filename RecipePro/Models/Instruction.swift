@@ -42,6 +42,7 @@ extension Instruction: Equatable {
 }
 
 @MainActor
+@Observable
 class EditableInstruction: Identifiable {
     let original: Instruction
     

@@ -103,6 +103,7 @@ extension Recipe {
 }
 
 @MainActor
+@Observable
 class EditableRecipe: Identifiable {
     let original: Recipe
     

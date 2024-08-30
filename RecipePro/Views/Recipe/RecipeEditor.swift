@@ -77,7 +77,7 @@ extension RecipeEditor {
                         .foregroundColor(.themeRed)
                         .buttonStyle(.borderless)
                         
-                        Button(action: { }) {
+                        Button(action: { vm.editIngredient(ingredient) }) {
                             HStack {
                                 Text(ingredient.name)
                                 Spacer()
@@ -141,7 +141,7 @@ extension RecipeEditor {
     
     @ViewBuilder var addIngredientsButton: some View {
         HStack {
-            Button(action: { vm.addIngredient() }) {
+            Button(action: { vm.editIngredient() }) {
                 Label("Add Ingredient", systemImage: .carrot)
                     .frame(maxWidth: .infinity)
             }

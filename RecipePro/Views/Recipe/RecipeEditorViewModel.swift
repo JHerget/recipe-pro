@@ -61,17 +61,13 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
         editRecipe.save()
     }
     
-    func addIngredient() {
-        ingredientEditor = IngredientEditorViewModel(recipe: editRecipe)
+    func editIngredient(_ ingredient: Ingredient? = nil) {
+        ingredientEditor = IngredientEditorViewModel(ingredient: ingredient, recipe: editRecipe)
     }
     
     func deleteIngredient(_ ingredient: Ingredient) {
         editRecipe.ingredients.removeAll { $0.id == ingredient.id }
         service.delete(ingredient)
-    }
-    
-    func saveNewIngredient(_ ingredient: Ingredient) {
-        editRecipe.ingredients.append(ingredient)
     }
     
     func toggleEditMode() {
