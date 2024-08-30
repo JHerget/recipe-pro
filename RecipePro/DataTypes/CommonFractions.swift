@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum CommonFractions: String, CaseIterable, Identifiable, Hashable {
+enum CommonFraction: String, CaseIterable, Identifiable, Hashable {
     case half, third, twoThirds, fourth, threeFourths, eighth, threeEighths, fiveEighths, sevenEighths
     
     var id: String {

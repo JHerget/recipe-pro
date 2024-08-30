@@ -66,19 +66,38 @@ final class IngredientEditorViewModel: EditorViewModel, IngredientService {
             
             return
         default:
+            if editIngredient.unit.isFractional {
+                if let index = editIngredient.amountBuffer.firstIndex(of: ".") {
+                    editIngredient.amountBuffer.insert(char, at: index)
+                    return
+                }
+            }
+            
             editIngredient.amountBuffer.append(char)
         }
     }
     
     func deleteCharacter() {
         if editIngredient.unit.isFractional && editIngredient.amountBuffer.contains(".") {
-            if let index = editIngredient.amountBuffer.firstIndex(of: ".") {
-                editIngredient.amountBuffer.removeSubrange(index..<editIngredient.amountBuffer.count)
-            }
-            
+            deleteFraction()
             return
         }
         
-        _ = editIngredient.amountBuffer.removeLast()
+        if !editIngredient.amountBuffer.isEmpty {
+            _ = editIngredient.amountBuffer.removeLast()
+        }
+    }
+    
+    func addFraction(_ fraction: CommonFraction) {
+        deleteFraction()
+        
+        let newValue = editIngredient.amount + fraction.value
+        editIngredient.amountBuffer = String(newValue).map { String($0) }
+    }
+    
+    func deleteFraction() {
+        if let index = editIngredient.amountBuffer.firstIndex(of: ".") {
+            editIngredient.amountBuffer.removeSubrange(index..<editIngredient.amountBuffer.count)
+        }
     }
 }

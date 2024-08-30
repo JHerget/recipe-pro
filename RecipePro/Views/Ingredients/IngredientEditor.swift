@@ -99,11 +99,13 @@ extension IngredientEditor {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 ForEach(UnitOfMeasure.allCases) { unit in
-                    Button(action: { vm.selectUnit(unit) }) {
-                        Text(unit.text)
+                    if unit != .none {
+                        Button(action: { vm.selectUnit(unit) }) {
+                            Text(unit.text)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(vm.editIngredient.unit == unit ? .blue : .teal)
                     }
-                    .buttonStyle(.bordered)
-                    .tint(vm.editIngredient.unit == unit ? .blue : .teal)
                 }
             }
         }
@@ -113,8 +115,8 @@ extension IngredientEditor {
     @ViewBuilder var fractions: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
-                ForEach(CommonFractions.allCases) { fraction in
-                    Button(action: {}) {
+                ForEach(CommonFraction.allCases) { fraction in
+                    Button(action: { vm.addFraction(fraction) }) {
                         Text(fraction.text)
                             .bold()
                     }

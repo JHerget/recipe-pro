@@ -108,7 +108,7 @@ extension EditableIngredient: TempModel, SwiftDataManaging {
     }
     
     func save() {
-        original.name = name.lowercased()
+        original.name = name.capitalized(with: .current).trimmingCharacters(in: .whitespacesAndNewlines)
         original.amount = amount
         original.unit = unit
         

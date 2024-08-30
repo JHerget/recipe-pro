@@ -25,15 +25,10 @@ struct RecipeEditor: View {
         }
         .navigationTitle("Recipe")
         .navigationBarTitleDisplayMode(.inline)
+        .scrollDismissesKeyboard(.interactively)
         .background(Color.systemGroupedBackground)
         .editorToolbar(model: vm)
         .ingredientEditor(ingredient: $vm.ingredientEditor)
-        .toolbar {
-            ToolbarItemGroup(placement: .keyboard) {
-                Button(action: { hideKeyboard() }, label: { Text("Done").bold() })
-                    .frame(maxWidth: .infinity, alignment: .trailing)
-            }
-        }
     }
 }
 
@@ -103,7 +98,10 @@ extension RecipeEditor {
             if !vm.editRecipe.instructions.isEmpty {
                 DynamicallySizedList($vm.editRecipe.instructions, move: vm.reorderInstructions) { $instruction in
                     HStack {
-                        Button(action: { vm.deleteInstruction(instruction) }) {
+                        Button {
+                            hideKeyboard()
+                            vm.deleteInstruction(instruction)
+                        } label: {
                             Image(systemName: .minusCircleFilled)
                         }
                         .foregroundColor(.themeRed)
@@ -115,6 +113,12 @@ extension RecipeEditor {
                         } else {
                             TextField("Preheat the oven...", text: $instruction.text, axis: .vertical)
                                 .lineLimit(1...10)
+                                .onChange(of: instruction.text) {
+                                    if instruction.text.contains("\n") {
+                                        instruction.text.removeAll { $0 == "\n" }
+                                        hideKeyboard()
+                                    }
+                                }
                         }
                     }
                 }
