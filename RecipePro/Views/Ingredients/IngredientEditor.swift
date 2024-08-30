@@ -25,10 +25,8 @@ struct IngredientEditor: View {
                             textfield
                             
                             if !keyboardActive {
-                                units
-                                fractions
                                 keypad
-                                    .transition(.move(edge: .bottom))
+                                    .transition(.asymmetric(insertion: .move(edge: .bottom), removal: .identity))
                             }
                         }
                         .padding(.bottom)
@@ -88,6 +86,12 @@ extension IngredientEditor {
                 .font(.title)
                 .bold()
                 .multilineTextAlignment(.center)
+                .onChange(of: vm.editIngredient.name) {
+                    if vm.editIngredient.name.contains("\n") {
+                        vm.editIngredient.name.removeAll { $0 == "\n" }
+                        hideKeyboard()
+                    }
+                }
         }
     }
     
@@ -95,11 +99,11 @@ extension IngredientEditor {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 ForEach(UnitOfMeasure.allCases) { unit in
-                    Button(action: { vm.editIngredient.unit = unit }) {
+                    Button(action: { vm.selectUnit(unit) }) {
                         Text(unit.text)
                     }
                     .buttonStyle(.bordered)
-                    .tint(.themeSecondary)
+                    .tint(vm.editIngredient.unit == unit ? .blue : .teal)
                 }
             }
         }
@@ -112,9 +116,10 @@ extension IngredientEditor {
                 ForEach(CommonFractions.allCases) { fraction in
                     Button(action: {}) {
                         Text(fraction.text)
+                            .bold()
                     }
                     .buttonStyle(.bordered)
-                    .tint(.themeSecondary)
+                    .tint(.accentColor)
                 }
             }
         }
@@ -122,43 +127,35 @@ extension IngredientEditor {
     }
     
     @ViewBuilder var keypad: some View {
+        units
+        
+        if vm.editIngredient.unit.isFractional {
+            fractions
+        }
+        
         Grid {
             GridRow {
-                keypadButton(text: "1", action: { vm.editIngredient.amountBuffer.append("1") })
-                keypadButton(text: "2", action: { vm.editIngredient.amountBuffer.append("2") })
-                keypadButton(text: "3", action: { vm.editIngredient.amountBuffer.append("3") })
+                keypadButton(text: "1", action: { vm.addCharacter("1") })
+                keypadButton(text: "2", action: { vm.addCharacter("2") })
+                keypadButton(text: "3", action: { vm.addCharacter("3") })
             }
             
             GridRow {
-                keypadButton(text: "4", action: { vm.editIngredient.amountBuffer.append("4") })
-                keypadButton(text: "5", action: { vm.editIngredient.amountBuffer.append("5") })
-                keypadButton(text: "6", action: { vm.editIngredient.amountBuffer.append("6") })
+                keypadButton(text: "4", action: { vm.addCharacter("4") })
+                keypadButton(text: "5", action: { vm.addCharacter("5") })
+                keypadButton(text: "6", action: { vm.addCharacter("6") })
             }
             
             GridRow {
-                keypadButton(text: "7", action: { vm.editIngredient.amountBuffer.append("7") })
-                keypadButton(text: "8", action: { vm.editIngredient.amountBuffer.append("8") })
-                keypadButton(text: "9", action: { vm.editIngredient.amountBuffer.append("9") })
+                keypadButton(text: "7", action: { vm.addCharacter("7") })
+                keypadButton(text: "8", action: { vm.addCharacter("8") })
+                keypadButton(text: "9", action: { vm.addCharacter("9") })
             }
             
             GridRow {
-                keypadButton(text: "0", action: { vm.editIngredient.amountBuffer.append("0") })
-                keypadButton(text: ".") {
-                    if !vm.editIngredient.amountBuffer.contains(".") {
-                        vm.editIngredient.amountBuffer.append(".")
-                    }
-                }
-                keypadButton(text: "delete", color: .red) {
-                    if vm.editIngredient.unit.isFractional && vm.editIngredient.amountBuffer.contains(".") {
-                        if let index = vm.editIngredient.amountBuffer.firstIndex(of: ".") {
-                            vm.editIngredient.amountBuffer.removeSubrange(index..<vm.editIngredient.amountBuffer.count)
-                        }
-                        
-                        return
-                    }
-                    
-                    _ = vm.editIngredient.amountBuffer.removeLast()
-                }
+                keypadButton(text: "0", action: { vm.addCharacter("0") })
+                keypadButton(text: ".", action: { vm.addCharacter(".") })
+                keypadButton(text: "delete", color: .themeRed, action: { vm.deleteCharacter() })
             }
         }
         .padding([.horizontal])
@@ -169,8 +166,8 @@ extension IngredientEditor {
             Text(text)
                 .font(.title3)
                 .bold()
-                .frame(minWidth: 75, maxWidth: .infinity)
-                .frame(height: 30)
+                .frame(minWidth: 60, maxWidth: .infinity)
+                .frame(height: 20)
         }
         .buttonStyle(.bordered)
         .tint(color)
