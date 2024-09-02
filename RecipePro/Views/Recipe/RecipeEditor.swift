@@ -12,8 +12,6 @@ import SwiftUI
 struct RecipeEditor: View {
     @Bindable var vm: RecipeEditorViewModel
     
-    @State private var test: Int? = 1
-    
     var body: some View {
         ScrollView {
             RecipeImagePicker(imageData: $vm.editRecipe.imageData)
@@ -29,12 +27,13 @@ struct RecipeEditor: View {
         .background(Color.systemGroupedBackground)
         .editorToolbar(model: vm)
         .ingredientEditor(ingredient: $vm.ingredientEditor)
+        .instructionOrder(isPresented: $vm.isEditingOrder, instructions: $vm.editRecipe.instructions)
     }
 }
 
 extension RecipeEditor {
     @ViewBuilder var nameField: some View {
-        TextField("Grandma's Chocolate Pudding", text: $vm.editRecipe.name)
+        TextField("Recipe Name", text: $vm.editRecipe.name)
             .validate(message: NameError.empty.description, condition: vm.isEmptyAndChanged)
             .validate(message: NameError.notUnique.description, condition: !vm.isUnique)
             .font(.title2)
@@ -81,7 +80,7 @@ extension RecipeEditor {
                                 } else {
                                     Text("\(ingredient.amount.formattedString())")
                                 }
-                                Text("\(ingredient.unit.text)")
+                                Text("\(ingredient.unit.abbreviation)")
                             }
                         }
                         .buttonStyle(.borderless)
@@ -96,7 +95,7 @@ extension RecipeEditor {
         
         VStack {
             if !vm.editRecipe.instructions.isEmpty {
-                DynamicallySizedList($vm.editRecipe.instructions, move: vm.reorderInstructions) { $instruction in
+                DynamicallySizedList($vm.editRecipe.instructions) { $instruction in
                     HStack {
                         Button {
                             hideKeyboard()
@@ -108,18 +107,14 @@ extension RecipeEditor {
                         .padding(.trailing, 8)
                         .buttonStyle(.borderless)
                         
-                        if vm.editMode == .active {
-                            Text(instruction.text)
-                        } else {
-                            TextField("Preheat the oven...", text: $instruction.text, axis: .vertical)
-                                .lineLimit(1...10)
-                                .onChange(of: instruction.text) {
-                                    if instruction.text.contains("\n") {
-                                        instruction.text.removeAll { $0 == "\n" }
-                                        hideKeyboard()
-                                    }
+                        TextField("Preheat the oven...", text: $instruction.text, axis: .vertical)
+                            .lineLimit(1...10)
+                            .onChange(of: instruction.text) {
+                                if instruction.text.contains("\n") {
+                                    instruction.text.removeAll { $0 == "\n" }
+                                    hideKeyboard()
                                 }
-                        }
+                            }
                     }
                 }
             }
@@ -131,16 +126,11 @@ extension RecipeEditor {
                 Text("Instructions")
                 if vm.editRecipe.instructions.count > 1 {
                     Spacer()
-                    Button(vm.editMode == .inactive ? "Reorder" : "Done") {
-                        withAnimation(.none) {
-                            vm.toggleEditMode()
-                        }
-                    }
+                    Button("Reorder", action: { vm.toggleEditMode() })
                     .foregroundColor(.accentColor)
                 }
             }
         }
-        .environment(\.editMode, $vm.editMode)
     }
     
     @ViewBuilder var addIngredientsButton: some View {

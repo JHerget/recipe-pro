@@ -9,24 +9,53 @@ import Foundation
 import SwiftUI
 
 enum UnitOfMeasure: String, CaseIterable, Identifiable, Codable {
+    case item
+    case cup
     case teaspoon
     case tablespoon
-    case fluidOunce
-    case cup
-    case pint
-    case quart
-    case gallon
     case ounce
     case pound
     case gram
+    case fluidOunce
+    case pint
+    case quart
+    case gallon
     case pinch
-    case none
     
     var id: String {
         rawValue
     }
     
     var text: String {
+        switch self {
+        case .teaspoon:
+            return "Teaspoon"
+        case .tablespoon:
+            return "Tablespoon"
+        case .fluidOunce:
+            return "Fluid Ounce"
+        case .cup:
+            return "Cup"
+        case .pint:
+            return "Pint"
+        case .quart:
+            return "Quart"
+        case .gallon:
+            return "Gallon"
+        case .ounce:
+            return "Ounce"
+        case .pound:
+            return "Pound"
+        case .gram:
+            return "Gram"
+        case .pinch:
+            return "Pinch"
+        case .item:
+            return "Item"
+        }
+    }
+    
+    var abbreviation: String {
         switch self {
         case .teaspoon:
             return "Tsp"
@@ -50,7 +79,7 @@ enum UnitOfMeasure: String, CaseIterable, Identifiable, Codable {
             return "g"
         case .pinch:
             return "Pinch"
-        case .none:
+        case .item:
             return ""
         }
     }

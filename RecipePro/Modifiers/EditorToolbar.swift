@@ -41,7 +41,7 @@ struct EditorToolbar: ViewModifier {
                             Image(systemName: .trash)
                         }
                         .confirmationDialog(
-                            "Are you sure you want to delete this tag?",
+                            "Are you sure you want to delete this?",
                             isPresented: $model.showingDeleteConfirmation,
                             titleVisibility: .visible
                         ) {

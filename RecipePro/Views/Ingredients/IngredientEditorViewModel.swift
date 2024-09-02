@@ -8,20 +8,12 @@
 import Foundation
 
 @Observable
-final class IngredientEditorViewModel: EditorViewModel, IngredientService {
+final class IngredientEditorViewModel: ViewModel {
     var editIngredient = EditableIngredient()
     var editRecipe: EditableRecipe
     
-    override var canDelete: Bool {
-        !editIngredient.isNew
-    }
-    
-    override var canSave: Bool {
+    var canSave: Bool {
         !editIngredient.name.isEmpty
-    }
-    
-    override var hasChanges: Bool {
-        editIngredient.hasUnsavedChanges
     }
     
     var isEmptyAndChanged: Bool {
@@ -36,12 +28,7 @@ final class IngredientEditorViewModel: EditorViewModel, IngredientService {
         editRecipe = recipe
     }
     
-    override func delete() {
-        editIngredient.delete()
-        editRecipe.ingredients.removeAll { $0.id == editIngredient.original.id }
-    }
-    
-    override func save() {
+    func save() {
         guard canSave else { return }
         
         if editIngredient.isNew {
@@ -53,7 +40,7 @@ final class IngredientEditorViewModel: EditorViewModel, IngredientService {
     
     func selectUnit(_ unit: UnitOfMeasure) {
         editIngredient.unit = editIngredient.unit == unit
-        ? .none
+        ? .item
         : unit
     }
     

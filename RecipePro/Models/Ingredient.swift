@@ -18,7 +18,7 @@ class Ingredient: Codable {
     var amount: Float
     var unit: UnitOfMeasure
     
-    init(name: String = "", amount: Float = 0, unit: UnitOfMeasure = .none) {
+    init(name: String = "", amount: Float = 0, unit: UnitOfMeasure = .item) {
         self.name = name
         self.amount = amount
         self.unit = unit

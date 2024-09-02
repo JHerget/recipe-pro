@@ -116,10 +116,10 @@ extension ModelContainer {
         let ingredients1 = [
             Ingredient(name: "Water", amount: 3.625, unit: .cup),
             Ingredient(name: "Salt", amount: 1, unit: .pinch),
-            Ingredient(name: "Carrot", amount: 5, unit: .none),
+            Ingredient(name: "Carrot", amount: 5, unit: .item),
             Ingredient(name: "Beef Broth", amount: 6, unit: .cup),
-            Ingredient(name: "Potato", amount: 5, unit: .none),
-            Ingredient(name: "Onion", amount: 1, unit: .none)
+            Ingredient(name: "Potato", amount: 5, unit: .item),
+            Ingredient(name: "Onion", amount: 1, unit: .item)
         ]
         
         let instructions1 = [
@@ -133,7 +133,7 @@ extension ModelContainer {
         let ingredients2 = [
             Ingredient(name: "Flour", amount: 3, unit: .cup),
             Ingredient(name: "Yeast", amount: 1, unit: .pinch),
-            Ingredient(name: "Butter", amount: 5, unit: .none)
+            Ingredient(name: "Butter", amount: 5, unit: .item)
         ]
         
        let instructions2 = [

@@ -11,7 +11,7 @@ import SwiftUI
 @Observable
 final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     var editRecipe = EditableRecipe()
-    var editMode = EditMode.inactive
+    var isEditingOrder = false
     var ingredientEditor: IngredientEditorViewModel?
     
     override var canDelete: Bool {
@@ -35,7 +35,7 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     }
     
     var canAddInstruction: Bool {
-        if editMode == .active {
+        if isEditingOrder {
             return false
         }
         
@@ -71,14 +71,7 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     }
     
     func toggleEditMode() {
-        switch editMode {
-        case .inactive:
-            editMode = .active
-            return
-        default:
-            editMode = .inactive
-            return
-        }
+        isEditingOrder.toggle()
     }
     
     func addInstruction() {
@@ -95,11 +88,6 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
     
     func deleteInstruction(_ instruction: EditableInstruction) {
         editRecipe.instructions.removeAll { $0.id == instruction.id }
-        editRecipe.instructions.setOrder()
-    }
-    
-    func reorderInstructions(_ source: IndexSet, _ destination: Int) {
-        editRecipe.instructions.move(fromOffsets: source, toOffset: destination)
         editRecipe.instructions.setOrder()
     }
 }

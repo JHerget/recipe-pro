@@ -37,7 +37,6 @@ struct RecipeDetails: View {
             })
         }
         .ignoresSafeArea(edges: .top)
-        .padding(.bottom)
         .background(Color.systemGroupedBackground)
         .toolbar(.hidden, for: .navigationBar)
         .safeAreaInset(edge: .top, content: toolbarItems)
@@ -127,7 +126,7 @@ extension RecipeDetails {
                     } else {
                         Text("\(ingredient.amount.formattedString())")
                     }
-                    Text("\(ingredient.unit.text)")
+                    Text("\(ingredient.unit.abbreviation)")
                 }
             }
             .sectionLabel("Ingredients")

@@ -76,7 +76,7 @@ extension IngredientEditor {
                         .foregroundColor(.themePrimary)
                 }
                 
-                Text(vm.editIngredient.unit.text)
+                Text(vm.editIngredient.unit.abbreviation)
                     .font(.system(size: 20))
                     .bold()
                     .foregroundColor(.themeSecondary)
@@ -99,13 +99,11 @@ extension IngredientEditor {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
                 ForEach(UnitOfMeasure.allCases) { unit in
-                    if unit != .none {
-                        Button(action: { vm.selectUnit(unit) }) {
-                            Text(unit.text)
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(vm.editIngredient.unit == unit ? .blue : .teal)
+                    Button(action: { vm.selectUnit(unit) }) {
+                        Text(unit.text)
                     }
+                    .buttonStyle(.bordered)
+                    .tint(vm.editIngredient.unit == unit ? .blue : .teal)
                 }
             }
         }
