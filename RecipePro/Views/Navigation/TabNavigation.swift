@@ -46,13 +46,13 @@ struct TabNavigation: View {
                     Label("Find Recipes", systemImage: .listSearch)
                 }
                 
-                CommonNavigation(path: $navigationActions[.appSettings]) {
-                    AppSettings()
-                }
-                .tag(NavigationActions.Routes.appSettings)
-                .tabItem {
-                    Label("Settings", systemImage: .gear)
-                }
+//                CommonNavigation(path: $navigationActions[.appSettings]) {
+//                    AppSettings()
+//                }
+//                .tag(NavigationActions.Routes.appSettings)
+//                .tabItem {
+//                    Label("Settings", systemImage: .gear)
+//                }
             }
             .toolbarBackground(.visible, for: .tabBar)
             .toolbarBackground(Color.systemBackground, for: .tabBar)

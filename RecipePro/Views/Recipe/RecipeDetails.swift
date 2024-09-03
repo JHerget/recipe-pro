@@ -41,6 +41,7 @@ struct RecipeDetails: View {
         .toolbar(.hidden, for: .navigationBar)
         .safeAreaInset(edge: .top, content: toolbarItems)
         .recipeEditor(recipe: $vm.editor)
+        .dismissIfEmpty(isEmpty: vm.isDeleted)
     }
 }
 

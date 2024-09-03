@@ -24,10 +24,6 @@ final class RecipeViewModel: ViewModel, RecipeService {
         recipeEditor = RecipeEditorViewModel(recipe: recipe)
     }
     
-    func deleteRecipe(_ recipe: Recipe) {
-        service.delete(recipe)
-    }
-    
     func quickAddRecipe(name: String) {
         selectRecipe(Recipe(name: name))
     }

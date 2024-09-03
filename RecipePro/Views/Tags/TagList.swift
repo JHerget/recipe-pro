@@ -18,8 +18,13 @@ struct TagList<Content: View>: View {
         List(filteredSortedTags) { tag in
             content(tag)
                 .contextMenu {
-                    Button("Edit") { vm.selectTag(tag) }
-                    Button("Delete", role: .destructive) { vm.deleteTag(tag) }
+                    Button(action: { vm.selectTag(tag) }) {
+                        Label("Edit", systemImage: .highlighter)
+                    }
+                    
+                    Button(role: .destructive, action: { vm.deleteTag(tag) }) {
+                        Label("Delete", systemImage: .trash)
+                    }
                 }
         }
         .navigationTitle("Tags")

@@ -25,6 +25,7 @@ extension String {
     static let gear = "gearshape"
     static let heart = "heart"
     static let heartFilled = "heart.fill"
+    static let highlighter = "highlighter"
     static let lineHorizontalDecreaseCircle = "line.3.horizontal.decrease.circle"
     static let list = "list.bullet.rectangle.portrait"
     static let listSearch = "doc.text.magnifyingglass"
@@ -38,4 +39,10 @@ extension String {
     static let tagCircleFilled = "tag.circle.fill"
     static let trash = "trash"
     static let xCircleFilled = "xmark.circle.fill"
+}
+
+extension String {
+    static let ingredientsAndBook = "ingredients.and.book"
+    static let ingredientsMany = "ingredients.many"
+    static let ingredientsThree = "ingredients.3"
 }

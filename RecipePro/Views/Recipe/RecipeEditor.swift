@@ -22,8 +22,6 @@ struct RecipeEditor: View {
             tags
         }
         .navigationTitle("Recipe")
-        .navigationBarTitleDisplayMode(.inline)
-        .scrollDismissesKeyboard(.interactively)
         .background(Color.systemGroupedBackground)
         .editorToolbar(model: vm)
         .ingredientEditor(ingredient: $vm.ingredientEditor)

@@ -57,6 +57,7 @@
 		DD9B91112C70EEFE00C90C63 /* IngredientService.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9B91102C70EEFE00C90C63 /* IngredientService.swift */; };
 		DD9B91132C8149A500C90C63 /* CommonFractions.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9B91122C8149A500C90C63 /* CommonFractions.swift */; };
 		DD9B91182C85290B00C90C63 /* InstructionOrder.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9B91172C85290B00C90C63 /* InstructionOrder.swift */; };
+		DD9B911A2C86293500C90C63 /* DismissIfEmpty.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9B91192C86293500C90C63 /* DismissIfEmpty.swift */; };
 		DD9EFECA2C1593D5004E0198 /* TagEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFEC92C1593D5004E0198 /* TagEditorViewModel.swift */; };
 		DD9EFECC2C16AEB7004E0198 /* IngredientEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFECB2C16AEB7004E0198 /* IngredientEditorViewModel.swift */; };
 		DD9EFECE2C16B048004E0198 /* RecipeEditorViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD9EFECD2C16B048004E0198 /* RecipeEditorViewModel.swift */; };
@@ -156,6 +157,7 @@
 		DD9B91102C70EEFE00C90C63 /* IngredientService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientService.swift; sourceTree = "<group>"; };
 		DD9B91122C8149A500C90C63 /* CommonFractions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CommonFractions.swift; sourceTree = "<group>"; };
 		DD9B91172C85290B00C90C63 /* InstructionOrder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InstructionOrder.swift; sourceTree = "<group>"; };
+		DD9B91192C86293500C90C63 /* DismissIfEmpty.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DismissIfEmpty.swift; sourceTree = "<group>"; };
 		DD9EFEC92C1593D5004E0198 /* TagEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagEditorViewModel.swift; sourceTree = "<group>"; };
 		DD9EFECB2C16AEB7004E0198 /* IngredientEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngredientEditorViewModel.swift; sourceTree = "<group>"; };
 		DD9EFECD2C16B048004E0198 /* RecipeEditorViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RecipeEditorViewModel.swift; sourceTree = "<group>"; };
@@ -475,6 +477,7 @@
 				DD9EFEFC2C20F387004E0198 /* NavigationBarBackButton.swift */,
 				DD52BF3E2C24C6320077ECA2 /* SectionHeader.swift */,
 				E50BA9D62C6C0A5100B8B318 /* WheelPickerSheet.swift */,
+				DD9B91192C86293500C90C63 /* DismissIfEmpty.swift */,
 			);
 			path = Modifiers;
 			sourceTree = "<group>";
@@ -645,6 +648,7 @@
 				DD91E3B82B7BD37900D627D8 /* TagEditor.swift in Sources */,
 				DDCF14772B84213E00057105 /* SettingsOption.swift in Sources */,
 				DD9EFECA2C1593D5004E0198 /* TagEditorViewModel.swift in Sources */,
+				DD9B911A2C86293500C90C63 /* DismissIfEmpty.swift in Sources */,
 				DD804DAF2BB1169100A2E9A4 /* RecipeViewModel.swift in Sources */,
 				DD26953C2BC4B9B3009FE438 /* Ingredient.swift in Sources */,
 				DD4197372B6620AC00768981 /* UnitOfMeasure.swift in Sources */,

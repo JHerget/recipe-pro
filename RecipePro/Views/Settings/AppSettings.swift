@@ -7,6 +7,8 @@
 
 import SwiftUI
 
+struct AppSettingsDestination: Destination {}
+
 struct AppSettings: View {
     var body: some View {
         List {
@@ -21,5 +23,7 @@ struct AppSettings: View {
 }
 
 #Preview {
-    AppSettings()
+    NavigationStack {
+        AppSettings()
+    }
 }

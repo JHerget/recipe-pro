@@ -18,20 +18,48 @@ struct RecipeList<Content: View>: View {
             List(filteredSortedRecipes) { recipe in
                 content(recipe)
                     .contextMenu {
-                        Button(recipe.isFavorite ? "Unfavorite" : "Favorite", action: { vm.favoriteRecipe(recipe) })
-                        Button("Edit", action: { vm.selectRecipe(recipe) })
-                        Button("Delete", role: .destructive, action: { vm.deleteRecipe(recipe) })
+                        Button(action: { vm.favoriteRecipe(recipe) }) {
+                            Label(recipe.isFavorite ? "Unfavorite" : "Favorite", systemImage: .heart)
+                        }
+                        
+                        Button(action: { vm.selectRecipe(recipe) }) {
+                            Label("Edit", systemImage: .highlighter)
+                        }
                     }
             }
         }
-        .navigationTitle("All Recipes")
-        .navigationBarTitleDisplayMode(.large)
         .searchable(text: $vm.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Recipe name")
         .overlay { contentUnavailable }
+        .toolbarBackground(.visible, for: .navigationBar)
         .toolbar {
+            ToolbarItem(placement: .topBarLeading) {
+                HStack(spacing: 0) {
+                    Text("Recipe")
+                        .font(.title)
+                        .fontWeight(.bold)
+                        .foregroundColor(.themePrimary)
+                    
+                    Text("Pro")
+                        .font(.title)
+                        .fontWeight(.bold)
+                        .foregroundColor(.themeSecondary)
+                    
+                    Image(.ingredientsMany)
+                        .resizable()
+                        .frame(width: 44, height: 44)
+                }
+            }
+            
             ToolbarItem(placement: .topBarTrailing) {
                 Button(action: { vm.selectRecipe() }) {
                     Image(systemName: .plus)
+                }
+            }
+            
+            ToolbarItem(placement: .topBarTrailing) {
+                NavigationLink(value: AppSettingsDestination()) {
+                    Image(systemName: .gear)
+                        .foregroundColor(.systemGray)
                 }
             }
         }

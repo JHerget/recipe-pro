@@ -39,6 +39,8 @@ struct EditorToolbar: ViewModifier {
                     if model.canDelete {
                         Button(action: { model.showDeleteConfirmation() }) {
                             Image(systemName: .trash)
+                                .foregroundColor(.themeRed)
+                                .font(.footnote)
                         }
                         .confirmationDialog(
                             "Are you sure you want to delete this?",
@@ -59,6 +61,9 @@ struct EditorToolbar: ViewModifier {
                     .disabled(!model.canSave)
                 }
             }
+            .scrollDismissesKeyboard(.interactively)
+            .interactiveDismissDisabled(model.hasChanges)
+            .navigationBarTitleDisplayMode(.inline)
     }
 }
 
