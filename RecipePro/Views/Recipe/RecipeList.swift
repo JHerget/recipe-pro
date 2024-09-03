@@ -31,38 +31,7 @@ struct RecipeList<Content: View>: View {
         .searchable(text: $vm.searchText, placement: .navigationBarDrawer(displayMode: .always), prompt: "Recipe name")
         .overlay { contentUnavailable }
         .toolbarBackground(.visible, for: .navigationBar)
-        .toolbar {
-            ToolbarItem(placement: .topBarLeading) {
-                HStack(spacing: 0) {
-                    Text("Recipe")
-                        .font(.title)
-                        .fontWeight(.bold)
-                        .foregroundColor(.themePrimary)
-                    
-                    Text("Pro")
-                        .font(.title)
-                        .fontWeight(.bold)
-                        .foregroundColor(.themeSecondary)
-                    
-                    Image(.ingredientsMany)
-                        .resizable()
-                        .frame(width: 44, height: 44)
-                }
-            }
-            
-            ToolbarItem(placement: .topBarTrailing) {
-                Button(action: { vm.selectRecipe() }) {
-                    Image(systemName: .plus)
-                }
-            }
-            
-            ToolbarItem(placement: .topBarTrailing) {
-                NavigationLink(value: AppSettingsDestination()) {
-                    Image(systemName: .gear)
-                        .foregroundColor(.systemGray)
-                }
-            }
-        }
+        .toolbar(content: toolbarItems)
         .recipeEditor(recipe: $vm.recipeEditor)
     }
 }
@@ -84,6 +53,39 @@ extension RecipeList {
                     hideKeyboard()
                     vm.quickAddRecipe(name: vm.searchText)
                 }
+            }
+        }
+    }
+    
+    @ToolbarContentBuilder func toolbarItems() -> some ToolbarContent {
+        ToolbarItem(placement: .topBarLeading) {
+            HStack(spacing: 0) {
+                Text("Recipe")
+                    .font(.title)
+                    .fontWeight(.bold)
+                    .foregroundColor(.themePrimary)
+                
+                Text("Pro")
+                    .font(.title)
+                    .fontWeight(.bold)
+                    .foregroundColor(.themeSecondary)
+                
+                Image(.ingredientsMany)
+                    .resizable()
+                    .frame(width: 44, height: 44)
+            }
+        }
+        
+        ToolbarItem(placement: .topBarTrailing) {
+            Button(action: { vm.selectRecipe() }) {
+                Image(systemName: .plus)
+            }
+        }
+        
+        ToolbarItem(placement: .topBarTrailing) {
+            NavigationLink(value: AppSettingsDestination()) {
+                Image(systemName: .gear)
+                    .foregroundColor(.systemGray)
             }
         }
     }
