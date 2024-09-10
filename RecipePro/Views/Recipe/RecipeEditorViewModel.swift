@@ -65,11 +65,6 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
         ingredientEditor = IngredientEditorViewModel(ingredient: ingredient, recipe: editRecipe)
     }
     
-//    func deleteIngredient(_ ingredient: Ingredient) {
-//        editRecipe.ingredients.removeAll { $0.id == ingredient.id }
-//        service.delete(ingredient)
-//    }
-    
     func deleteIngredient(_ indices: IndexSet) {
         for index in indices {
             let ingredient = editRecipe.ingredients[index]
