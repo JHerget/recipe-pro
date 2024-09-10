@@ -33,6 +33,7 @@ final class IngredientEditorViewModel: ViewModel {
         
         if editIngredient.isNew {
             editRecipe.ingredients.append(editIngredient.original)
+            editRecipe.ingredients.sort { $0.name < $1.name }
         }
         
         editIngredient.save()

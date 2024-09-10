@@ -35,6 +35,8 @@ struct InstructionOrder: View {
             .onMove(perform: reorderInstructions)
         }
         .environment(\.editMode, .constant(.active))
+        .navigationTitle("Reorder Instructions")
+        .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Done", action: { dismiss() })

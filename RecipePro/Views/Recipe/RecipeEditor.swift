@@ -21,7 +21,8 @@ struct RecipeEditor: View {
             relatedRecipes
             tags
         }
-        .navigationTitle("Recipe")
+        .navigationTitle("Edit Recipe")
+        .navigationBarTitleDisplayMode(.inline)
         .background(Color.systemGroupedBackground)
         .editorToolbar(model: vm)
         .ingredientEditor(ingredient: $vm.ingredientEditor)
@@ -61,14 +62,8 @@ extension RecipeEditor {
     @ViewBuilder var recipeDetails: some View {
         VStack {
             if !vm.editRecipe.ingredients.isEmpty {
-                DynamicallySizedList(vm.editRecipe.ingredients.sorted()) { $ingredient in
+                DynamicallySizedList($vm.editRecipe.ingredients, delete: vm.deleteIngredient) { $ingredient in
                     HStack {
-                        Button(action: { vm.deleteIngredient(ingredient) }) {
-                            Image(systemName: .minusCircleFilled)
-                        }
-                        .foregroundColor(.themeRed)
-                        .buttonStyle(.borderless)
-                        
                         Button(action: { vm.editIngredient(ingredient) }) {
                             HStack {
                                 Text(ingredient.name)
@@ -85,6 +80,7 @@ extension RecipeEditor {
                         .foregroundColor(Color.systemLabel)
                     }
                 }
+                .environment(\.editMode, .constant(EditMode.active))
             }
             
             addIngredientsButton
@@ -93,17 +89,17 @@ extension RecipeEditor {
         
         VStack {
             if !vm.editRecipe.instructions.isEmpty {
-                DynamicallySizedList($vm.editRecipe.instructions) { $instruction in
+                DynamicallySizedList($vm.editRecipe.instructions, delete: vm.deleteInstruction) { $instruction in
                     HStack {
-                        Button {
-                            hideKeyboard()
-                            vm.deleteInstruction(instruction)
-                        } label: {
-                            Image(systemName: .minusCircleFilled)
-                        }
-                        .foregroundColor(.themeRed)
-                        .padding(.trailing, 8)
-                        .buttonStyle(.borderless)
+//                        Button {
+//                            hideKeyboard()
+//                            vm.deleteInstruction(instruction)
+//                        } label: {
+//                            Image(systemName: .minusCircleFilled)
+//                        }
+//                        .foregroundColor(.themeRed)
+//                        .padding(.trailing, 8)
+//                        .buttonStyle(.borderless)
                         
                         TextField("Preheat the oven...", text: $instruction.text, axis: .vertical)
                             .lineLimit(1...10)

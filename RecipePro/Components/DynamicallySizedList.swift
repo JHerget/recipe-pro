@@ -13,6 +13,7 @@ struct DynamicallySizedList<T: Identifiable, Content: View>: View {
     
     @Binding var data: [T]
     var move: ((IndexSet, Int) -> Void)?
+    var delete: ((IndexSet) -> Void)?
     @ViewBuilder var content: (Binding<T>) -> Content
     
     var totalHeight: CGFloat {
@@ -21,15 +22,13 @@ struct DynamicallySizedList<T: Identifiable, Content: View>: View {
     
     var body: some View {
         List {
-            ForEach($data) { $value in
-                MeasurableRow(id: value.id) { height, rowId in
-                    rowHeights[rowId] = height
-                } content: {
-                    content($value)
-                        .frame(maxHeight: .infinity)
-                }
+            if move != nil {
+                movableRowContent
+            } else if delete != nil {
+                deletableRowContent
+            } else {
+                rowContent
             }
-            .onMove(perform: move ?? defaultMove)
         }
         .scrollDisabled(true)
         .listStyle(.plain)
@@ -44,19 +43,53 @@ extension DynamicallySizedList {
         self.content = content
     }
     
-    init(_ data: Binding<[T]>, @ViewBuilder content: @escaping (Binding<T>) -> Content) {
-        _data = data
-        self.content = content
-    }
-    
     init(_ data: Binding<[T]>, move: @escaping (IndexSet, Int) -> Void, @ViewBuilder content: @escaping (Binding<T>) -> Content) {
         _data = data
         self.move = move
         self.content = content
     }
     
-    func defaultMove(_ source: IndexSet, _ destination: Int) {
-        data.move(fromOffsets: source, toOffset: destination)
+    init(_ data: Binding<[T]>, delete: @escaping (IndexSet) -> Void, @ViewBuilder content: @escaping (Binding<T>) -> Content) {
+        _data = data
+        self.delete = delete
+        self.content = content
+    }
+}
+
+extension DynamicallySizedList {
+    @ViewBuilder var rowContent: some View {
+        ForEach($data) { $value in
+            MeasurableRow(id: value.id) { height, rowId in
+                rowHeights[rowId] = height
+            } content: {
+                content($value)
+                    .frame(maxHeight: .infinity)
+            }
+        }
+    }
+    
+    @ViewBuilder var movableRowContent: some View {
+        ForEach($data) { $value in
+            MeasurableRow(id: value.id) { height, rowId in
+                rowHeights[rowId] = height
+            } content: {
+                content($value)
+                    .frame(maxHeight: .infinity)
+            }
+        }
+        .onMove(perform: move)
+    }
+    
+    @ViewBuilder var deletableRowContent: some View {
+        ForEach($data) { $value in
+            MeasurableRow(id: value.id) { height, rowId in
+                rowHeights[rowId] = height
+            } content: {
+                content($value)
+                    .frame(maxHeight: .infinity)
+            }
+        }
+        .onDelete(perform: delete)
     }
 }
 

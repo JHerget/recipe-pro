@@ -22,7 +22,8 @@ struct TagEditor: View {
                 }
             }
         }
-        .navigationTitle("Tag")
+        .navigationTitle("Edit Tag")
+        .navigationBarTitleDisplayMode(.inline)
         .editorToolbar(model: vm)
     }
 }
