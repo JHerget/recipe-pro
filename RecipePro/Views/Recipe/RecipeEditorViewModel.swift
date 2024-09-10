@@ -71,7 +71,12 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
 //    }
     
     func deleteIngredient(_ indices: IndexSet) {
+        for index in indices {
+            let ingredient = editRecipe.ingredients[index]
+            service.delete(ingredient)
+        }
         
+        editRecipe.ingredients.remove(atOffsets: indices)
     }
     
     func toggleEditMode() {
@@ -90,12 +95,8 @@ final class RecipeEditorViewModel: EditorViewModel, RecipeService {
         }
     }
     
-//    func deleteInstruction(_ instruction: EditableInstruction) {
-//        editRecipe.instructions.removeAll { $0.id == instruction.id }
-//        editRecipe.instructions.setOrder()
-//    }
-    
     func deleteInstruction(_ indices: IndexSet) {
-        
+        editRecipe.instructions.remove(atOffsets: indices)
+        editRecipe.instructions.setOrder()
     }
 }

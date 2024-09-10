@@ -21,6 +21,7 @@ struct RecipeEditor: View {
             relatedRecipes
             tags
         }
+        .environment(\.editMode, .constant(EditMode.active))
         .navigationTitle("Edit Recipe")
         .navigationBarTitleDisplayMode(.inline)
         .background(Color.systemGroupedBackground)
@@ -63,24 +64,21 @@ extension RecipeEditor {
         VStack {
             if !vm.editRecipe.ingredients.isEmpty {
                 DynamicallySizedList($vm.editRecipe.ingredients, delete: vm.deleteIngredient) { $ingredient in
-                    HStack {
-                        Button(action: { vm.editIngredient(ingredient) }) {
-                            HStack {
-                                Text(ingredient.name)
-                                Spacer()
-                                if ingredient.unit.isFractional {
-                                    Fraction(ingredient.amount)
-                                } else {
-                                    Text("\(ingredient.amount.formattedString())")
-                                }
-                                Text("\(ingredient.unit.abbreviation)")
+                    Button(action: { vm.editIngredient(ingredient) }) {
+                        HStack {
+                            Text(ingredient.name)
+                            Spacer()
+                            if ingredient.unit.isFractional {
+                                Fraction(ingredient.amount)
+                            } else {
+                                Text("\(ingredient.amount.formattedString())")
                             }
+                            Text("\(ingredient.unit.abbreviation)")
                         }
-                        .buttonStyle(.borderless)
-                        .foregroundColor(Color.systemLabel)
                     }
+                    .buttonStyle(.borderless)
+                    .foregroundColor(Color.systemLabel)
                 }
-                .environment(\.editMode, .constant(EditMode.active))
             }
             
             addIngredientsButton
@@ -90,26 +88,14 @@ extension RecipeEditor {
         VStack {
             if !vm.editRecipe.instructions.isEmpty {
                 DynamicallySizedList($vm.editRecipe.instructions, delete: vm.deleteInstruction) { $instruction in
-                    HStack {
-//                        Button {
-//                            hideKeyboard()
-//                            vm.deleteInstruction(instruction)
-//                        } label: {
-//                            Image(systemName: .minusCircleFilled)
-//                        }
-//                        .foregroundColor(.themeRed)
-//                        .padding(.trailing, 8)
-//                        .buttonStyle(.borderless)
-                        
-                        TextField("Preheat the oven...", text: $instruction.text, axis: .vertical)
-                            .lineLimit(1...10)
-                            .onChange(of: instruction.text) {
-                                if instruction.text.contains("\n") {
-                                    instruction.text.removeAll { $0 == "\n" }
-                                    hideKeyboard()
-                                }
+                    TextField("Preheat the oven...", text: $instruction.text, axis: .vertical)
+                        .lineLimit(1...10)
+                        .onChange(of: instruction.text) {
+                            if instruction.text.contains("\n") {
+                                instruction.text.removeAll { $0 == "\n" }
+                                hideKeyboard()
                             }
-                    }
+                        }
                 }
             }
             

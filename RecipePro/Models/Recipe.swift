@@ -170,6 +170,7 @@ extension EditableRecipe: TempModel, SwiftDataManaging {
         prepTime != original.prepTime ||
         ingredients != original.ingredients ||
         instructions.map({ $0.hasUnsavedChanges }).contains(true) ||
+        instructions.map({ $0.original }) != original.instructions ||
         related != original.related ||
         tags != original.tags ||
         imageData != original.imageData
